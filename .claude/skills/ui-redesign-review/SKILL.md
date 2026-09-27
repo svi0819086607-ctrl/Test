@@ -20,7 +20,7 @@ Three beliefs drive every check. Keep them in mind when a situation isn't covere
 Critique what users see, not what you imagine from a description.
 
 - **Screenshot / image**: study it closely. If text or icons are small, crop or zoom before judging them.
-- **HTML / CSS / React / Tailwind**: read the code *and* render it if you can: `python scripts/screenshot.py page.html before.png` (mobile 390x844; add `--desktop` for 1440x900). Many problems (misalignment, weak contrast, crowding) are only obvious in the render.
+- **HTML / CSS / React / Tailwind**: read the code *and* render it if you can: `python scripts/screenshot.py page.html before.png` (mobile 390x844; add `--desktop` for 1440x900). Many problems (misalignment, weak contrast, crowding) are only obvious in the render. The script saves the full page plus `before-first-screen.png`, which shows what users see without scrolling and where fixed bars really sit. If it warns that fonts or images failed to load (common in sandboxes), the render uses fallbacks, so judge those parts from the code and say so.
 - **URL**: screenshot it the same way if the network allows; otherwise ask for a screenshot.
 - **Figma link**: you usually can't open it directly; ask for a PNG export of the frame.
 
@@ -69,7 +69,7 @@ Each check lists what to look for, why it matters, and a default fix. The defaul
 ### 5. Typography
 - **Look for**: several font families or inconsistent styles.
 - **Why**: fonts set the feel of the whole product, and mixed styles make a page look unfinished.
-- **Fix**: one strong family (such as Lato, Inter or Mulish). Build hierarchy with size, weight, color and line height; established apps typically use one typeface in several weights. A mobile starting scale:
+- **Fix**: one strong family (such as Lato, Inter or Mulish) that has real glyphs for every language on the page (for Thai, see "Beyond the checklist"). Build hierarchy with size, weight, color and line height; established apps typically use one typeface in several weights. A mobile starting scale:
 
   | Role | Size | Weight | Notes |
   |---|---|---|---|
@@ -128,6 +128,17 @@ Each check lists what to look for, why it matters, and a default fix. The defaul
 - **Why**: the CTA should be the most important action on the screen without being aggressive. Users choose how much, then add to cart, so those two controls belong together, and seeing the total removes uncertainty.
 - **Fix**: sentence case ("Add to cart"), at least 44-48px tall, and the accent color with good contrast. Place the quantity selector right next to the button with the unit inside ("- 1 kg +"), and show the total in the button ("Add to cart · $18.60").
 
+## Beyond the checklist
+
+The 15 checks are a floor, not a ceiling. Also look for:
+
+- **Touch targets** under 44x44pt (iOS) or 48x48dp (Android), and tappable controls packed closer than 8px.
+- **The first screen**: can users see what it is, how good it is, what it costs and the main action without scrolling?
+- **States** that are hard to tell apart: selected vs unselected, disabled, sold out.
+- **Content that contradicts itself**: a variant in the name that differs from the photo, or a discount % that doesn't match the two prices.
+- **Pushy patterns**: fake urgency ("TODAY ONLY!!!" with no real deadline), or options preselected for the user.
+- **Non-Latin scripts**: use a family with proper glyphs. For Thai, try IBM Plex Sans Thai, Noto Sans Thai, Anuphan, Sarabun or Prompt. Give Thai text more line-height (≈ 1.6-1.8), because stacked vowels and tone marks collide at Latin settings.
+
 ## The 3 UX upgrades
 
 Fixing mistakes is where many redesigns stop. These make buying genuinely easier:
@@ -142,7 +153,13 @@ Related ideas that fit the same thinking: an "Often bought with" row using the s
 
 Reply in the user's language. Thai users get Thai, but keep common UI terms such as CTA, badge and grid in English when that reads naturally. Be specific: name the element and where it is, and give concrete values (px, hex, font weight, copy) with before → after.
 
-Use this structure:
+Match the length to what was asked. The user has to read the whole reply, and a long one buries the fixes that matter:
+
+- **"What's wrong with it?" (a review)**: use the template below. Merge related findings (one "color and contrast" item, not five), give each one line of why and a concrete fix, and aim for something the user can read in about 3 minutes. Offer deeper detail, such as a full token list or every measurement, instead of including it.
+- **"Fix it" / "redesign it"**: the changed page is the deliverable. Reply with where the files are, the main changes grouped by theme (about 5-8 bullets, each with a short why), what you verified, and any questions, for example whether a color is a fixed brand color. Don't restate every checklist item.
+- **"Quick look"**: the top 3-5 problems only.
+
+Review template:
 
 ```markdown
 ## ภาพรวม (Overview)
@@ -161,13 +178,12 @@ Use this structure:
 - Checks that already pass, briefly.
 ```
 
-If the user asked for a quick look, give the top 3-5 problems only. For a full review or redesign, cover everything that applies.
-
 ## Implementing the redesign
 
 When there is code, or the user wants a mockup:
 
 - **Keep their stack and content.** Edit the existing HTML/CSS/React/Tailwind in place, and preserve their components, copy (unless you're fixing it on purpose) and assets. Don't rewrite the app.
+- **Keep the brand recognizable.** When a brand color fails contrast, adjust its lightness instead of switching to a different hue (for example orange `#FF7A00` → `#C2410C` for white text, 2.6:1 → 5.2:1), and ask whether the exact value is fixed.
 - **From scratch**: a single self-contained HTML file with inline CSS is fine for a mockup. Design mobile-first at 390px width, and use CSS variables for colors, spacing, radius and fonts so the system stays consistent.
 - **Useful patterns**:
   ```css
@@ -187,6 +203,6 @@ When there is code, or the user wants a mockup:
 
 - `references/worked-example.md`: the full before/after of the strawberry product page, with layout order and sampled colors. Read it when you want a calibrated example of how concrete a fix should be, or when redesigning a similar product/detail page.
 - `scripts/contrast.py`: WCAG contrast ratios, for example `python scripts/contrast.py "#FFFFFF" "#00BF1C"` or several `fg/bg` pairs at once.
-- `scripts/screenshot.py`: renders an HTML file or URL to PNG (needs Python Playwright and Chromium; it tells you what's missing if they aren't there).
+- `scripts/screenshot.py`: renders an HTML file or URL to a full-page PNG plus a first-screen PNG, and warns when fonts or images fail to load. It needs Python Playwright and Chromium, and tells you what's missing if they aren't there.
 
 Credit: the checklist paraphrases the lessons of UX Peak's product-page redesign video (YouTube channel "uxpeak").
