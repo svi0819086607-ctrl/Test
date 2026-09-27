@@ -1,0 +1,43 @@
+{
+  "skill_name": "ui-redesign-review",
+  "evals": [
+    {
+      "id": 1,
+      "name": "sneaker-screenshot-review",
+      "prompt": "นี่คือหน้าสินค้ารองเท้าในแอปที่เรากำลังทำ ไฟล์อยู่ที่ evals/files/sneaker.png ช่วยรีวิว UI หน่อยว่าผิดตรงไหนบ้าง ควรแก้ยังไง",
+      "expected_output": "A Thai review of the screenshot, ranked by impact, with concrete fixes (px, hex, weights, copy).",
+      "files": ["evals/files/sneaker.png"],
+      "assertions": [
+        "Reply is written in Thai",
+        "Flags the back/heart/share icons losing contrast on the bright image and proposes icon containers",
+        "Flags 'SIZE 42' hard-coded in the title while a size selector exists",
+        "Flags the redundant visible labels (Product Name:, Description:, Price:)",
+        "Recommends moving the rating from the bottom to just under the title",
+        "Flags the shouting CTA (ALL CAPS, neon, '!!!') and the quantity/price being far from it",
+        "Flags the mix of font families",
+        "Flags the feature icons' inconsistent colors/styles",
+        "Flags the heavy black dividers",
+        "Gives concrete values (px, hex, font weights or rewritten copy) in the fixes",
+        "Opens with an overview naming the highest-impact fixes"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "course-page-redesign",
+      "prompt": "หน้าคอร์สเรียนออนไลน์ของเรา (ไฟล์ evals/files/course.html) ดูไม่โปรเลย ช่วยปรับดีไซน์ให้หน่อย แก้โค้ดให้เลยนะ",
+      "expected_output": "course.html edited in place, before/after screenshots, and a Thai summary of what changed and why.",
+      "files": ["evals/files/course.html"],
+      "assertions": [
+        "course.html was changed and still contains the course facts (Python for Beginners, 1,990 THB, Somchai, the 5 syllabus items)",
+        "before.png and after.png were produced",
+        "Exactly one primary CTA (Enroll); wishlist and share are visually secondary",
+        "Redundant visible labels such as 'Price:' and 'Course:' are removed",
+        "Body text reaches at least 4.5:1 contrast",
+        "Rating/social proof moved up near the title",
+        "One font family is used",
+        "The sale badge is shortened to a few words",
+        "Reply is written in Thai and explains the changes"
+      ]
+    }
+  ]
+}
