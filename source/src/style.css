@@ -91,6 +91,7 @@ var{font-family:var(--f-math);font-style:italic;font-size:1.05em}
 .btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .howto{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:.92rem;line-height:1.65}
 .howto h2{margin:0 0 .35rem;font:600 1.02rem/1.5 var(--f-display)}
+.howto-lead{margin:0 0 .3rem;color:var(--ink-2)}
 .howto dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.2rem .9rem;margin:.4rem 0 .7rem}
 .howto dt{font-weight:600}
 .howto dt.k-origin{font-family:var(--f-note);background:var(--note-bg);color:var(--note-ink);padding:0 .5em;border-radius:5px}
