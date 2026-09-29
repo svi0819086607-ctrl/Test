@@ -1,0 +1,5 @@
+[
+  {"topic": "st-basic", "name": "sampling-sim", "where": "after-key"},
+  {"topic": "st-present", "name": "histogram-builder", "where": "after-ex"},
+  {"topic": "st-center", "name": "center-explorer", "where": "after-ex"}
+]

@@ -8,8 +8,12 @@ Usage: python3 build.py                 (whole page)
        python3 build.py --exemplar       (component demo)
        python3 build.py --preview NAME   (only fragment NAME, e.g. grammar-a -> dist/full-preview-NAME.html)
        python3 build.py --release        (also writes ../m6-term1-final-summary.html)
+       add --no-viz to leave out src/viz (simulations and extra figures)
+       add --manifest NAME[,NAME2] to load only src/viz/NAME.manifest.json, --all-viz to load every manifest (ignores released.txt),
+       and --tag TAG to write dist/full-preview-<fragment>-TAG.html
 """
 import html
+import json
 import pathlib
 import re
 import sys
@@ -85,6 +89,64 @@ FOOTER = """
 """
 
 
+VIZ = SRC / "viz"
+WHERE = {
+    "after-key": '<section class="blk origin">',
+    "after-origin": '<section class="blk ex">',
+    "after-ex": '<section class="blk trap">',
+}
+
+
+def load_viz(only=None, every=False):
+    """Merge src/viz/*.manifest.json (or just <only>.manifest.json, or several joined by commas) -> {topic_id: [ {name, where}, ... ]}."""
+    entries = {}
+    if not VIZ.exists():
+        return entries
+    if only:
+        files = [VIZ / f"{n.strip()}.manifest.json" for n in only.split(",") if n.strip()]
+    elif every:
+        files = sorted(VIZ.glob("*.manifest.json"))
+    elif (VIZ / "released.txt").exists():
+        names = [x.strip() for x in (VIZ / "released.txt").read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")]
+        files = [VIZ / f"{n}.manifest.json" for n in names]
+    else:
+        files = sorted(VIZ.glob("*.manifest.json"))
+    for mf in files:
+        if not mf.exists():
+            sys.exit(f"no such manifest: {mf.name}")
+        for e in json.loads(mf.read_text(encoding="utf-8")):
+            where = e.get("where", "after-ex")
+            if where not in WHERE:
+                sys.exit(f"{mf.name}: bad 'where' {where!r} for {e.get('name')}")
+            entries.setdefault(e["topic"], []).append(dict(name=e["name"], where=where))
+    return entries
+
+
+def inject_viz(content, entries, used, problems):
+    """Insert each viz snippet into its topic article (before the marker block)."""
+    for topic, items in entries.items():
+        m = re.search(r'<article class="topic" id="%s"' % re.escape(topic), content)
+        if not m:
+            continue
+        end = content.find("</article>", m.end())
+        art = content[m.start():end]
+        for it in items:
+            fp = VIZ / f"{it['name']}.html"
+            if not fp.exists():
+                problems.append(f"missing viz html: {it['name']}")
+                continue
+            snippet = fp.read_text(encoding="utf-8").strip()
+            marker = WHERE[it["where"]]
+            i = art.find(marker)
+            if i < 0:
+                problems.append(f"{topic}: marker for {it['where']} not found (viz {it['name']})")
+                continue
+            art = art[:i] + snippet + "\n\n  " + art[i:]
+            used.add(it["name"])
+        content = content[:m.start()] + art + content[end:]
+    return content
+
+
 def read(p):
     return pathlib.Path(p).read_text(encoding="utf-8")
 
@@ -108,9 +170,12 @@ def tab_button(s):
             f'aria-controls="sub-{s["key"]}" aria-selected="false" type="button">{s["tab"]}<small>อ่านแล้ว 0/0</small></button>')
 
 
-def build(exemplar=False, preview=None, release=False):
+def build(exemplar=False, preview=None, release=False, no_viz=False, manifest=None, tag=None, all_viz=False):
     css = read(SRC / "style.css")
-    js = read(SRC / "app.js")
+    app_js = read(SRC / "app.js")
+    core_js = read(SRC / "sim-core.js") if (SRC / "sim-core.js").exists() else ""
+    viz_entries = {} if no_viz else load_viz(manifest, all_viz)
+    viz_used, viz_problems = set(), []
     sections = []
     missing = []
     if preview:
@@ -120,6 +185,7 @@ def build(exemplar=False, preview=None, release=False):
         s1 = dict(s0, frags=[preview])
         fp = SRC / "frag" / f"{preview}.html"
         content = read(fp) if fp.exists() else '<p class="scope">ยังไม่มีไฟล์เนื้อหา</p>'
+        content = inject_viz(content, viz_entries, viz_used, viz_problems)
         sections.append(subject_section(s1, content))
         subjects = [s1]
     elif exemplar:
@@ -138,6 +204,7 @@ def build(exemplar=False, preview=None, release=False):
                 else:
                     missing.append(f)
             content = "\n".join(parts) if parts else '<p class="scope">เนื้อหาส่วนนี้กำลังจัดทำ</p>'
+            content = inject_viz(content, viz_entries, viz_used, viz_problems)
             sections.append(subject_section(s, content))
     # cross-fragment duplicate id check
     import collections
@@ -147,6 +214,23 @@ def build(exemplar=False, preview=None, release=False):
         print("DUPLICATE IDS:", ", ".join(dups))
         if release:
             sys.exit("refusing to release with duplicate ids")
+    # unknown topics in manifests
+    all_html = "".join(sections)
+    for topic in viz_entries:
+        if ('id="%s"' % topic) not in all_html and not preview:
+            viz_problems.append(f"manifest topic not found: {topic}")
+    viz_js = []
+    for name in sorted(viz_used):
+        jp = VIZ / f"{name}.js"
+        if jp.exists():
+            viz_js.append(f"/* viz: {name} */\n" + jp.read_text(encoding="utf-8"))
+    js = "\n".join([core_js] + viz_js + [app_js])
+    if viz_used:
+        print(f"viz: {len(viz_used)} injected")
+    for pr in viz_problems:
+        print("VIZ PROBLEM:", pr)
+    if viz_problems and release:
+        sys.exit("refusing to release with viz problems")
     tabs = "\n".join(tab_button(s) for s in subjects)
     expanded = " data-expanded" if (preview or exemplar) else ""
     body = f"""<div class="app" lang="th"{expanded}>
@@ -194,6 +278,8 @@ def build(exemplar=False, preview=None, release=False):
 </script>
 """
     suffix = f"-preview-{preview}" if preview else ("-exemplar" if exemplar else "")
+    if tag:
+        suffix += f"-{tag}"
     (DIST / f"full{suffix}.html").write_text(full, encoding="utf-8")
     (DIST / f"artifact{suffix}.html").write_text(art, encoding="utf-8")
     print(f"built dist/full{suffix}.html ({len(full)/1024:.0f} KB) and dist/artifact{suffix}.html ({len(art)/1024:.0f} KB)")
@@ -209,4 +295,6 @@ def build(exemplar=False, preview=None, release=False):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    build(exemplar="--exemplar" in a, preview=(a[a.index("--preview") + 1] if "--preview" in a else None), release="--release" in a)
+    build(exemplar="--exemplar" in a, preview=(a[a.index("--preview") + 1] if "--preview" in a else None), release="--release" in a, no_viz="--no-viz" in a,
+          manifest=(a[a.index("--manifest") + 1] if "--manifest" in a else None), tag=(a[a.index("--tag") + 1] if "--tag" in a else None),
+          all_viz="--all-viz" in a)

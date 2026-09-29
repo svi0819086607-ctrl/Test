@@ -1,0 +1,5 @@
+[
+  {"topic": "sc-starprop", "name": "hr-explorer", "where": "after-ex"},
+  {"topic": "sc-starlife", "name": "star-lifecycle", "where": "after-ex"},
+  {"topic": "sc-solar", "name": "solar-orbits", "where": "after-ex"}
+]

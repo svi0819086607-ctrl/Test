@@ -194,7 +194,7 @@ var{font-family:var(--f-math);font-style:italic;font-size:1.05em}
 .blk.origin mark{background:linear-gradient(transparent 8%,rgba(255,176,0,.5) 8%)}
 .blk.origin a{color:inherit}
 .blk.origin code,.blk.origin kbd{background:rgba(0,0,0,.08)}
-body.quick .blk.ex,body.quick .blk.quiz{display:none}
+body.quick .blk.ex,body.quick .blk.quiz,body.quick .blk.sim{display:none}
 
 /* ---------- content helpers ---------- */
 .formula{margin:.6rem 0;padding:.55rem 1rem;background:var(--line-2);border-radius:10px;font:400 1.15rem/2.1 var(--f-math);overflow-x:auto;overflow-y:hidden}
@@ -266,6 +266,69 @@ ol.steps>li::before{content:counter(st);position:absolute;left:0;top:.28em;width
 .dg text.acc-t{fill:var(--c);font-weight:600}
 .dg text.f{font-family:var(--f-math);font-style:italic;font-size:15px}
 .struct{margin:.5rem 0;padding:.5rem .9rem;background:var(--line-2);border-radius:10px;font:500 .95rem/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto}
+
+/* ---------- simulations and interactive figures (runtime: sim-core.js) ---------- */
+.simbox{margin:.7rem 0 1rem;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.simbox+.simbox{margin-top:1rem}
+.sim-head{padding:.55rem .9rem;border-bottom:1px solid var(--line);font:600 .95rem/1.5 var(--f-display);color:var(--ink)}
+.sim-mount{display:flex;flex-direction:column;min-width:0}
+.sim-stage{order:1;padding:.4rem;background:var(--panel);min-width:0}
+.sim-presets{order:2}
+.sim-controls{order:3}
+.sim-readouts{order:4}
+.sim-status{order:90}
+.sim-note{order:95}
+.sim-stage svg,.sim-svg{display:block;width:100%;height:auto;max-width:100%;margin-inline:auto}
+.sim-canvas-wrap{width:100%;min-width:0}
+.sim-canvas{display:block;width:100%;touch-action:pan-y}
+.sim-drag{cursor:grab;touch-action:none}
+.sim-drag:active{cursor:grabbing}
+.sim-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.75rem 1rem;padding:.75rem .9rem;border-top:1px solid var(--line);min-width:0}
+.sim-field{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.sim-field>label{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-size:.875rem;line-height:1.5}
+.sim-lab{font-weight:600;color:var(--ink);font-size:.875rem}
+.sim-val{font-variant-numeric:tabular-nums;color:var(--c);font-weight:600;white-space:nowrap}
+.sim-range{width:100%;height:1.75rem;margin:0;accent-color:var(--c);background:transparent}
+.sim-hint{color:var(--ink-3);font-size:.78rem;line-height:1.5}
+.sim-toggle{flex-direction:row;align-items:center;gap:.55rem}
+.sim-toggle label{font-size:.875rem}
+.sim-check{width:1.25rem;height:1.25rem;margin:0;accent-color:var(--c)}
+.sim-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.sim-btn,.sim-choice,.sim-chip{font:600 .85rem/1.2 var(--f-body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.5rem .95rem;min-height:40px;cursor:pointer}
+.sim-btn:hover,.sim-choice:hover,.sim-chip:hover{border-color:var(--c)}
+.sim-btn.primary,.sim-choice[aria-pressed="true"],.sim-chip[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:var(--on-c)}
+.sim-btn:disabled{opacity:.5;cursor:default}
+.sim-choices{display:inline-flex;flex-wrap:wrap;gap:6px}
+.sim-presets{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;padding:.65rem .9rem .1rem}
+.sim-readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.45rem .9rem;padding:.65rem .9rem;border-top:1px dashed var(--line)}
+.sim-r{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+.sim-rl{font-size:.75rem;color:var(--ink-3)}
+.sim-rv{font:600 1.02rem/1.4 var(--f-display);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sim-status{margin:0;padding:.55rem .9rem;font-size:.9rem;line-height:1.6;color:var(--ink);border-top:1px dashed var(--line)}
+.sim-status:empty{display:none}
+.sim-note{margin:0;padding:.5rem .9rem;font-size:.85rem;line-height:1.6;color:var(--ink-2)}
+.simbox figcaption{padding:.55rem .9rem .7rem;font-size:.85rem;line-height:1.6;color:var(--ink-2);border-top:1px solid var(--line)}
+.sim-fallback{margin:0;padding:1rem;color:var(--ink-2)}
+.simbox .ink{stroke:var(--ink);fill:none;stroke-width:1.6}
+.simbox .acc{stroke:var(--c);fill:none;stroke-width:2.2}
+.simbox .dim{stroke:var(--ink-3);fill:none;stroke-width:1.2;stroke-dasharray:4 3}
+.simbox .fill-acc{fill:color-mix(in srgb,var(--c) 22%,transparent);stroke:none}
+.simbox .fill-ink{fill:var(--ink);stroke:none}
+.simbox .fill-panel{fill:var(--panel);stroke:var(--ink);stroke-width:1.6}
+.simbox .fill-ok{fill:var(--ok);stroke:none}
+.simbox .fill-bad{fill:var(--bad);stroke:none}
+.simbox .stroke-ok{stroke:var(--ok);fill:none;stroke-width:2.2}
+.simbox .stroke-bad{stroke:var(--bad);fill:none;stroke-width:2.2}
+.simbox text{fill:var(--ink);font:500 13px var(--f-body)}
+.simbox text.sm{font-size:11px;fill:var(--ink-2)}
+.simbox text.acc-t{fill:var(--c);font-weight:600}
+.simbox text.f{font-family:var(--f-math);font-style:italic;font-size:15px}
+.simbox text.mid{text-anchor:middle}
+.simbox text.halo{paint-order:stroke;stroke:var(--panel);stroke-width:3.5px;stroke-linejoin:round}
+.simbox .thick{stroke-width:6px;stroke-linecap:round;stroke-opacity:.6}
+.simbox text.end{text-anchor:end}
+@media (prefers-reduced-motion:reduce){.simbox *{animation:none!important}}
+@media print{.simbox .sim-controls,.simbox .sim-presets{display:none}.blk.sim:has(.simbox){display:none!important}}
 
 /* ---------- quiz ---------- */
 .blk.quiz{counter-reset:q}

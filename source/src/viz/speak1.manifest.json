@@ -1,0 +1,5 @@
+[
+  {"topic": "sp-sound", "name": "stress-rhythm", "where": "after-key"},
+  {"topic": "sp-describe", "name": "trend-describer", "where": "after-ex"},
+  {"topic": "sp-answer", "name": "prep-builder", "where": "after-ex"}
+]

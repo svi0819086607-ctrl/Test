@@ -1,0 +1,6 @@
+[
+  {"topic": "wd-civ", "name": "civ-map", "where": "after-key"},
+  {"topic": "wd-modern", "name": "modern-chain", "where": "after-origin"},
+  {"topic": "wd-ww2", "name": "ww2-timeline", "where": "after-ex"},
+  {"topic": "wd-rights", "name": "rights-generations", "where": "after-ex"}
+]

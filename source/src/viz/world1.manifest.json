@@ -1,0 +1,6 @@
+[
+  {"topic": "wd-global", "name": "exchange-rate", "where": "after-ex"},
+  {"topic": "wd-env", "name": "greenhouse-effect", "where": "after-key"},
+  {"topic": "wd-geo", "name": "time-zone-scale", "where": "after-ex"},
+  {"topic": "wd-suff", "name": "sufficiency-model", "where": "after-key"}
+]

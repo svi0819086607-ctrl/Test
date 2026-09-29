@@ -1,0 +1,6 @@
+[
+  {"topic": "gr-tenses", "name": "tense-timeline", "where": "after-key"},
+  {"topic": "gr-conditionals", "name": "conditional-dial", "where": "after-key"},
+  {"topic": "gr-passive", "name": "passive-transformer", "where": "after-ex"},
+  {"topic": "gr-reported", "name": "backshift-converter", "where": "after-ex"}
+]

@@ -1,0 +1,7 @@
+[
+  {"topic": "gr-relative", "name": "relative-picker", "where": "after-key"},
+  {"topic": "gr-modal", "name": "certainty-meter", "where": "after-key"},
+  {"topic": "gr-verbpat", "name": "verb-pattern-flip", "where": "after-ex"},
+  {"topic": "gr-advanced", "name": "inversion-transformer", "where": "after-ex"},
+  {"topic": "gr-structure", "name": "agreement-diagram", "where": "after-key"}
+]

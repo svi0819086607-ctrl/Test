@@ -46,6 +46,7 @@
         t.classList.toggle('collapsed', collapsed);
         fold.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
         fold.lastChild.textContent = collapsed ? 'เปิดอ่าน' : 'ย่อ';
+        if (!collapsed && window.M6SIM) window.M6SIM.mountIn(t);
       }
       folders[t.id] = setFold; setters.push(setFold);
       setFold(!expandAll);

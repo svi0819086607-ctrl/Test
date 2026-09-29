@@ -1,0 +1,6 @@
+[
+  {"topic": "sc-spacetech", "name": "satellite-orbits", "where": "after-ex"},
+  {"topic": "sc-structure", "name": "seismic-waves", "where": "after-ex"},
+  {"topic": "sc-plate", "name": "plate-boundaries", "where": "after-key"},
+  {"topic": "sc-plate", "name": "seafloor-stripes", "where": "after-ex"}
+]

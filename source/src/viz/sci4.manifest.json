@@ -1,0 +1,5 @@
+[
+  {"topic": "sc-hazard", "name": "volcano-types", "where": "after-key"},
+  {"topic": "sc-hazard", "name": "earthquake-locator", "where": "after-ex"},
+  {"topic": "sc-hazard", "name": "tsunami-speed", "where": "after-ex"}
+]

@@ -1,0 +1,16 @@
+# manifests included in the default (release) build, one per line
+exemplar
+sci1
+speak2
+gram1
+math1
+world3
+world1
+sci2
+lang1
+sci4
+math2
+speak1
+world2
+gram2
+sci3

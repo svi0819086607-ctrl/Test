@@ -1,0 +1,7 @@
+[
+  {"topic": "lg-vocab", "name": "word-builder", "where": "after-key"},
+  {"topic": "lg-phrase", "name": "collocation-web", "where": "after-key"},
+  {"topic": "lg-essay", "name": "text-type-map", "where": "after-key"},
+  {"topic": "lg-critical", "name": "fact-opinion-spectrum", "where": "after-key"},
+  {"topic": "lg-edit", "name": "punctuation-cheat", "where": "after-key"}
+]
