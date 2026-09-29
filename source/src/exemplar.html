@@ -1,0 +1,116 @@
+<!-- ======================================================================
+  EXEMPLAR — shows every component. Fragments are CONTENT ONLY:
+  (optional) <section class="cheat"> then one or more <article class="topic">.
+  No <html>/<head>/<body>, no <style>, no <script>. The build adds the
+  subject header, topic index chips, topic numbers, read/fold buttons and
+  turns .q lists into clickable A/B/C/D (or ก/ข/ค/ง) bubbles.
+  SVG: use viewBox width 360 (text 11-13px stays readable on phones); colours via
+  classes ink/acc/dim/fill-acc/fill-ink/fill-panel and text classes sm/acc-t/f.
+  Tables: avoid .wide unless >= 5 columns (default tables wrap to fit).
+  ====================================================================== -->
+
+<!-- Every fragment starts with a strand title (a <p>, not an <h>), then its cheat sheet. -->
+<p class="strand-title" role="heading" aria-level="3">ส่วนที่ 1 <small>กาล เงื่อนไข และ passive</small></p>
+
+<section class="cheat">
+  <h3><span>โพยส่วนที่ 1</span></h3>
+  <ul>
+    <li><b>Zero</b> if + present, present → ข้อเท็จจริงทั่วไป</li>
+    <li><b>First</b> if + present, will + V1 → เป็นไปได้ในอนาคต</li>
+    <li><b>Second</b> if + past, would + V1 → ไม่จริงตอนนี้</li>
+    <li><b>Third</b> if + past perfect, would have + V3 → ไม่จริงในอดีต</li>
+  </ul>
+</section>
+
+<article class="topic" id="gr-conditionals" data-short="Conditionals">
+  <header class="topic-head"><h3>Conditionals — ประโยคเงื่อนไข (if)</h3></header>
+
+  <section class="blk key">
+    <h4>ใจความ</h4>
+    <p>ประโยคเงื่อนไขมี 2 ส่วน คือ <b>if-clause</b> (เงื่อนไข) และ <b>main clause</b> (ผลลัพธ์) เลือกชนิดตาม “โอกาสเป็นจริง” ของเรื่องนั้น</p>
+    <div class="tw">
+      <table>
+        <thead><tr><th>ชนิด</th><th>if-clause</th><th>main clause</th><th>ใช้เมื่อ</th></tr></thead>
+        <tbody>
+          <tr><th>Zero</th><td>present simple</td><td>present simple</td><td>ข้อเท็จจริง / วิทยาศาสตร์</td></tr>
+          <tr><th>First</th><td>present simple</td><td>will + V1</td><td>เป็นไปได้จริงในอนาคต</td></tr>
+          <tr><th>Second</th><td>past simple</td><td>would + V1</td><td>ไม่จริงตอนนี้ / เป็นไปได้ยาก</td></tr>
+          <tr><th>Third</th><td>past perfect</td><td>would have + V3</td><td>ไม่จริงในอดีต (เสียดาย)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cols">
+      <div class="col"><h5>If I <u>were</u> you…</h5><p>ใน Second conditional ใช้ <b>were</b> ได้กับทุกประธาน (แบบทางการ)</p></div>
+      <div class="col"><h5>unless = if … not</h5><p><span class="en">Unless you hurry, you’ll be late.</span> (ห้ามเติม not ซ้ำ)</p></div>
+    </div>
+  </section>
+
+  <section class="blk origin">
+    <h4>ที่มา</h4>
+    <p>ทำไม “ไม่จริงตอนนี้” ต้องใช้ <mark>past tense</mark>? เพราะภาษาอังกฤษใช้ past เป็นสัญญาณของ “ระยะห่าง” ไม่ได้ห่างแค่เวลา แต่ห่างจากความจริงด้วย
+    <span class="en">If I had a car</span> จึงหมายถึง “ตอนนี้ฉันไม่มีรถ” และถ้าจะพูดถึงอดีตที่แก้ไม่ได้แล้ว ก็ถอยไปอีกขั้นเป็น past perfect</p>
+    <p>ส่วน <b>were</b> ของ <span class="en">If I were you</span> เป็นร่องรอยของ subjunctive ในภาษาอังกฤษโบราณ ที่ใช้รูปกริยาพิเศษเมื่อพูดถึงสิ่งที่ไม่จริง</p>
+  </section>
+
+  <section class="blk ex">
+    <h4>ตัวอย่าง</h4>
+    <div class="eg">
+      <p class="eg-q">เปลี่ยนเป็นประโยคเงื่อนไข: “He didn’t study, so he failed.”</p>
+      <ol class="steps">
+        <li>เรื่องนี้เกิดในอดีตและแก้ไม่ได้ → Third conditional</li>
+        <li>กลับความจริง: didn’t study → <b>had studied</b>, failed → <b>wouldn’t have failed</b></li>
+      </ol>
+      <p class="eg-a"><span class="en">If he had studied, he wouldn’t have failed.</span></p>
+    </div>
+    <p class="tip">ถ้าเรื่องนั้น “จบไปแล้ว” ให้นึกถึง Third เสมอ: had + V3 คู่กับ would have + V3</p>
+  </section>
+
+  <section class="blk trap">
+    <h4>ระวัง</h4>
+    <ul>
+      <li>ห้ามใช้ <b>will</b> หรือ <b>would</b> ใน if-clause (ผิด: <span class="en">If it will rain…</span>)</li>
+      <li>Mixed conditional: อดีตเป็นเหตุ ปัจจุบันเป็นผล → <span class="en">If I had studied, I would be a doctor now.</span></li>
+    </ul>
+  </section>
+
+  <section class="blk quiz">
+    <h4>ลองทำ</h4>
+    <div class="q" data-ans="2">
+      <p class="q-text">If I ______ rich, I would travel the world.</p>
+      <ul class="opts"><li>am</li><li>were</li><li>will be</li><li>had been</li></ul>
+      <p class="why">เฉลย: <b>were</b> — ไม่จริงตอนนี้ → Second conditional (if + past simple)</p>
+    </div>
+    <div class="sa">
+      <p class="q-text">เขียนประโยค Second conditional จาก “I don’t have time, so I can’t join you.”</p>
+      <details><summary>ดูเฉลย</summary><p><span class="en">If I had time, I could join you.</span></p></details>
+    </div>
+  </section>
+</article>
+
+<!-- ============ components gallery (math / diagrams / flow / timeline) ============ -->
+<article class="topic" id="demo-gallery" data-short="Components">
+  <header class="topic-head"><h3>Components gallery</h3></header>
+  <section class="blk key">
+    <h4>ใจความ</h4>
+    <p>ผลรวม <span class="f"><span class="bigop"><i>n</i><b>Σ</b><i><var>k</var>=1</i></span> <var>k</var> = <span class="frac"><i><var>n</var>(<var>n</var>+1)</i><i>2</i></span></span> และ <span class="f"><span class="bigop"><b class="txt">lim</b><i><var>x</var>→<var>a</var></i></span> <var>f</var>(<var>x</var>)</span></p>
+    <p class="formula"><var>x</var> = <span class="frac"><i>−<var>b</var> ± <span class="sqrt"><i><var>b</var><sup>2</sup> − 4<var>ac</var></i></span></i><i>2<var>a</var></i></span></p>
+    <p class="formula"><span class="f"><span class="bigop"><i><var>b</var></i><b>∫</b><i><var>a</var></i></span> <var>f</var>(<var>x</var>) d<var>x</var> = <var>F</var>(<var>b</var>) − <var>F</var>(<var>a</var>)</span></p>
+    <ol class="flow"><li>สมมติฐาน</li><li>ทดลอง</li><li>ข้อมูล</li><li>สรุป</li></ol>
+    <ol class="timeline">
+      <li><time>1914</time>สงครามโลกครั้งที่ 1 เริ่มขึ้น หลังเหตุลอบสังหารที่ซาราเยโว</li>
+      <li><time>1945</time>สงครามโลกครั้งที่ 2 สิ้นสุด และก่อตั้งสหประชาชาติ</li>
+    </ol>
+    <figure class="dg">
+      <svg viewBox="0 0 360 170" role="img" aria-label="กราฟพาราโบลาและจุดสูงสุด">
+        <line class="ink" x1="30" y1="140" x2="340" y2="140"/><line class="ink" x1="70" y1="10" x2="70" y2="155"/>
+        <path class="acc" d="M70 128 Q190 -50 310 128"/>
+        <line class="dim" x1="190" y1="39" x2="190" y2="140"/>
+        <circle class="fill-ink" cx="190" cy="39" r="4"/>
+        <text x="200" y="36" class="acc-t">จุดสูงสุด</text><text x="332" y="156" class="sm">x</text>
+      </svg>
+      <figcaption>ภาพ: ตัวอย่างการวาดกราฟด้วย SVG ที่ใช้สีจากธีม (ใช้ได้ทั้งโหมดสว่างและมืด)</figcaption>
+    </figure>
+    <p class="struct">CH3–CH2–OH   เอทานอล
+CH3–C(=O)–OH  กรดเอทาโนอิก</p>
+  </section>
+</article>
