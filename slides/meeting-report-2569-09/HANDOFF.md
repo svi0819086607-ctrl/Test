@@ -26,6 +26,8 @@ slides/meeting-report-2569-09/HANDOFF.md ส่วน "สำหรับ Claude
 
 ## สำหรับ Claude
 
+> **อัปเดต:** ทำคลิปทั้งชุดเสร็จแล้ว (`deck-with-narration.mp4` ใช้เสียง Sarah ครบ 38 หน้า) ผู้ใช้ขอเป็นวิดีโอ จึงยังไม่ได้วางคลิปลงใน Canva (ขั้นที่ 5–7) บทพากย์ชุดเดิม 17 คลิปถูกแทนด้วยชุดใหม่ 38 หน้าใน `scripts.json` และ API key ปัจจุบันไม่มีสิทธิ์ `user_read` endpoint subscription จึงตอบ 401 แต่ยังสร้างเสียงได้
+
 ### สถานะ
 - **Canva**
   - ฉบับที่ปรับดีไซน์แล้วคือ `DAHXgEHDk24` (แก้ไขที่ https://www.canva.com/d/CCcnuqH1Sh9Bxjn) ครบ 38 หน้า บันทึกแล้ว
