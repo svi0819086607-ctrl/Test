@@ -8,6 +8,8 @@
   const T = { pw: null, rows: [], search: '', room: '', sort: 'total_desc', timer: null, lastAt: null, confirmId: null };
 
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const A = (name, cls) => ART.svg(name, cls);
+  const tile = (name, tone = '') => `<span class="tile ${tone}">${A(name)}</span>`;
   const when = (s) => (s ? new Date(s).toLocaleString('th-TH', { dateStyle: 'short', timeStyle: 'short' }) : '-');
   const session = {
     get() { try { return sessionStorage.getItem(PW_KEY); } catch { return null; } },
@@ -17,7 +19,7 @@
   function viewLogin(note) {
     clearInterval(T.timer);
     app.innerHTML = `<section class="card stack" style="max-width:440px;margin:8vh auto 0">
-      <div class="center"><div style="font-size:3rem">🧑‍🏫</div><h2>ระบบครู MEDIAN ADVENTURE</h2>
+      <div class="center">${A('owl', 'login-pic')}<h2>ระบบครู MEDIAN ADVENTURE</h2>
         <p class="muted" style="margin:4px 0 0">เข้าสู่ระบบเพื่อตรวจคะแนนนักเรียนทุกคน</p></div>
       <form id="login" class="stack">
         <div class="field"><label for="pw">รหัสผ่านครู</label>
@@ -54,18 +56,18 @@
   function viewDash() {
     app.innerHTML = `
       <div class="hud">
-        <div class="who">🧑‍🏫 ระบบครู MEDIAN ADVENTURE<small>การหามัธยฐานจากตารางแจกแจงความน่าจะเป็น ม.6</small></div>
+        <div class="who">${A('owl', 'avatar')}<div>ระบบครู MEDIAN ADVENTURE<small>การหามัธยฐานจากตารางแจกแจงความน่าจะเป็น ม.6</small></div></div>
         <div class="chips">
           <span class="live"><i></i><span id="last"></span></span>
-          <button class="btn ghost small" id="chpw">เปลี่ยนรหัสผ่าน</button>
-          <button class="btn ghost small" id="logout">ออกจากระบบ</button>
+          <button class="btn ghost small" id="chpw">${A('iKey', 'i')} เปลี่ยนรหัสผ่าน</button>
+          <button class="btn ghost small" id="logout">${A('iLogout', 'i')} ออกจากระบบ</button>
         </div>
       </div>
       <div class="stack">
         <div class="stats" id="stats"></div>
         <section class="card stack">
           <div class="tools">
-            <div class="field"><label for="search">ค้นหาชื่อหรือเลขที่</label><input id="search" placeholder="พิมพ์ชื่อนักเรียน"></div>
+            <div class="field"><label for="search">ค้นหาชื่อหรือเลขที่</label><div class="with-icon">${A('iSearch', 'i')}<input id="search" placeholder="พิมพ์ชื่อนักเรียน"></div></div>
             <div class="field"><label for="room">ห้องเรียน</label><select id="room"></select></div>
             <div class="field"><label for="sort">เรียงลำดับ</label><select id="sort">
               <option value="total_desc">คะแนนรวม มากไปน้อย</option>
@@ -73,7 +75,7 @@
               <option value="room">ห้องและเลขที่</option>
               <option value="name">ชื่อ</option>
               <option value="recent">เล่นล่าสุด</option></select></div>
-            <button class="btn gold" id="csv">ดาวน์โหลด CSV</button>
+            <button class="btn gold" id="csv">${A('iDownload', 'i')} ดาวน์โหลด CSV</button>
           </div>
           <div class="table-scroll" id="tbl"></div>
         </section>
@@ -113,27 +115,27 @@
     const rows = filtered();
     const totals = rows.map((r) => r.total);
     const avg = rows.length ? (totals.reduce((a, b) => a + b, 0) / rows.length).toFixed(1) : '-';
-    const stat = (label, val) => `<div class="stat"><span>${label}</span><b>${val}</b></div>`;
+    const stat = (icon, tone, label, val) => `<div class="stat">${tile(icon, tone)}<div><span>${label}</span><b>${val}</b></div></div>`;
     document.getElementById('stats').innerHTML =
-      stat('นักเรียนที่เข้าเล่น', rows.length + ' คน') +
-      stat('เล่นจบแล้ว', rows.filter((r) => r.finished).length + ' คน') +
-      stat('คะแนนเฉลี่ย (เต็ม 300)', avg) +
-      stat('คะแนนสูงสุด', rows.length ? Math.max(...totals) : '-') +
-      stat('คะแนนต่ำสุด', rows.length ? Math.min(...totals) : '-');
+      stat('iUsers', 'violet', 'นักเรียนที่เข้าเล่น', rows.length + ' คน') +
+      stat('iFlag', 'green', 'เล่นจบแล้ว', rows.filter((r) => r.finished).length + ' คน') +
+      stat('iChart', 'blue', 'คะแนนเฉลี่ย (เต็ม 300)', avg) +
+      stat('iUp', 'gold', 'คะแนนสูงสุด', rows.length ? Math.max(...totals) : '-') +
+      stat('iDown', 'rose', 'คะแนนต่ำสุด', rows.length ? Math.min(...totals) : '-');
 
     document.getElementById('tbl').innerHTML = rows.length ? `<table class="list teacher">
       <tr><th>ลำดับ</th><th>ชื่อ-นามสกุล</th><th>ชั้น/ห้อง</th><th class="n">เลขที่</th>
         <th class="n">ด่าน 1</th><th class="n">ด่าน 2</th><th class="n">ด่าน 3</th><th class="n">รวม (300)</th>
         <th class="n">ตอบถูก</th><th>สถานะ</th><th>เล่นล่าสุด</th><th></th></tr>
       ${rows.map((r, i) => `<tr>
-        <td>${i + 1}</td><td class="name">${esc(r.name)}</td><td>${esc(r.room)}</td><td class="n">${r.number}</td>
+        <td>${T.sort === 'total_desc' && i < 3 ? `<span class="rk rk${i + 1}">${i + 1}</span>` : i + 1}</td><td class="name">${esc(r.name)}</td><td>${esc(r.room)}</td><td class="n">${r.number}</td>
         <td class="n">${r.l1}</td><td class="n">${r.l2}</td><td class="n">${r.l3}</td><td class="n"><b>${r.total}</b></td>
         <td class="n">${r.correct}/${r.answered}</td>
         <td><span class="pill ${r.finished ? 'done' : 'playing'}">${r.finished ? 'เล่นจบแล้ว' : 'กำลังเล่น'}</span></td>
         <td>${when(r.last_active_at)}</td>
         <td>${T.confirmId === r.id
           ? `<button class="btn danger small" data-act="del" data-id="${r.id}">ยืนยันลบ</button> <button class="btn ghost small" data-act="cancel">ยกเลิก</button>`
-          : `<button class="btn ghost small" data-act="detail" data-id="${r.id}">ประวัติ</button> <button class="btn ghost small" data-act="ask" data-id="${r.id}">ลบ</button>`}</td>
+          : `<button class="btn ghost small" data-act="detail" data-id="${r.id}">${A('iHistory', 'i')} ประวัติ</button> <button class="btn ghost small" data-act="ask" data-id="${r.id}">${A('iTrash', 'i')} ลบ</button>`}</td>
       </tr>`).join('')}</table>`
       : `<p class="muted center">${T.rows.length ? 'ไม่พบนักเรียนตามเงื่อนไขที่ค้นหา' : 'ยังไม่มีนักเรียนเข้าเล่น เมื่อมีนักเรียนลงทะเบียน รายชื่อจะปรากฏที่นี่โดยอัตโนมัติ'}</p>`;
   }
@@ -212,6 +214,7 @@
   }
 
   (async function boot() {
+    document.getElementById('scene').innerHTML = ART.scene('cave');
     if (!window.MA.configured) {
       app.innerHTML = `<section class="card stack"><h2>ยังไม่ได้เชื่อมต่อฐานข้อมูล</h2>
         <p>กรุณาตั้งค่า Supabase ในไฟล์ <code>config.js</code> ตามขั้นตอนใน README.md ก่อน</p></section>`;
