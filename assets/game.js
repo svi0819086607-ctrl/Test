@@ -3,13 +3,14 @@
 (function () {
   const app = document.getElementById('app');
   const overlay = document.getElementById('overlay');
+  const sceneEl = document.getElementById('scene');
   const TOKEN_KEY = 'ma_token';
   const SOUND_KEY = 'ma_sound';
 
   const LEVELS = {
-    1: { scene: 'forest', pic: '🌳', name: 'ป่ามหัศจรรย์แห่งความน่าจะเป็น', mission: 'สำรวจตารางแจกแจงความน่าจะเป็น', npc: '🧚', reward: '🗝️', rewardName: 'กุญแจป่ามหัศจรรย์' },
-    2: { scene: 'cave', pic: '⛰️', name: 'ถ้ำปริศนาตัวเลข', mission: 'ค้นหาตำแหน่งมัธยฐาน', npc: '🦉', reward: '💎', rewardName: 'เพชรแห่งมัธยฐาน' },
-    3: { scene: 'castle', pic: '🏰', name: 'ปราสาทพิชิตมัธยฐาน', mission: 'ปลดล็อกปราสาทและเอาชนะบอสตัวสุดท้าย', npc: '🛡️', reward: '🏆', rewardName: 'ถ้วยรางวัล MEDIAN MASTER' },
+    1: { scene: 'forest', pic: 'tree', name: 'ป่ามหัศจรรย์แห่งความน่าจะเป็น', mission: 'สำรวจตารางแจกแจงความน่าจะเป็น', npc: 'fairy', reward: 'key', rewardName: 'กุญแจป่ามหัศจรรย์' },
+    2: { scene: 'cave', pic: 'cave', name: 'ถ้ำปริศนาตัวเลข', mission: 'ค้นหาตำแหน่งมัธยฐาน', npc: 'owl', reward: 'diamond', rewardName: 'เพชรแห่งมัธยฐาน' },
+    3: { scene: 'castle', pic: 'castle', name: 'ปราสาทพิชิตมัธยฐาน', mission: 'ปลดล็อกปราสาทและเอาชนะบอสตัวสุดท้าย', npc: 'knight', reward: 'trophy', rewardName: 'ถ้วยรางวัล MEDIAN MASTER' },
   };
 
   const S = { token: null, questions: [], st: null, level: null, idx: 0, hintOpen: false, cumChecked: {}, busy: false };
@@ -90,16 +91,28 @@
   }
   const unlocked = (lv) => lv === 1 || levelStat(lv - 1).done;
   const stars = (score) => (score >= 100 ? 3 : score >= 60 ? 2 : score >= 20 ? 1 : 0);
-  const starText = (n) => '★'.repeat(n) + '☆'.repeat(3 - n);
+  const A = (name, cls) => ART.svg(name, cls);
+  const tile = (name, tone = '') => `<span class="tile ${tone}">${A(name)}</span>`;
+  const starText = (n) => A('starOn', 'i').repeat(n) + A('starOff', 'i').repeat(3 - n);
   function rank(score) {
-    if (score >= 260) return { icon: '👑', name: 'MEDIAN MASTER ระดับตำนาน', note: 'ยอดเยี่ยมมาก เข้าใจการหามัธยฐานอย่างแม่นยำ' };
-    if (score >= 200) return { icon: '🥇', name: 'นักผจญภัยระดับเชี่ยวชาญ', note: 'ดีมาก เหลือจุดเล็กน้อยให้ทบทวน' };
-    if (score >= 140) return { icon: '🥈', name: 'นักผจญภัยระดับก้าวหน้า', note: 'พอใช้ ลองทบทวนเฉลยข้อที่ผิดอีกครั้ง' };
-    return { icon: '🌱', name: 'นักผจญภัยฝึกหัด', note: 'ควรทบทวนการหาความน่าจะเป็นสะสมและบทนิยามของมัธยฐาน' };
+    if (score >= 260) return { icon: 'crown', name: 'MEDIAN MASTER ระดับตำนาน', note: 'ยอดเยี่ยมมาก เข้าใจการหามัธยฐานอย่างแม่นยำ' };
+    if (score >= 200) return { icon: 'medalGold', name: 'นักผจญภัยระดับเชี่ยวชาญ', note: 'ดีมาก เหลือจุดเล็กน้อยให้ทบทวน' };
+    if (score >= 140) return { icon: 'medalSilver', name: 'นักผจญภัยระดับก้าวหน้า', note: 'พอใช้ ลองทบทวนเฉลยข้อที่ผิดอีกครั้ง' };
+    return { icon: 'sprout', name: 'นักผจญภัยฝึกหัด', note: 'ควรทบทวนการหาความน่าจะเป็นสะสมและบทนิยามของมัธยฐาน' };
   }
 
-  function setScene(s) { document.body.dataset.scene = s; }
-  function show(html) { app.innerHTML = html; window.scrollTo(0, 0); }
+  function setScene(s) {
+    if (document.body.dataset.scene === s && sceneEl.innerHTML) return;
+    document.body.dataset.scene = s; sceneEl.innerHTML = ART.scene(s);
+  }
+  let lastView = null;
+  // key เดิม = อัปเดตหน้าจอเดิม (เช่น หลังตอบคำถาม) จึงไม่เล่นแอนิเมชันกล้องและไม่เลื่อนจอ
+  function show(html, key) {
+    const same = key !== undefined && key === lastView;
+    lastView = key;
+    app.innerHTML = `<div class="view${same ? ' still' : ''}">${html}</div>`;
+    if (!same) window.scrollTo(0, 0);
+  }
   function closeOverlay() { overlay.hidden = true; overlay.innerHTML = ''; }
 
   // ───────── หน้าแรก ─────────
@@ -109,27 +122,13 @@
       <section class="title-screen">
         <h1 class="logo">MEDIAN ADVENTURE<small>ผจญภัยพิชิตดินแดนมัธยฐาน</small></h1>
         <p class="tagline">ใช้ความน่าจะเป็นสะสมฝ่าป่า ถ้ำ และปราสาท เพื่อเป็น MEDIAN MASTER</p>
-        <div class="world" aria-hidden="true">
-          <span class="cloud" style="left:6%;top:2%">☁️</span>
-          <span class="cloud" style="right:10%;top:10%;animation-duration:19s">☁️</span>
-          <svg viewBox="0 0 760 330" preserveAspectRatio="none">
-            <path d="M0 250 Q190 170 380 235 T760 205 V330 H0Z" fill="#58c56b"/>
-            <path d="M0 285 Q230 225 430 275 T760 255 V330 H0Z" fill="#3fae5a"/>
-            <path d="M70 290 C200 200 250 300 380 235 S560 150 660 190" fill="none" stroke="#fff3c4" stroke-width="12" stroke-linecap="round" stroke-dasharray="4 22"/>
-          </svg>
-          <span class="spot hero" style="left:9%;top:82%">🧙</span>
-          <span class="spot" style="left:30%;top:64%">🌳</span>
-          <span class="spot" style="left:56%;top:58%">⛰️</span>
-          <span class="spot" style="left:86%;top:40%">🏰</span>
-          <span class="spot" style="left:70%;top:80%;font-size:2rem">🧰</span>
-          <span class="spot" style="left:93%;top:14%;font-size:2.2rem">🐲</span>
-        </div>
+        <div class="stage"><div class="world tilt">${ART.world({ hero: 0, badges: false })}</div></div>
         <div class="title-actions">
           ${note ? `<div class="msg">${esc(note)}</div>` : ''}
-          <button class="btn gold big" id="start">START GAME</button>
+          <button class="btn gold big" id="start">${A('iPlay', 'i')} START GAME</button>
           <div class="title-links">
-            <button class="btn ghost small" id="how">วิธีเล่นและกติกา</button>
-            <button class="btn ghost small" id="board">อันดับคะแนน</button>
+            <button class="btn ghost small" id="how">${A('iBook', 'i')} วิธีเล่นและกติกา</button>
+            <button class="btn ghost small" id="board">${A('iBoard', 'i')} อันดับคะแนน</button>
           </div>
           <a class="teacher-link" href="teacher.html">สำหรับครู: ตรวจคะแนนนักเรียน</a>
         </div>
@@ -141,6 +140,7 @@
     };
     document.getElementById('how').onclick = () => { sfx.click(); showRules(); };
     document.getElementById('board').onclick = () => { sfx.click(); showLeaderboard(); };
+    bindTilt();
   }
 
   const RULES = `
@@ -225,18 +225,18 @@
   function hud() {
     const t = totals(), p = S.st.player;
     return `<div class="hud">
-      <div class="who">🧙 ${esc(p.name)}<small>${esc(p.room)} เลขที่ ${esc(p.number)}</small></div>
+      <div class="who">${A('hero', 'avatar')}<div>${esc(p.name)}<small>${esc(p.room)} เลขที่ ${esc(p.number)}</small></div></div>
       <div class="chips">
-        <span class="chip" title="คะแนนรวม">⭐ ${t.score}/300</span>
-        <span class="chip" title="เหรียญ">🪙 ${t.correct}</span>
-        <span class="chip ok" title="ตอบถูก">✓ ${t.correct}</span>
-        <span class="chip bad" title="ตอบผิด">✗ ${t.wrong}</span>
-        <button class="icon-btn" id="snd" aria-label="เปิดหรือปิดเสียง">${soundOn ? '🔊' : '🔇'}</button>
+        <span class="chip" title="คะแนนรวม">${A('starOn', 'i')} ${t.score}/300</span>
+        <span class="chip" title="เหรียญ">${A('coin', 'i')} ${t.correct}</span>
+        <span class="chip ok" title="ตอบถูก">${A('check', 'i')} ${t.correct}</span>
+        <span class="chip bad" title="ตอบผิด">${A('cross', 'i')} ${t.wrong}</span>
+        <button class="icon-btn" id="snd" aria-label="เปิดหรือปิดเสียง">${A(soundOn ? 'soundOn' : 'soundOff')}</button>
       </div></div>`;
   }
   function bindHud() {
     const b = document.getElementById('snd');
-    if (b) b.onclick = () => { soundOn = !soundOn; store.set(SOUND_KEY, soundOn ? 'on' : 'off'); b.textContent = soundOn ? '🔊' : '🔇'; sfx.click(); };
+    if (b) b.onclick = () => { soundOn = !soundOn; store.set(SOUND_KEY, soundOn ? 'on' : 'off'); b.innerHTML = A(soundOn ? 'soundOn' : 'soundOff'); sfx.click(); };
   }
 
   // ───────── แผนที่ ─────────
@@ -246,45 +246,57 @@
     const nodes = [1, 2, 3].map((lv) => {
       const L = LEVELS[lv], st = levelStat(lv), open = unlocked(lv);
       return `<button class="node ${cur === lv ? 'current' : ''}" data-lv="${lv}" ${open ? '' : 'disabled'}>
-        <span class="pic">${open ? L.pic : '🔒'}</span>
+        <span class="pic">${A(open ? L.pic : 'lock')}</span>
         <span class="nm">ด่าน ${lv}<br>${esc(L.name)}</span>
         <span class="stars">${st.done ? starText(stars(st.score)) : '&nbsp;'}</span>
         <span class="sc">${st.done ? `${st.score}/100 คะแนน` : open ? `ทำแล้ว ${st.answered}/5 ข้อ` : 'ยังล็อกอยู่'}</span>
       </button>`;
     }).join('');
-    const bag = [1, 2, 3].map((lv) => `<span class="item ${levelStat(lv).done ? '' : 'locked'}">${LEVELS[lv].reward} ${esc(LEVELS[lv].rewardName)}</span>`).join('');
-    const heroX = { 1: 120, 2: 380, 3: 640 }[cur || 3];
+    const bag = [1, 2, 3].map((lv) => `<span class="item ${levelStat(lv).done ? '' : 'locked'}">${A(LEVELS[lv].reward, 'i')} ${esc(LEVELS[lv].rewardName)}</span>`).join('');
     show(`${hud()}
       <section class="stack">
-        <div class="map">
-          <svg viewBox="0 0 760 250" aria-hidden="true">
-            <text x="60" y="52" font-size="40">☁️</text><text x="560" y="40" font-size="34">☁️</text><text x="330" y="60" font-size="26">☁️</text>
-            <path d="M40 215 C140 120 220 240 380 170 S560 90 720 150" fill="none" stroke="#fff3c4" stroke-width="16" stroke-linecap="round"/>
-            <path d="M40 215 C140 120 220 240 380 170 S560 90 720 150" fill="none" stroke="#e0a94e" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 16"/>
-            <text x="120" y="170" font-size="64" text-anchor="middle">🌳</text>
-            <text x="175" y="188" font-size="40" text-anchor="middle">🌲</text>
-            <text x="380" y="150" font-size="68" text-anchor="middle">⛰️</text>
-            <text x="640" y="128" font-size="72" text-anchor="middle">🏰</text>
-            <text x="700" y="70" font-size="34" text-anchor="middle">🐲</text>
-            <text x="270" y="222" font-size="30" text-anchor="middle">🧰</text>
-            <text x="${heroX - 52}" y="225" font-size="44" text-anchor="middle">🧙</text>
-          </svg>
+        <div class="stage"><div class="map tilt">
+          ${ART.world({ hero: cur || 4, open: [1, 2, 3].map(unlocked) })}
           <div class="map-nodes">${nodes}</div>
-        </div>
+        </div></div>
         <div class="bag">${bag}</div>
         <div class="row" style="justify-content:center">
-          <button class="btn ghost small" id="board">อันดับคะแนน</button>
-          <button class="btn ghost small" id="how">กติกา</button>
+          <button class="btn ghost small" id="board">${A('iBoard', 'i')} อันดับคะแนน</button>
+          <button class="btn ghost small" id="how">${A('iBook', 'i')} กติกา</button>
           ${S.st.finished ? '<button class="btn gold small" id="final">ดูผลสรุปทั้งเกม</button>' : ''}
-          <button class="btn ghost small" id="out">ออกจากระบบ</button>
+          <button class="btn ghost small" id="out">${A('iLogout', 'i')} ออกจากระบบ</button>
         </div>
       </section>`);
     bindHud();
-    app.querySelectorAll('.node').forEach((b) => (b.onclick = () => { sfx.click(); openLevel(+b.dataset.lv); }));
+    app.querySelectorAll('.node').forEach((b) => (b.onclick = () => { sfx.click(); zoomInto(b, () => openLevel(+b.dataset.lv)); }));
+    bindTilt();
     document.getElementById('board').onclick = showLeaderboard;
     document.getElementById('how').onclick = showRules;
     document.getElementById('out').onclick = () => { S.token = null; S.st = null; store.set(TOKEN_KEY, null); viewTitle(); };
     const f = document.getElementById('final'); if (f) f.onclick = viewFinal;
+  }
+
+  // ───────── มุมกล้อง ─────────
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function zoomInto(node, then) {
+    const map = app.querySelector('.map');
+    if (calm || !map) return then();
+    const m = map.getBoundingClientRect(), n = node.getBoundingClientRect();
+    map.style.transformOrigin = `${n.left + n.width / 2 - m.left}px ${n.top - m.top - 40}px`;
+    map.classList.add('zooming');
+    setTimeout(then, 430);
+  }
+  function bindTilt() {
+    const el = app.querySelector('.tilt');
+    if (!el || calm || !matchMedia('(hover: hover)').matches) return;
+    const stage = el.parentElement;
+    stage.onpointermove = (e) => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty('--rx', (-y * 7).toFixed(2) + 'deg'); el.style.setProperty('--ry', (x * 9).toFixed(2) + 'deg');
+      el.style.setProperty('--px', x.toFixed(3)); el.style.setProperty('--py', y.toFixed(3));
+    };
+    stage.onpointerleave = () => ['--rx', '--ry', '--px', '--py'].forEach((k) => el.style.removeProperty(k));
   }
 
   // ───────── ด่าน ─────────
@@ -332,21 +344,21 @@
       return `<button class="choice ${cls}" data-i="${i}" ${a || needCum ? 'disabled' : ''}>
         <span class="key">${'กขคง'[i]}</span><span>${esc(c)}</span></button>`;
     }).join('');
-    const boss = lv === 3 ? `<div class="boss"><span class="face" id="bossface">${st.correct >= 5 ? '😵' : '🐲'}</span>
+    const boss = lv === 3 ? `<div class="boss"><span class="face" id="bossface">${A(st.correct >= 5 ? 'dragonKO' : 'dragon')}</span>
         <div><div style="font-family:var(--display)">มังกรผู้เฝ้าปราสาท</div>
-        <div class="hp" aria-label="พลังชีวิตบอสเหลือ ${5 - st.correct} จาก 5">${'❤️'.repeat(5 - st.correct)}${'🖤'.repeat(st.correct)}</div></div></div>` : '';
+        <div class="hp" aria-label="พลังชีวิตบอสเหลือ ${5 - st.correct} จาก 5">${A('heart', 'i').repeat(5 - st.correct)}${A('heartOff', 'i').repeat(st.correct)}</div></div></div>` : '';
     const last = S.idx === qs.length - 1;
     let feedback = '';
     if (a) {
       feedback = `<div class="feedback ${a.correct ? 'ok' : 'bad'}">
-        <h3>${a.correct ? '🎉 ถูกต้อง! ได้ 20 คะแนน และ 1 เหรียญ 🪙' : '💥 ยังไม่ถูก ข้อนี้ไม่ได้คะแนน'}</h3>
+        <h3>${a.correct ? `${A('check', 'i')} ถูกต้อง! ได้ 20 คะแนน และ 1 เหรียญ ${A('coin', 'i')}` : `${A('cross', 'i')} ยังไม่ถูก ข้อนี้ไม่ได้คะแนน`}</h3>
         ${a.correct ? '' : `<div><b>คำใบ้:</b> ${esc(q.hint)}</div><div><b>คำตอบที่ถูกคือ</b> ${'กขคง'[a.answer]}. ${esc(q.choices[a.answer])}</div>`}
         <div class="solution"><b>เฉลยพร้อมวิธีคิด</b>\n${esc(a.solution)}</div></div>`;
     }
     show(`${hud()}
       <div class="level-head">
-        <div><h2>${L.pic} ด่าน ${lv} : ${esc(L.name)}</h2><p>ภารกิจ: ${esc(L.mission)}</p></div>
-        <button class="btn ghost small" id="tomap">กลับแผนที่</button>
+        <div class="lv-title">${A(L.pic, 'lv-pic')}<div><h2>ด่าน ${lv} : ${esc(L.name)}</h2><p>ภารกิจ: ${esc(L.mission)}</p></div></div>
+        <button class="btn ghost small" id="tomap">${A('iMap', 'i')} กลับแผนที่</button>
       </div>
       <div class="row spread" style="color:#fff;font-family:var(--display)">
         <span>ข้อ ${S.idx + 1} จาก ${qs.length}</span>
@@ -355,7 +367,7 @@
       <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${st.answered}" aria-label="ความคืบหน้าของด่าน">${prog}</div>
       ${boss}
       <section class="card stack">
-        <div class="npc"><span class="face">${L.npc}</span><div class="bubble">${esc(q.story)}</div></div>
+        <div class="npc"><span class="face">${A(L.npc)}</span><div class="bubble">${esc(q.story)}</div></div>
         ${tableHtml(q, !!a)}
         ${q.cumFill && !a ? `<div class="row" style="justify-content:center">
             <span class="muted">เติมความน่าจะเป็นสะสมในแถวล่างให้ครบ แล้วกดตรวจเพื่อปลดล็อกตัวเลือก</span>
@@ -363,15 +375,15 @@
             <div id="cummsg" class="msg info" hidden></div>` : ''}
         <div><div class="qno">คำถามข้อ ${S.idx + 1}</div><div class="prompt">${esc(q.prompt)}</div></div>
         <div class="choices">${choices}</div>
-        ${!a ? `<div><button class="btn ghost small" id="hintbtn">💡 ขอคำใบ้</button></div>
-               <div class="hint" id="hint" ${S.hintOpen ? '' : 'hidden'}>💡 ${esc(q.hint)}</div>` : ''}
+        ${!a ? `<div><button class="btn ghost small" id="hintbtn">${A('bulb', 'i')} ขอคำใบ้</button></div>
+               <div class="hint" id="hint" ${S.hintOpen ? '' : 'hidden'}>${A('bulb', 'i')} ${esc(q.hint)}</div>` : ''}
         <div id="err" class="msg" hidden></div>
         ${feedback}
         <div class="row spread">
-          <button class="btn ghost" id="prev" ${S.idx === 0 ? 'disabled' : ''}>ข้อก่อนหน้า</button>
-          ${a ? `<button class="btn gold" id="next">${last ? (st.done ? 'สรุปผลด่านนี้' : 'กลับไปทำข้อที่เหลือ') : 'ข้อถัดไป'}</button>` : ''}
+          <button class="btn ghost" id="prev" ${S.idx === 0 ? 'disabled' : ''}>${A('iPrev', 'i')} ข้อก่อนหน้า</button>
+          ${a ? `<button class="btn gold" id="next">${last ? (st.done ? 'สรุปผลด่านนี้' : 'กลับไปทำข้อที่เหลือ') : 'ข้อถัดไป'} ${A('iNext', 'i')}</button>` : ''}
         </div>
-      </section>`);
+      </section>`, `q-${q.id}`);
     bindHud();
     document.getElementById('tomap').onclick = viewMap;
     document.getElementById('prev').onclick = () => { S.idx--; S.hintOpen = false; viewQuestion(); };
@@ -440,9 +452,9 @@
     overlay.hidden = false;
     overlay.innerHTML = `<div class="card modal stack">
       <h2>ผ่านด่าน ${lv} แล้ว!</h2>
-      <div class="reward">${L.reward}</div>
+      <div class="reward"><span class="burst"></span><span class="spin3d">${A(L.reward)}</span></div>
       <div>ได้รับ <b>${esc(L.rewardName)}</b></div>
-      <div class="stars-big" style="color:var(--sun-deep)">${starText(stars(st.score))}</div>
+      <div class="stars-big">${starText(stars(st.score))}</div>
       <div class="bigscore">${st.score}<span style="font-size:1.2rem"> / 100</span></div>
       <div class="muted">ตอบถูก ${st.correct} ข้อ · ตอบผิด ${st.wrong} ข้อ</div>
       ${bossLine}
@@ -460,15 +472,15 @@
     const t = totals(), r = rank(t.score);
     const boxes = [1, 2, 3].map((lv) => {
       const st = levelStat(lv);
-      return `<div class="box"><span>${LEVELS[lv].pic} ด่าน ${lv}</span><b>${st.score}/100</b>
-        <span class="muted">ถูก ${st.correct} · ผิด ${st.wrong}</span><div style="color:var(--sun-deep)">${starText(stars(st.score))}</div></div>`;
+      return `<div class="box">${A(LEVELS[lv].pic, 'box-pic')}<span>ด่าน ${lv}</span><b>${st.score}/100</b>
+        <span class="muted">ถูก ${st.correct} · ผิด ${st.wrong}</span><div class="stars">${starText(stars(st.score))}</div></div>`;
     }).join('');
     show(`${hud()}
       <section class="card stack center">
-        <div class="reward">🏆</div>
+        <div class="reward"><span class="burst"></span><span class="spin3d">${A('trophy')}</span></div>
         <h2>สรุปผลการผจญภัย</h2>
         <div class="bigscore">${t.score}<span style="font-size:1.2rem"> / 300 คะแนน</span></div>
-        <div><span style="font-size:2rem">${r.icon}</span>
+        <div>${A(r.icon, 'rank-pic')}
           <div style="font-family:var(--display);font-size:1.25rem">${esc(r.name)}</div>
           <div class="muted">${esc(r.note)}</div></div>
         <div class="summary">${boxes}</div>
@@ -490,7 +502,7 @@
       return `<h3>อันดับคะแนน 30 อันดับแรก</h3><div class="table-scroll"><table class="list">
         <tr><th>อันดับ</th><th>ชื่อ</th><th>ห้อง</th><th class="n">คะแนน</th><th>สถานะ</th></tr>
         ${rows.map((r, i) => `<tr class="${me && me.name === r.name && me.room === r.room ? 'me' : ''}">
-          <td>${['🥇', '🥈', '🥉'][i] || i + 1}</td><td>${esc(r.name)}</td><td>${esc(r.room)}</td>
+          <td>${i < 3 ? `<span class="rk rk${i + 1}">${i + 1}</span>` : i + 1}</td><td>${esc(r.name)}</td><td>${esc(r.room)}</td>
           <td class="n">${r.total}</td><td>${r.finished ? 'เล่นจบแล้ว' : 'กำลังเล่น'}</td></tr>`).join('')}
         </table></div>`;
     } catch (ex) { return `<div class="msg">${esc(ex.message)}</div>`; }
