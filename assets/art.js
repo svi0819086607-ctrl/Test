@@ -237,7 +237,7 @@
   }
 
   // แผนที่ดินแดนมัธยฐาน: hero = 0 (จุดเริ่ม) 1-3 (หน้าด่าน) 4 (จบเกม), open = ด่านที่ปลดล็อกแล้ว
-  const NODES = [[215, 348], [535, 342], [740, 242]];
+  const NODES = [[215, 348], [535, 364], [740, 276]];
   function world(o = {}) {
     const open = o.open || [true, true, true];
     const r = rng(7);
@@ -246,7 +246,7 @@
       const x = 20 + r() * 860, y = 388 + r() * 34, c = ['#ff8fb3', '#fff', '#ffe07a', '#c58bff'][(r() * 4) | 0];
       flowers += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3.2" fill="${c}"/><circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="1.2" fill="#e89b00"/>`;
     }
-    const heroPos = [[36, 312], [104, 254], [428, 250], [640, 152], [790, 176]][o.hero ?? 0];
+    const heroPos = [[36, 312], [104, 254], [426, 272], [634, 186], [800, 200]][o.hero ?? 0];
     const badges = o.badges === false ? '' : NODES.map(([x, y], i) => open[i]
       ? `<g><circle cx="${x}" cy="${y + 3}" r="19" fill="#b9791a"/><circle cx="${x}" cy="${y}" r="19" fill="#ffc531" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y + 7}" text-anchor="middle" font-family="Mitr, sans-serif" font-weight="700" font-size="21" fill="#4a3200">${i + 1}</text></g>`
       : `<g><circle cx="${x}" cy="${y + 3}" r="19" fill="#6a7191"/><circle cx="${x}" cy="${y}" r="19" fill="#aab2cf" stroke="#fff" stroke-width="3"/>${place('lock', x - 10, y - 13, 20)}</g>`).join('');
@@ -263,11 +263,15 @@
       <path d="M540 364 Q740 108 940 334 V430 H540Z" fill="#7dd67f"/>
       <path d="M0 336 Q200 276 420 326 T900 296 V430 H0Z" fill="#5fc86a"/>
       <path d="M0 386 Q250 336 480 381 T900 366 V430 H0Z" fill="#3fae5a"/>
-      <path d="M30 414 C110 384 140 348 215 348 C300 348 330 398 420 376 C500 354 480 344 535 342 C640 336 650 262 740 236" fill="none" stroke="#d9b56c" stroke-width="28" stroke-linecap="round"/>
-      <path d="M30 414 C110 384 140 348 215 348 C300 348 330 398 420 376 C500 354 480 344 535 342 C640 336 650 262 740 236" fill="none" stroke="#fff0c2" stroke-width="21" stroke-linecap="round"/>
-      <path d="M30 414 C110 384 140 348 215 348 C300 348 330 398 420 376 C500 354 480 344 535 342 C640 336 650 262 740 236" fill="none" stroke="#e3c184" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 17"/>
-      ${place('castle', 650, 74, 180)}
-      ${place('cave', 430, 180, 210)}
+      <path d="M30 414 C110 384 140 348 215 348 C300 348 330 398 420 376 C500 358 480 358 535 358 C650 356 670 300 740 268" fill="none" stroke="#d9b56c" stroke-width="28" stroke-linecap="round"/>
+      <path d="M30 414 C110 384 140 348 215 348 C300 348 330 398 420 376 C500 358 480 358 535 358 C650 356 670 300 740 268" fill="none" stroke="#fff0c2" stroke-width="21" stroke-linecap="round"/>
+      <path d="M30 414 C110 384 140 348 215 348 C300 348 330 398 420 376 C500 358 480 358 535 358 C650 356 670 300 740 268" fill="none" stroke="#e3c184" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 17"/>
+      <ellipse cx="740" cy="252" rx="128" ry="16" fill="#5fbf68"/>
+      ${place('castle', 650, 92, 180)}
+      <path d="M636 262 Q650 240 668 252 Q676 240 692 254 L700 266 H636Z M780 266 L788 254 Q804 240 812 252 Q830 240 846 262Z" fill="#3fae5a"/>
+      <ellipse cx="535" cy="352" rx="124" ry="14" fill="#4fb85c"/>
+      ${place('cave', 430, 196, 210)}
+      <path d="M420 362 Q432 340 450 352 Q458 342 472 356 L476 364Z M596 364 L602 354 Q616 340 628 352 Q642 342 652 362Z" fill="#3fae5a"/>
       ${place('pine', 300, 250, 58)}${place('tree', 58, 214, 96)}${place('pine', 30, 262, 60)}${place('tree', 236, 212, 104)}${place('tree', 140, 190, 122)}${place('pine', 110, 286, 52)}
       ${place('pine', 610, 300, 46)}${place('pine', 846, 250, 50)}
       <ellipse cx="380" cy="402" rx="26" ry="12" fill="#2f9c4e"/><ellipse cx="402" cy="406" rx="18" ry="9" fill="#37ab58"/><ellipse cx="690" cy="392" rx="30" ry="12" fill="#2f9c4e"/>

@@ -182,7 +182,7 @@
             <div class="field"><label for="pin">รหัส PIN 4 หลัก (ตั้งเอง)</label>
               <input id="pin" type="password" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" required></div>
           </div>
-          <div class="msg info">จำรหัส PIN ไว้ ใช้กลับมาเล่นต่อด้วยเลขที่เดิม และกันไม่ให้ผู้อื่นเล่นแทน</div>
+          <div class="msg info"><b>เคยลงทะเบียนแล้ว หรือเปลี่ยนเครื่อง?</b> กรอกชั้น/ห้อง เลขที่ และรหัส PIN เดิม แล้วเล่นต่อจากคะแนนเดิมได้เลย<br>ผู้เล่นใหม่: ตั้งรหัส PIN เองและจำไว้ ใช้กันไม่ให้ผู้อื่นเล่นแทน</div>
           <div id="err" class="msg" hidden></div>
           <details open><summary style="font-family:var(--display);cursor:pointer">วิธีเล่นและกติกา</summary>${RULES}</details>
           <div class="row spread">
