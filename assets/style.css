@@ -76,7 +76,7 @@ button, input, select { font: inherit; color: inherit; }
   color: var(--sun); letter-spacing: .02em;
   text-shadow: 0 4px 0 var(--sun-deep), 0 8px 0 #1f2452, 0 14px 24px rgba(31, 36, 82, .35);
 }
-.logo small { display: block; font-size: .52em; color: #fff; text-shadow: 0 3px 0 #1f2452; letter-spacing: .14em; margin-top: 10px; }
+.logo small { display: block; font-size: clamp(1rem, 5.2vw, .52em); color: #fff; text-shadow: 0 3px 0 #1f2452; letter-spacing: .03em; margin-top: 10px; overflow-wrap: anywhere; }
 .tagline { font-family: var(--display); font-size: clamp(1rem, 3.6vw, 1.35rem); margin: 14px 0 0; text-shadow: 0 2px 0 rgba(31, 36, 82, .45); }
 .world { margin: 14px auto 0; max-width: 780px; border-radius: 28px; overflow: hidden; background: linear-gradient(180deg, #7fd6ff, #d6f6ff 70%); box-shadow: 0 12px 0 rgba(31, 36, 82, .18), 0 26px 50px rgba(31, 36, 82, .28); border: 5px solid #fff; }
 .world-svg { display: block; width: 100%; height: auto; }
@@ -340,3 +340,12 @@ svg.i { width: 1.25em; height: 1.25em; flex: none; vertical-align: -0.24em; }
 table.list.teacher tr:hover td { background: #f6f3ff; }
 table.list.teacher th { position: sticky; top: 0; background: var(--paper); }
 .view.still { animation: none; }
+
+/* กันหน้าจอล้นด้านข้างบนมือถือ (Safari บน iPhone) */
+html { overflow-x: clip; }
+body { overflow-x: hidden; max-width: 100vw; }
+.wrap { width: 100%; min-width: 0; }
+.title-screen { padding-top: 24px; overflow-wrap: anywhere; }
+.logo { overflow-wrap: anywhere; }
+.stage, .world, .map { max-width: 100%; }
+@media (max-width: 480px) { .btn.big { font-size: 1.25rem; padding: 14px 26px; } .title-links .btn { font-size: .85rem; padding: 7px 11px; } }
