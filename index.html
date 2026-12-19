@@ -15,7 +15,7 @@
   --cV:#b57bff; --cA:#5c9dff; --cC:#35e8d6; --mCs:#f2c14e; --mCa:#e58f4a; --mZn:#aab6c4;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font-family:'Prompt',system-ui,'Noto Sans Thai',sans-serif;overflow-x:hidden}
+html,body{margin:0;min-height:100%;background:var(--bg);background-image:radial-gradient(900px 420px at 50% -80px,rgba(129,182,76,.13),transparent 70%);background-repeat:no-repeat;color:var(--txt);font-family:'Prompt',system-ui,'Noto Sans Thai',sans-serif;overflow-x:hidden}
 button,input{font-family:inherit;color:inherit}
 button{cursor:pointer;border:0}
 #app{max-width:1080px;margin:0 auto;padding:8px 10px 18px}
@@ -54,10 +54,31 @@ header{display:flex;align-items:center;gap:8px;padding:4px 2px 8px}
 .ava{width:52px;height:52px;border-radius:10px;display:grid;place-items:center;font-size:23px;font-weight:800;flex:none;color:#fff;font-style:italic;font-family:Georgia,serif;transition:box-shadow .3s;overflow:hidden}
 .bcard h3{margin:0;font-size:16.5px} .bcard p{margin:2px 0 0;font-size:13px;color:var(--mut)}
 .bcard .tagn{font-size:11px;color:var(--green);font-weight:600;letter-spacing:.5px}
+.stars{display:flex;align-items:center;gap:4px;font-weight:800;letter-spacing:0!important}
 .bcard:hover .face{animation:nod .5s ease}
 @keyframes nod{40%{transform:translateY(2px) rotate(-3deg)}70%{transform:rotate(3deg)}}
 .stars{margin-left:auto;color:var(--gold);font-size:14px;letter-spacing:2px;white-space:nowrap;text-align:right}
-.elob{margin-left:auto;text-align:right;white-space:nowrap;font-weight:800;color:var(--gold);font-size:17px;line-height:1.1}
+.elob{margin-left:auto;text-align:right;white-space:nowrap;font-weight:800;color:var(--gold);font-size:22px;line-height:1.05;padding-left:6px}
+.elob em{display:block;font-style:normal;font-size:11px;font-weight:600;color:var(--green);margin-top:3px}
+.ic{width:1.2em;height:1.2em;vertical-align:-.22em;flex:none;display:inline-block}
+.ib .ic{width:19px;height:19px}.ib.elo .ic{margin-right:5px}
+.h6 .ic{color:var(--green);margin-right:3px}
+.ava.big{width:64px;height:64px;border-radius:16px;box-shadow:0 0 0 2px var(--tc,#55524e),0 6px 14px rgba(0,0,0,.35)}
+.bmid{min-width:0;flex:1}
+.tier{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--tc);margin-top:5px;letter-spacing:.3px}
+.tier .pips{position:static;display:flex;gap:3px}
+.tier .pips i{width:14px;height:5px;border-radius:3px;background:#45423e;box-shadow:none}
+.tier .pips i.on{background:var(--tc)}
+#bossList .bcard{background:linear-gradient(100deg,color-mix(in srgb,var(--tc) 13%,var(--panel)) 0,var(--panel) 42%);border-color:transparent;position:relative;overflow:hidden;padding:13px 14px}
+#bossList .bcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tc)}
+#bossList .bcard:hover{border-color:var(--tc);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+#stageList .bcard{padding:14px;background:linear-gradient(100deg,#2f2d2a,var(--panel))}
+#stageList .ava{width:58px;height:58px;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),0 6px 14px rgba(0,0,0,.3);background-image:radial-gradient(circle at 30% 25%,rgba(255,255,255,.4),transparent 60%)}
+.won .ic{width:12px;height:12px;vertical-align:-2px}
+.back .ic{width:15px;height:15px}
+.rays{animation:spin 14s linear infinite;transform-origin:48px 48px}
+.big svg{display:block;margin:0 auto}
+@media (max-width:520px){.ava.big{width:54px;height:54px;border-radius:13px}.elob{font-size:19px}.bcard p{font-size:12px}}
 .elob small{display:block;font-size:10.5px;color:var(--mut);font-weight:500;letter-spacing:.5px}
 .won{font-size:11px;background:var(--green);color:#fff;padding:1px 7px;border-radius:20px;margin-left:6px;font-weight:600}
 .h6{font-size:12.5px;color:var(--mut);font-weight:600;letter-spacing:.6px;margin:18px 2px 0}
@@ -258,7 +279,7 @@ svg text{font-family:'Prompt',sans-serif}
 .opt.lock{pointer-events:none}
 .expl{margin-top:10px;font-size:13.5px;color:#dcd9d1;background:#1f1e1c;border-radius:9px;padding:10px 12px;display:none;line-height:1.5}
 .expl.on{display:block;animation:fadeUp .3s ease}
-.big{font-size:54px;text-align:center;margin:0;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.big{font-size:54px;line-height:1;text-align:center;margin:0;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
 .center{text-align:center}
 #eStats{margin-top:8px}
 .eloLine{font-size:22px;font-weight:800;margin-top:8px;color:var(--gold)}
@@ -284,11 +305,11 @@ svg text{font-family:'Prompt',sans-serif}
 <div id="app">
   <header>
     <div class="logo"><span class="mark">λ</span><span>Quantum<b>Duel</b></span><small id="crumb"></small></div>
-    <button class="ib elo" id="bBoard" title="ตารางอันดับ ELO" aria-label="ตารางอันดับ ELO">🏆 <span id="myElo">800</span></button>
-    <button class="ib" id="bHelp" title="วิธีเล่น" aria-label="วิธีเล่น" style="display:none">?</button>
-    <button class="ib" id="bSfx" title="เสียงเอฟเฟกต์" aria-label="เสียงเอฟเฟกต์">🔊</button>
-    <button class="ib" id="bMus" title="เพลงประกอบ" aria-label="เพลงประกอบ">♪</button>
-    <button class="ib" id="bHome" title="กลับเมนู" aria-label="กลับเมนู" style="display:none">⌂</button>
+    <button class="ib elo" id="bBoard" title="ตารางอันดับ ELO" aria-label="ตารางอันดับ ELO"><i data-ic="trophy"></i><span id="myElo">800</span></button>
+    <button class="ib" id="bHelp" title="วิธีเล่น" aria-label="วิธีเล่น" style="display:none"><i data-ic="help"></i></button>
+    <button class="ib" id="bSfx" title="เสียงเอฟเฟกต์" aria-label="เสียงเอฟเฟกต์"><i data-ic="sound"></i></button>
+    <button class="ib" id="bMus" title="เพลงประกอบ" aria-label="เพลงประกอบ"><i data-ic="music"></i></button>
+    <button class="ib" id="bHome" title="กลับเมนู" aria-label="กลับเมนู" style="display:none"><i data-ic="home"></i></button>
   </header>
 
   <section class="screen on narrow" id="menu">
@@ -298,27 +319,27 @@ svg text{font-family:'Prompt',sans-serif}
       <p style="font-size:13px">เลือกด่านตามเนื้อหา แล้วท้าดวลนักฟิสิกส์ระดับโลก หรือชวนเพื่อนมาเล่น</p>
     </div>
     <div class="list" id="stageList"></div>
-    <button class="btn gray" id="bBoard2" style="width:100%">🏆 ตารางอันดับ ELO</button>
+    <button class="btn gray" id="bBoard2" style="width:100%"><i data-ic="trophy"></i> ตารางอันดับ ELO</button>
   </section>
 
   <section class="screen narrow" id="modes">
-    <button class="back" id="bBack">‹ เลือกด่าน</button>
+    <button class="back" id="bBack"><i data-ic="back"></i> เลือกด่าน</button>
     <div class="hero" style="padding-top:2px">
       <h1 id="stTitle" style="font-size:28px"></h1>
       <p id="stSub"></p>
     </div>
-    <div class="h6">🤖 เล่นกับบอต — เลือกนักฟิสิกส์ที่จะท้าดวล</div>
+    <div class="h6"><i data-ic="bot"></i> เล่นกับบอต — เลือกนักฟิสิกส์ที่จะท้าดวล</div>
     <div class="list" id="bossList" style="margin-top:8px"></div>
-    <div class="h6">👥 เล่นกับคน</div>
+    <div class="h6"><i data-ic="people"></i> เล่นกับคน</div>
     <div class="friend">
-      <button class="btn gray sm" id="bLocal">เครื่องเดียวกัน (2 คน)</button>
-      <button class="btn sm" id="bCreate">สร้างห้องออนไลน์</button>
+      <button class="btn gray sm" id="bLocal"><i data-ic="device"></i> เครื่องเดียวกัน (2 คน)</button>
+      <button class="btn sm" id="bCreate"><i data-ic="globe"></i> สร้างห้องออนไลน์</button>
       <div class="joinrow">
         <input class="inp" id="joinCode" inputmode="numeric" maxlength="4" placeholder="รหัสห้อง" aria-label="รหัสห้อง 4 หลัก">
         <button class="btn gray sm" id="bJoin">เข้าห้อง</button>
       </div>
     </div>
-    <button class="btn gray" id="bHow2" style="width:100%;margin-top:16px">📖 วิธีเล่น & หมากทั้งหมด</button>
+    <button class="btn gray" id="bHow2" style="width:100%;margin-top:16px"><i data-ic="book"></i> วิธีเล่น &amp; หมากทั้งหมด</button>
   </section>
 
   <section class="screen" id="game">
@@ -367,7 +388,7 @@ svg text{font-family:'Prompt',sans-serif}
 </div></div>
 
 <div class="modal" id="mBoard"><div class="card">
-  <h2>🏆 ตารางอันดับ ELO</h2>
+  <h2><i data-ic="trophy"></i> ตารางอันดับ ELO</h2>
   <p>ชนะคู่แข่งที่ ELO สูงกว่าได้แต้มมาก ชนะคนที่ต่ำกว่าได้น้อย — แพ้ก็เสียแต้มตามสัดส่วนเดียวกัน</p>
   <div class="joinrow" style="margin-top:8px"><input class="inp" id="nick" maxlength="16" placeholder="ชื่อเล่นของคุณ" aria-label="ชื่อเล่นของคุณ"><button class="btn gray sm" id="nickSave">บันทึกชื่อ</button></div>
   <div class="lb" id="lbList"></div>
@@ -608,7 +629,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* mode: 'ai' (side 0 = you, side 1 = bot) | 'local' (two people, one device) | 'net' (online room; me = my side) */
 const G={S:null,board:null,turn:0,sel:-1,busy:true,over:true,mode:'ai',me:0,boss:0,moveNo:1,bonus:false,waitQuiz:-1,
-  els:[],lost:[[],[]],acts:{},stats:[[],[]],log:[],flip:false};
+  els:[],lost:[[],[]],acts:{},stats:[[],[]],log:[],flip:false,gen:0};  // gen: bumped whenever a game starts or is left, so late async steps of an old game stop
 const MAX_TURNS=70;
 const vs=sq=>G.flip?48-sq:sq;                         // board square -> square as drawn
 const fxc=$('fx'),fxx=fxc.getContext('2d');let fxList=[],fxRun=false,cell=50;
@@ -642,8 +663,37 @@ function say(txt,think){const b=$('bubble'),av=$('avaTop');clearInterval(sayT);b
   sayT=setInterval(()=>{i+=2;b.textContent=txt.slice(0,i);if(i%6===0)Snd.play('talk');if(i>=txt.length){clearInterval(sayT);setTimeout(()=>av.classList.remove('talk'),150);}},30);}
 function mood(m,hold=3200){const f=$('avaTop').querySelector('.face');if(!f)return;f.setAttribute('data-m',m);clearTimeout(moodT);if(hold)moodT=setTimeout(()=>f.setAttribute('data-m','n'),hold);}
 
+/* line icons, drawn in the text colour */
+const ICP={
+  trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8M10 17h4"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.6 2.2c-.8.5-1.2 1-1.2 1.9"/><circle cx="12" cy="17" r=".6" fill="currentColor"/>',
+  sound:'<path d="M4 10v4h3l5 4V6l-5 4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  mute:'<path d="M4 10v4h3l5 4V6l-5 4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>',
+  music:'<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  home:'<path d="M4 11l8-7 8 7M6 10v9h12v-9M10 19v-5h4v5"/>',
+  bot:'<rect x="5" y="8" width="14" height="10" rx="3"/><path d="M12 8V5M3 12v3M21 12v3M9.5 16h5"/><circle cx="12" cy="4" r="1"/><circle cx="9.5" cy="12.5" r="1" fill="currentColor"/><circle cx="14.5" cy="12.5" r="1" fill="currentColor"/>',
+  people:'<circle cx="9" cy="8" r="3"/><path d="M3 19a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16.5 14a5 5 0 0 1 4.5 5"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/>',
+  book:'<path d="M4 5a2 2 0 0 1 2-2h5v16H6a2 2 0 0 0-2 2zM20 5a2 2 0 0 0-2-2h-5v16h5a2 2 0 0 1 2 2z"/>',
+  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z" fill="currentColor"/>',
+  star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z" fill="currentColor"/>',
+  globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  device:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+  back:'<path d="M15 5l-7 7 7 7"/>',
+  ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+  no:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[n]||''}</svg>`;
+document.querySelectorAll('[data-ic]').forEach(e=>e.outerHTML=ic(e.dataset.ic));
+function endIcon(k){
+  if(k==='win')return `<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><circle cx="48" cy="48" r="44" fill="#f7c948" opacity=".14"/><g class="rays" stroke="#f7c948" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>`<path d="M48 8v8" transform="rotate(${a} 48 48)"/>`).join('')}</g><path d="M32 26h32v16a16 16 0 0 1-32 0z" fill="#f7c948"/><path d="M32 30h-8a10 10 0 0 0 10 12M64 30h8a10 10 0 0 1-10 12" fill="none" stroke="#f7c948" stroke-width="4"/><path d="M44 57h8v9h-8z" fill="#d9a520"/><rect x="34" y="66" width="28" height="7" rx="3" fill="#f7c948"/><path d="M38 30q0 12 6 18" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/></svg>`;
+  if(k==='draw')return `<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="#b4b1aa" opacity=".16"/><circle cx="48" cy="48" r="30" fill="none" stroke="#b4b1aa" stroke-width="5"/><path d="M36 42h24M36 54h24" stroke="#f1efe9" stroke-width="6" stroke-linecap="round"/></svg>`;
+  return `<svg viewBox="0 0 96 96" width="96" height="96" aria-hidden="true"><circle cx="48" cy="48" r="40" fill="#e5533d" opacity=".16"/><path d="M48 14l8 18 20-6-8 20 16 12-20 6 2 20-18-10-18 10 2-20-20-6 16-12-8-20 20 6z" fill="#e5533d"/><path d="M40 40l16 16M56 40L40 56" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>`;}
+const TIER={800:['มือใหม่','#81b64c'],1000:['ฝึกหัด','#a8c64a'],1200:['ปานกลาง','#f7c948'],1400:['เก่ง','#f0a04b'],1700:['เชี่ยวชาญ','#ef7a4d'],2000:['ปรมาจารย์','#e5533d']};
+
 /* cartoon portrait of a physicist, drawn from a small spec */
-function face(f){const sk=f.skin||'#f1c9a5',h=f.hc||'#3a2e28',mc=f.mc||h;
+let faceN=0;
+function face(f){const sk=f.skin||'#f5d3b3',sk2='#d9a27c',h=f.hc||'#3a2e28',mc=f.mc||h,id='fg'+(faceN++);
   const HAIR={
     short:`<path d="M18.5,27 q-1,-16 13.5,-16 q14.5,0 13.5,16 q-3,-8 -13.5,-8 q-10.5,0 -13.5,8z"/>`,
     slick:`<path d="M18.5,27 q-1.5,-17 14,-16.5 q14,.5 13,16.5 q-2,-9 -8,-10.5 q-10,3 -19,10.5z"/>`,
@@ -651,19 +701,22 @@ function face(f){const sk=f.skin||'#f1c9a5',h=f.hc||'#3a2e28',mc=f.mc||h;
     wild:`<path d="M19,26 q1,-9 7,-11 q-1,4 1,6 q3,-5 9,-5 q-1,3 1,5 q3,-3 5,-2 q3,3 3,7 q-4,-6 -13,-6 q-9,0 -13,6z"/>`,
     bald:`<path d="M18.6,31 q-2.5,-9 1.5,-13 q-.6,7 .4,13z"/><path d="M45.4,31 q2.5,-9 -1.5,-13 q.6,7 -.4,13z"/>`,
     reced:`<path d="M18.8,28 q-1.5,-10 5,-14 q-2.5,5 -2.5,10z"/><path d="M45.2,28 q1.5,-10 -5,-14 q2.5,5 2.5,10z"/><path d="M24.5,13.8 q7.5,-4.5 15,0 q-7.5,-1.8 -15,0z"/>`};
-  let s=`<svg class="face" data-m="n" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="${f.bg}"/>`;
-  if(f.hair==='wild')s+=[[15,22,7],[19,13,7],[29,8,8],[40,10,7.5],[48,18,7],[13,31,5],[51,30,5]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${h}"/>`).join('');
-  s+=`<path d="M6,64 q2,-19 26,-19 q24,0 26,19z" fill="${f.suit||'#2b2a28'}"/><path d="M25,45.5 l7,9 7,-9z" fill="#f4f2ea"/>`;
-  s+=f.bow?`<path d="M26.5,49 l5.5,2.6 5.5,-2.6 v6.4 l-5.5,-2.6 -5.5,2.6z" fill="${f.tie||'#8c2f2f'}"/>`:`<path d="M30.4,48.5 h3.2 l1.6,11 -3.2,3.5 -3.2,-3.5z" fill="${f.tie||'#3d5a80'}"/>`;
-  s+=`<rect x="27.5" y="38" width="9" height="9" fill="${sk}"/><ellipse cx="18.6" cy="29" rx="2.2" ry="3.2" fill="${sk}"/><ellipse cx="45.4" cy="29" rx="2.2" ry="3.2" fill="${sk}"/><ellipse cx="32" cy="28" rx="13" ry="15" fill="${sk}"/>`;
+  let s=`<svg class="face" data-m="n" viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="${id}" cx="50%" cy="28%" r="85%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></radialGradient></defs><rect width="64" height="64" fill="${f.bg}"/><rect width="64" height="64" fill="url(#${id})"/><circle cx="32" cy="30" r="24" fill="#fff" opacity=".1"/>`;
+  if(f.hair==='wild')s+=[[15,22,7],[19,13,7],[29,8,8],[40,10,7.5],[48,18,7],[13,31,5],[51,30,5]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${h}"/>`).join('')+`<path d="M14,18 q6,-9 16,-9" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`;
+  s+=`<path d="M5,64 q2,-19.5 27,-19.5 q25,0 27,19.5z" fill="${f.suit||'#2b2a28'}"/><path d="M5,64 q2,-19.5 27,-19.5 v19.5z" fill="#fff" opacity=".07"/><path d="M24.5,45.3 l7.5,10 7.5,-10z" fill="#f7f5ee"/><path d="M24.5,45.3 l-5,3 8,12 4.5,-5z M39.5,45.3 l5,3 -8,12 -4.5,-5z" fill="#000" opacity=".22"/>`;
+  s+=f.bow?`<path d="M26.5,49 l5.5,2.6 5.5,-2.6 v6.4 l-5.5,-2.6 -5.5,2.6z" fill="${f.tie||'#8c2f2f'}"/><circle cx="32" cy="52.2" r="1.5" fill="#000" opacity=".3"/>`:`<path d="M30.4,48.5 h3.2 l1.6,11 -3.2,3.5 -3.2,-3.5z" fill="${f.tie||'#3d5a80'}"/>`;
+  s+=`<rect x="27.5" y="38" width="9" height="9" fill="${sk}"/><path d="M27.5,40.5 q4.5,4.5 9,0 v3.2 q-4.5,3.3 -9,0z" fill="${sk2}" opacity=".75"/><ellipse cx="18.6" cy="29" rx="2.3" ry="3.3" fill="${sk}"/><ellipse cx="45.4" cy="29" rx="2.3" ry="3.3" fill="${sk}"/><path d="M18.4,27.6 q1.2,1.4 .2,3M45.6,27.6 q-1.2,1.4 -.2,3" fill="none" stroke="${sk2}" stroke-width=".9" stroke-linecap="round"/><ellipse cx="32" cy="28" rx="13" ry="15" fill="${sk}"/><path d="M32,13 a13,15 0 0 1 0,30 a16,15 0 0 0 0,-30z" fill="${sk2}" opacity=".28"/>`;
+  s+=`<circle cx="23.6" cy="33" r="2.7" fill="#ea8a76" opacity=".3"/><circle cx="40.4" cy="33" r="2.7" fill="#ea8a76" opacity=".3"/>`;
   if(f.beard)s+=`<path d="M19.2,29 q-.2,22 12.8,22 q13,0 12.8,-22 q-2.5,9 -12.8,9 q-10.3,0 -12.8,-9z" fill="${h}"/>`;
   s+=`<g fill="${h}">${HAIR[f.hair]||''}</g>`;
-  s+=`<g fill="none" stroke="${f.hair==='wild'||f.hair==='bald'?'#8d8a84':h}" stroke-width="1.5" stroke-linecap="round"><path class="brow l" d="M23.5,22.8 q3,-1.6 6,-.2"/><path class="brow r" d="M34.5,22.6 q3,-1.4 6,.2"/></g>`;
-  s+=`<g class="eyes" fill="#2a2522"><circle cx="26.6" cy="27" r="1.75"/><circle cx="37.4" cy="27" r="1.75"/></g>`;
-  if(f.glasses)s+=`<g fill="rgba(255,255,255,.18)" stroke="#2a2522" stroke-width="1.3"><circle cx="26.6" cy="27" r="4.6"/><circle cx="37.4" cy="27" r="4.6"/><path d="M31.2,27 h1.6 M22,26.5 l-3,-1 M42,26.5 l3,-1" fill="none"/></g>`;
-  s+=`<path d="M32,29 q-1.8,4 .2,4.6" fill="none" stroke="#c79a78" stroke-width="1.3" stroke-linecap="round"/>`;
+  if(f.hair==='short'||f.hair==='slick'||f.hair==='wavy')s+=`<path d="M23.5,15.5 q8,-4.5 16,-1.5" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".28"/>`;
+  if(f.hair==='bald'||f.hair==='reced')s+=`<path d="M26,16.5 q5,-2.5 9,-1" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/>`;
+  s+=`<g fill="none" stroke="${f.hair==='wild'||f.hair==='bald'?'#8d8a84':h}" stroke-width="1.6" stroke-linecap="round"><path class="brow l" d="M23.3,22.6 q3.2,-1.8 6.4,-.2"/><path class="brow r" d="M34.3,22.4 q3.2,-1.6 6.4,.2"/></g>`;
+  s+=`<g class="eyes"><ellipse cx="26.6" cy="27" rx="2.9" ry="2.6" fill="#fff"/><ellipse cx="37.4" cy="27" rx="2.9" ry="2.6" fill="#fff"/><circle cx="26.9" cy="27.2" r="1.7" fill="#2a2522"/><circle cx="37.7" cy="27.2" r="1.7" fill="#2a2522"/><circle cx="27.5" cy="26.5" r=".6" fill="#fff"/><circle cx="38.3" cy="26.5" r=".6" fill="#fff"/></g>`;
+  if(f.glasses)s+=`<g fill="rgba(255,255,255,.16)" stroke="#2a2522" stroke-width="1.3"><circle cx="26.6" cy="27" r="4.8"/><circle cx="37.4" cy="27" r="4.8"/><path d="M31.4,27 h1.2 M21.8,26.5 l-3,-1 M42.2,26.5 l3,-1" fill="none"/></g><path d="M23.6,24.6 q1.6,-1.6 3.4,-1.8" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".8"/>`;
+  s+=`<path d="M32,29 q-1.9,4 .2,4.7 q1,.3 1.6,-.3" fill="none" stroke="${sk2}" stroke-width="1.3" stroke-linecap="round"/>`;
   const my=f.must||f.beard?40.4:38.6;
-  s+=`<g class="mouth" fill="none" stroke="${f.beard?'#f1c9a5':'#7a3b2e'}" stroke-width="1.7" stroke-linecap="round"><path class="m-n" d="M28.5,${my} q3.5,1.4 7,0"/><path class="m-h" d="M27.5,${my-.8} q4.5,4.6 9,0"/><path class="m-s" d="M28.5,${my+1.2} q3.5,-2.8 7,0"/></g>`;
+  s+=`<g class="mouth" fill="none" stroke="${f.beard?'#f5d3b3':'#8a3f30'}" stroke-width="1.7" stroke-linecap="round"><path class="m-n" d="M28.5,${my} q3.5,1.4 7,0"/><path class="m-h" d="M27.5,${my-.8} q4.5,4.6 9,0"/><path class="m-s" d="M28.5,${my+1.2} q3.5,-2.8 7,0"/></g>`;
   if(f.must)s+=`<path d="M24.2,36.6 q4,-4.2 7.8,-1.2 q3.8,-3 7.8,1.2 q-4,2.6 -7.8,.6 q-3.8,2 -7.8,-.6z" fill="${mc}"/>`;
   return s+'</svg>';}
 
@@ -688,7 +741,7 @@ function confetti(){const W=fxc.clientWidth,ps=[];const cols=['#81b64c','#f7c948
   fxAdd(2800,p=>{ps.forEach(q=>{const y=q[1]+p*q[3]*W*.5,x=q[0]+Math.sin(p*8+q[5])*20+q[2]*p*60;fxx.fillStyle=q[4];fxx.globalAlpha=1-p*p;fxx.fillRect(x,y,6,9);});});}
 
 /* bot strength by rating */
-const LV={800:{depth:1,time:500,noise:2.6},1200:{depth:2,time:700,noise:1.4},1600:{depth:3,time:1300,noise:.4},2000:{depth:5,time:2200,noise:0}};
+const LV={800:{depth:1,time:500,noise:2.6},1000:{depth:2,time:600,noise:2.4},1200:{depth:2,time:700,noise:1.2},1400:{depth:3,time:1000,noise:1},1700:{depth:4,time:1500,noise:.3},2000:{depth:5,time:2200,noise:0}};
 
 /* ===================== STAGE A UI: DUALITY ===================== */
 const NUC_SVG='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(30 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(-30 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(90 20 20)"/><circle cx="20" cy="20" r="3.6" fill="currentColor" stroke="none"/></svg>';
@@ -703,9 +756,13 @@ const UA={
   bosses:[
     {name:'อาร์เธอร์ คอมป์ตัน',short:'คอมป์ตัน',elo:800,desc:'ค.ศ. 1923 · แสดงว่าโฟตอนชนอิเล็กตรอนได้เหมือนอนุภาค',face:{bg:'#5aa9e6',hair:'slick',hc:'#2e2622',must:1},
      hi:'มาลองชนกันดูไหม? ผมถนัดเรื่องการชนเป็นพิเศษ',think:'โมเมนตัมก่อนชน = หลังชน',cap:['กระเจิงไปเลย!','p = h/λ ไม่เคยโกหก'],lost:['โอ๊ะ ผมลืมดูคลื่นของคุณ','ชนไม่โดนแฮะ'],win:'ฝึกเรื่องการชนอีกนิดนะ',lose:'ยอดเยี่ยม! คุณเข้าใจสมบัติอนุภาคของแสงแล้ว'},
+    {name:'จอร์จ พี. ทอมสัน',short:'จี.พี. ทอมสัน',elo:1000,desc:'ค.ศ. 1927 · ยิงอิเล็กตรอนผ่านแผ่นโลหะบางแล้วเห็นวงแหวนเลี้ยวเบน',face:{bg:'#3fb0a3',hair:'short',hc:'#6b5a48',glasses:1},
+     hi:'พ่อผมพิสูจน์ว่าอิเล็กตรอนเป็นอนุภาค ส่วนผมพิสูจน์ว่ามันเป็นคลื่น',think:'กำลังนับวงแหวนเลี้ยวเบน',cap:['วงแหวนสวยไหมล่ะ','คลื่นอิเล็กตรอนทะลุมาแล้ว'],lost:['แผ่นฟิล์มของผมขาดเลย','โอ๊ย มองไม่ทัน'],win:'ลองใช้ร่างคลื่นอ้อมหมากดูสิ',lose:'เก่งมาก! ต้องไปเล่าให้พ่อฟังแล้ว'},
     {name:'คลินตัน เดวิสสัน',short:'เดวิสสัน',elo:1200,desc:'ค.ศ. 1927 · พิสูจน์ว่าอิเล็กตรอนเลี้ยวเบนผ่านผลึกได้',face:{bg:'#6da544',hair:'reced',hc:'#b9b5ad',glasses:1,suit:'#3b3a38'},
      hi:'อิเล็กตรอนของผมเลี้ยวเบนผ่านผลึกนิกเกิลมาแล้ว กระดานนี้ง่ายกว่าเยอะ',think:'กำลังดูลวดลายการเลี้ยวเบน',cap:['เลี้ยวเบนมาโดนพอดี','ผลการทดลองยืนยัน'],lost:['หืม ลวดลายเปลี่ยนไป','ต้องจดบันทึกตานี้ไว้'],win:'การทดลองไม่เคยหลอกใคร',lose:'คุณอ่านคลื่นได้เฉียบกว่าเครื่องวัดของผม'},
-    {name:'หลุยส์ เดอ บรอยล์',short:'เดอ บรอยล์',elo:1600,desc:'ค.ศ. 1924 · เสนอคลื่นสสาร λ = h/p',face:{bg:'#b07cd8',hair:'wavy',hc:'#2a2320',must:1,bow:1},
+    {name:'แวร์เนอร์ ไฮเซนแบร์ก',short:'ไฮเซนแบร์ก',elo:1400,desc:'ค.ศ. 1927 · หลักความไม่แน่นอน Δx·Δp ≥ ℏ/2',face:{bg:'#d9a441',hair:'slick',hc:'#b8904a'},
+     hi:'คุณรู้ตำแหน่งหมากผม แต่จะไม่มีวันรู้ว่ามันกำลังจะไปไหน',think:'Δx · Δp ≥ ℏ/2',cap:['คุณไม่แน่ใจล่ะสิว่าผมจะมาทางนี้','ความไม่แน่นอนเป็นของคุณ'],lost:['ตานั้น… ผมไม่แน่ใจเลย','วัดพลาดไปหน่อย'],win:'ยิ่งรู้ตำแหน่งชัด ยิ่งเดาโมเมนตัมยาก จำไว้นะ',lose:'ผมแน่ใจอย่างหนึ่งแล้ว — คุณเก่งจริง'},
+    {name:'หลุยส์ เดอ บรอยล์',short:'เดอ บรอยล์',elo:1700,desc:'ค.ศ. 1924 · เสนอคลื่นสสาร λ = h/p',face:{bg:'#b07cd8',hair:'wavy',hc:'#2a2320',must:1,bow:1},
      hi:'ทุกอนุภาคมีคลื่นของมัน… รวมถึงหมากของคุณด้วย',think:'λ = h / p',cap:['คลื่นสสารของผมมาถึงก่อน','สง่างามใช่ไหมล่ะ'],lost:['น่าสนใจ…','เฟสตรงข้ามพอดีเลยสินะ'],win:'ลองคิดถึงความยาวคลื่นของหมากแต่ละตัวดู',lose:'วิทยานิพนธ์ของผมไม่ได้เตรียมรับมือกับคุณ'},
     {name:'แอร์วิน ชเรอดิงเงอร์',short:'ชเรอดิงเงอร์',elo:2000,desc:'ค.ศ. 1926 · สมการคลื่นของอนุภาค',face:{bg:'#c9453a',hair:'reced',hc:'#5a4a3e',glasses:1,bow:1,tie:'#2f4858'},
      hi:'ฟังก์ชันคลื่นของผมครอบคลุมทั้งกระดาน คุณจะหนีไปไหน',think:'กำลังแก้สมการคลื่น ψ',cap:['ฟังก์ชันคลื่นยุบตัวแล้ว','ความน่าจะเป็นอยู่ข้างผม'],lost:['หึ… แค่ควอนตัมเดียว','อย่าเพิ่งดีใจ'],win:'กลับไปทบทวนคลื่นสสารมาใหม่',lose:'เป็นไปไม่ได้… คุณคือนักฟิสิกส์ตัวจริง!'}],
@@ -728,7 +785,7 @@ const UA={
    {q:'ข้อใดกล่าวถึง “ทวิภาวะของคลื่นและอนุภาค” ได้ถูกต้อง',o:['แสงเป็นคลื่นเท่านั้น','สสารเป็นอนุภาคเท่านั้น','ทั้งแสงและสสารแสดงสมบัติได้ทั้งคลื่นและอนุภาค','เฉพาะแสงเท่านั้นที่เป็นได้ทั้งสองอย่าง'],a:2,e:'แสงมีสมบัติอนุภาค (โฟตอน) และสสารก็มีสมบัติคลื่น (คลื่นสสาร)'}],
   chip(v){return this.SYM[v&7];},
   pieceHTML(v){const t=v&7;return `<div class="pc a s${A.sideOf(v)} t${t}${v&A.WAVE?' wave':''}"><i class="rip"></i><i class="rip r2"></i><div class="body">${t===1?NUC_SVG:this.SYM[t]}<span class="tilde">∿</span></div></div>`;},
-  help(){return `<h2>📖 วิธีเล่น — ทวิภาวะของคลื่นและอนุภาค</h2>
+  help(){return `<h2>${ic('book')} วิธีเล่น — ทวิภาวะของคลื่นและอนุภาค</h2>
   <p><b>เป้าหมาย:</b> ใช้หมากในร่าง <b>อนุภาค</b> ชนนิวเคลียสของอีกฝ่าย</p>
   <h4>หมากทุกตัวมี 2 ร่าง</h4><ul>
     <li><b>● อนุภาค</b> — เดิน 1 ช่องรอบตัว กินด้วยการ <b>ชน</b> (เดินทับ) หมากอนุภาคของศัตรู</li>
@@ -826,9 +883,13 @@ const UB={
   bosses:[
     {name:'ไฮน์ริช เฮิรตซ์',short:'เฮิรตซ์',elo:800,desc:'ค.ศ. 1887 · คนแรกที่สังเกตเห็นปรากฏการณ์โฟโตอิเล็กทริก',face:{bg:'#5c9dff',hair:'short',hc:'#3a2e28',beard:1,must:1},
      hi:'ผมเห็นประกายไฟกระโดดง่ายขึ้นเมื่อมีแสง UV… แต่ยังไม่รู้ว่าทำไม',think:'ขอสังเกตอีกสักครู่',cap:['โอ้ มีประกายไฟจริงด้วย!','น่าอัศจรรย์'],lost:['แปลกจัง… ทำไมถึงหลุดได้','ผมต้องทดลองซ้ำ'],win:'ลองดูตาราง KE = hf − W อีกทีนะ',lose:'คุณเข้าใจสิ่งที่ผมได้แต่สังเกต ยอดเยี่ยม!'},
-    {name:'โรเบิร์ต มิลลิแกน',short:'มิลลิแกน',elo:1200,desc:'ค.ศ. 1916 · วัดค่า h จากโฟโตอิเล็กทริกอย่างแม่นยำ',face:{bg:'#e58f4a',hair:'reced',hc:'#c9c5bd',bow:1,tie:'#2f4858'},
+    {name:'วิลเฮล์ม ฮัลล์วาคส์',short:'ฮัลล์วาคส์',elo:1000,desc:'ค.ศ. 1888 · พบว่าแผ่นสังกะสีเสียประจุลบเมื่อโดนแสง UV',face:{bg:'#3fb0a3',hair:'slick',hc:'#5a4636',beard:1,must:1,glasses:1},
+     hi:'แผ่นสังกะสีของผมคายประจุลบทุกครั้งที่โดนแสง UV มาลองกัน',think:'กำลังดูอิเล็กโทรสโคป',cap:['ประจุลบหลุดไปแล้ว!','แสง UV ทำงานได้ดี'],lost:['อิเล็กโทรสโคปของผมหุบเลย','เอ๊ะ ประจุหายไปไหน'],win:'ลองเปลี่ยนชนิดโลหะดูสิ ฟังก์ชันงานไม่เท่ากันนะ',lose:'คุณทำให้แผ่นโลหะของผมหมดประจุจริง ๆ'},
+    {name:'เจ. เจ. ทอมสัน',short:'ทอมสัน',elo:1200,desc:'ค.ศ. 1899 · ชี้ว่าสิ่งที่หลุดจากโลหะคืออิเล็กตรอน',face:{bg:'#d9a441',hair:'short',hc:'#8d877d',must:1,glasses:1,mc:'#8d877d',bow:1,tie:'#3d3a36'},
+     hi:'สิ่งที่หลุดออกมาจากโลหะคืออนุภาคเดียวกับที่ผมค้นพบ — อิเล็กตรอน',think:'กำลังวัดอัตราส่วน e/m',cap:['อิเล็กตรอนของผมไม่เคยพลาด','e/m ตรงเป๊ะ'],lost:['อืม อนุภาคตัวนั้นเร็วกว่าที่คิด','น่าสนใจมาก'],win:'ตามรอยอิเล็กตรอนให้ดี มันวิ่งได้แค่ KE ช่อง',lose:'คุณรู้จักอิเล็กตรอนดีกว่าคนที่ค้นพบมันเสียอีก'},
+    {name:'โรเบิร์ต มิลลิแกน',short:'มิลลิแกน',elo:1400,desc:'ค.ศ. 1916 · วัดค่า h จากโฟโตอิเล็กทริกอย่างแม่นยำ',face:{bg:'#e58f4a',hair:'reced',hc:'#c9c5bd',bow:1,tie:'#2f4858'},
      hi:'ผมวัดศักย์หยุดยั้งมานับไม่ถ้วน ขอวัดฝีมือคุณหน่อย',think:'กำลังอ่านค่าจากโวลต์มิเตอร์',cap:['ตรงตามที่วัดได้เป๊ะ','eVs = KEmax'],lost:['ค่านี้คลาดเคลื่อนไปนิด','ขอปรับเครื่องมือก่อน'],win:'ข้อมูลไม่เคยโกหก',lose:'ผลการทดลองชี้ว่าคุณเก่งกว่าผม'},
-    {name:'มักซ์ พลังค์',short:'พลังค์',elo:1600,desc:'ค.ศ. 1900 · เสนอว่าพลังงานมาเป็นก้อน E = hf',face:{bg:'#7c8a99',hair:'bald',hc:'#d8d5cd',must:1,glasses:1,mc:'#b9b5ad'},
+    {name:'มักซ์ พลังค์',short:'พลังค์',elo:1700,desc:'ค.ศ. 1900 · เสนอว่าพลังงานมาเป็นก้อน E = hf',face:{bg:'#7c8a99',hair:'bald',hc:'#d8d5cd',must:1,glasses:1,mc:'#b9b5ad'},
      hi:'พลังงานมาเป็นก้อน ๆ ทีละ hf… ผมจะส่งให้คุณทีละก้อน',think:'E = hf',cap:['หนึ่งควอนตัม ส่งถึงแล้ว','ค่าคงตัวของผมทำงานดี'],lost:['อืม… แนวนั้นผมมองข้ามไป','น่าสนใจ'],win:'ความเข้มไม่ช่วยอะไรถ้าความถี่ไม่ถึง',lose:'คุณใช้ควอนตัมได้ดีกว่าคนที่คิดมันขึ้นมาเสียอีก'},
     {name:'อัลเบิร์ต ไอน์สไตน์',short:'ไอน์สไตน์',elo:2000,desc:'ค.ศ. 1905 · อธิบายโฟโตอิเล็กทริกด้วยโฟตอน (โนเบล 1921)',face:{bg:'#c9453a',hair:'wild',hc:'#eceae4',must:1,mc:'#a9a6a0',suit:'#4a4038'},
      hi:'แสงคืออนุภาค โฟตอนหนึ่งตัวต่ออิเล็กตรอนหนึ่งตัว… มาดูกันว่าคุณเล็งแม่นแค่ไหน',think:'KE = hf − W',cap:['โฟตอนหนึ่งตัว อิเล็กตรอนหนึ่งตัว','ง่ายเหมือนสมการของผม'],lost:['ฮ่า ๆ เฉียบมาก','จินตนาการของคุณไม่เลว'],win:'กลับไปทบทวนสมการโฟโตอิเล็กทริกมาใหม่นะ',lose:'ยอดเยี่ยม! จินตนาการสำคัญกว่าความรู้จริง ๆ'}],
@@ -855,7 +916,7 @@ const UB={
     else if(B.isLamp(t)){cls+='lamp';inner=`<b>${B.HF[t]}</b><small>eV</small><span class="pips">${'<i></i>'.repeat(B.INT[t])}</span>`;}
     else{cls+='plate';inner=`<b>${this.P[t].chip}</b><small>W ${B.WF[t]}</small>`;}
     return `<div class="${cls}"><div class="body">${inner}</div></div>`;},
-  help(){return `<h2>📖 วิธีเล่น — ปรากฏการณ์โฟโตอิเล็กทริก</h2>
+  help(){return `<h2>${ic('book')} วิธีเล่น — ปรากฏการณ์โฟโตอิเล็กทริก</h2>
   <p><b>เป้าหมาย:</b> ทำให้โฟโตอิเล็กตรอนวิ่งไปถึง <b>ขั้วรับ (แอโนด)</b> ของอีกฝ่าย — กระแสไหลครบวงจรเมื่อไร ชนะทันที</p>
   <h4>ในหนึ่งตา เลือกทำ 1 อย่าง</h4><ul>
     <li><b>เดิน</b> หมากตัวใดก็ได้ 1 ช่อง (8 ทิศ) ไปช่องว่าง</li>
@@ -956,7 +1017,7 @@ const UB={
     const d=(m>>12)&7,res=B.shot(G.board,f,d),pt=G.board[res.plate]&15,col=P[lt].col,I=B.INT[lt];
     const names=res.hits.map(h=>P[G.board[h]&15].short+' ('+label(B.sideOf(G.board[h]))+')');
     const victims=res.hits.map(h=>[h,G.els[h],G.board[h]]);
-    const u=B.make(G.board,m);setLast(f,res.plate);this.liveShot(side,lt,pt,res,names,false);
+    const u=B.make(G.board,m),gen=G.gen;setLast(f,res.plate);this.liveShot(side,lt,pt,res,names,false);
     const lamp=G.els[f],plate=G.els[res.plate];
     lamp.classList.add('charge');fxFlash(f,col,0,.8);Snd.play('beam',lt-2);
     const dur=220+dist(f,res.plate)*75;
@@ -967,7 +1028,7 @@ const UB={
     for(let i=0;i<I;i++){const tgt=res.hits[i]!==undefined?res.hits[i]:res.end,ed=170+dist(tgt,res.plate)*130;
       this.fxElectron(res.plate,tgt,ed,i*150,res.hits[i]===undefined);
       if(res.hits[i]!==undefined){const [h,el,hv]=victims[i];
-        setTimeout(()=>{fxBurst(h,B.sideOf(hv)?'#4a4745':'#f4f2ea');Snd.play('capture');if(el){el.classList.add('dead');setTimeout(()=>el.remove(),450);}G.els[h]=null;shake();},i*150+ed-20);}}
+        setTimeout(()=>{fxBurst(h,B.sideOf(hv)?'#4a4745':'#f4f2ea');Snd.play('capture');if(el){el.classList.add('dead');setTimeout(()=>el.remove(),450);}if(gen===G.gen)G.els[h]=null;shake();},i*150+ed-20);}}
     floatText(res.plate,`KE = ${res.ke} eV`,'#58c7ff',-.78);
     const far=res.hits.length?res.hits[res.hits.length-1]:res.end;
     await sleep(170+dist(far,res.plate)*130+(I-1)*150+520);return u;},
@@ -1005,7 +1066,7 @@ function renderBoard(rows){const list=[];
   (rows||[]).forEach(r=>{const me=Elo.uid&&r.u===Elo.uid;if(me)mine=true;list.push({name:me?Elo.name():String(r.nick||'ผู้เล่น').slice(0,16),elo:me?Elo.val:Math.round(r.elo),me,sub:`ชนะ ${r.w|0} · แพ้ ${r.l|0}`});});
   if(!mine)list.push({name:Elo.name(),elo:Elo.val,me:true,sub:`ชนะ ${Elo.w} · แพ้ ${Elo.l}`});
   list.sort((a,b)=>b.elo-a.elo);
-  $('lbList').innerHTML=list.map((r,i)=>`<div class="lbr${r.me?' me':''}" style="animation-delay:${i*30}ms"><span class="rk">${i+1}</span><span class="av">${r.bot?face(r.bot.face):'👤'}</span><span class="nn">${esc(r.name)}${r.me?' (คุณ)':''}<small>${esc(r.sub)}</small></span><span class="ee">${r.elo}</span></div>`).join('');}
+  $('lbList').innerHTML=list.map((r,i)=>`<div class="lbr${r.me?' me':''}" style="animation-delay:${i*30}ms"><span class="rk">${i+1}</span><span class="av">${r.bot?face(r.bot.face):ic('user')}</span><span class="nn">${esc(r.name)}${r.me?' (คุณ)':''}<small>${esc(r.sub)}</small></span><span class="ee">${r.elo}</span></div>`).join('');}
 
 /* ===================== BOARD UI ===================== */
 function buildGrid(){const g=$('grid');g.innerHTML='';
@@ -1025,8 +1086,8 @@ function clearMarks(){document.querySelectorAll('.sq .dot,.sq .ring,.sq .spark,.
 function clearThreats(){document.querySelectorAll('#floats .warn').forEach(e=>e.remove());}
 function setLast(a,b){document.querySelectorAll('.sq.last').forEach(e=>e.classList.remove('last'));sqEl(a).classList.add('last');sqEl(b).classList.add('last');}
 function setTurnUI(){const b=botSide(),T=$('turn');
-  const s=G.over?'จบเกม':G.waitQuiz>=0?label(G.waitQuiz)+'กำลังตอบคำถาม…':(G.bonus?'⚡ ตาโบนัสของ':'ตาของ')+label(G.turn);
-  T.innerHTML=`<b>${esc(s)}</b>ตาที่ ${Math.min(G.moveNo,MAX_TURNS)}/${MAX_TURNS}`;
+  const s=G.over?'จบเกม':G.waitQuiz>=0?label(G.waitQuiz)+'กำลังตอบคำถาม…':(G.bonus?'ตาโบนัสของ':'ตาของ')+label(G.turn);
+  T.innerHTML=`<b>${G.bonus&&!G.over&&G.waitQuiz<0?ic('bolt'):''}${esc(s)}</b>ตาที่ ${Math.min(G.moveNo,MAX_TURNS)}/${MAX_TURNS}`;
   $('sideBot').classList.toggle('active',!G.over&&G.turn===b);$('sideTop').classList.toggle('active',!G.over&&G.turn!==b);}
 function select(sq){clearMarks();G.sel=sq;const S=G.S;
   if(sq<0){S.showPiece(0);if(S===UA){$('bMorph').disabled=true;$('bMorph').textContent='แปลงร่าง';}return;}
@@ -1120,14 +1181,14 @@ let quizBag=[];
 function askQuiz(side){return new Promise(res=>{const QS=G.S.quiz;
   if(!quizBag.length)quizBag=QS.map((_,i)=>i).sort(()=>Math.random()-.5);
   const Q=QS[quizBag.pop()],order=[0,1,2,3].sort(()=>Math.random()-.5);
-  $('qTag').textContent='⚡ คำถามโบนัส'+(G.mode==='local'?'ของ'+label(side):'')+' — ตอบถูกได้เล่นต่ออีก 1 ตา';
+  $('qTag').innerHTML=ic('bolt')+' คำถามโบนัส'+esc(G.mode==='local'?'ของ'+label(side):'')+' — ตอบถูกได้เล่นต่ออีก 1 ตา';
   $('qText').textContent=Q.q;$('qExpl').className='expl';$('qNext').style.display='none';
   const box=$('qOpts');box.innerHTML='';let result=false;
   order.forEach((oi,k)=>{const b=document.createElement('button');b.className='opt';b.textContent='กขคง'[k]+'. '+Q.o[oi];
     b.onclick=()=>{result=oi===Q.a;[...box.children].forEach((c,j)=>{c.classList.add('lock');if(order[j]===Q.a)c.classList.add('ok');});
       if(!result)b.classList.add('no');Snd.play(result?'ok':'no');
-      $('qExpl').innerHTML=(result?'✅ <b>ถูกต้อง!</b> ':'❌ <b>ยังไม่ถูก</b> — ')+esc(Q.e);$('qExpl').classList.add('on');
-      $('qNext').textContent=result?'⚡ เล่นต่ออีก 1 ตา':'ไปต่อ';$('qNext').style.display='';};
+      $('qExpl').innerHTML=(result?'<span style="color:var(--green)">'+ic('ok')+'</span> <b>ถูกต้อง!</b> ':'<span style="color:var(--red)">'+ic('no')+'</span> <b>ยังไม่ถูก</b> — ')+esc(Q.e);$('qExpl').classList.add('on');
+      $('qNext').innerHTML=result?ic('bolt')+' เล่นต่ออีก 1 ตา':'ไปต่อ';$('qNext').style.display='';};
     box.appendChild(b);});
   $('qNext').onclick=()=>{$('mQuiz').classList.remove('on');Snd.play('click');res(result);};
   $('mQuiz').classList.add('on');Snd.play('quiz');});}
@@ -1136,10 +1197,10 @@ function askQuiz(side){return new Promise(res=>{const QS=G.S.quiz;
 /* The log is the whole game: a move m by side s is m*2+s; after a capture the capturing human's quiz
    result follows as -1-s (bonus turn granted) or -3-s (no bonus). Online play just shares this list. */
 async function commit(m,side,remote){
-  G.busy=true;const S=G.S,E=S.E,X=G.mode==='ai'?S.bosses[G.boss]:null,v=G.board[E.from(m)];
+  G.busy=true;const S=G.S,E=S.E,X=G.mode==='ai'?S.bosses[G.boss]:null,v=G.board[E.from(m)],gen=G.gen;
   select(-1);clearThreats();clearCheck();
   const rk=(isHuman(side)&&!remote)?rateMove(m,side):null;
-  const u=await S.animate(m,side);
+  const u=await S.animate(m,side);if(gen!==G.gen)return;
   for(let i=0;i<u.cap.length;i+=2){G.lost[E.sideOf(u.cap[i+1])].push(u.cap[i+1]);document.querySelectorAll(`.mbadge[data-sq="${u.cap[i]}"]`).forEach(e=>e.remove());}
   if(u.cap.length)renderTrays();
   if(rk)showRate(rk,E.to(m),side);
@@ -1150,37 +1211,37 @@ async function commit(m,side,remote){
     else if(side===1){if(got)mood('h');say(got?X.cap[(Math.random()*X.cap.length)|0]:S.describe(m,v));}}
   if(got&&!G.bonus&&!(G.mode==='ai'&&side===1)){
     if(remote){G.waitQuiz=side;G.busy=false;setTurnUI();return Net.pump();}
-    G.waitQuiz=side;setTurnUI();await sleep(350);const ok=await askQuiz(side);G.waitQuiz=-1;
+    G.waitQuiz=side;setTurnUI();await sleep(350);const ok=await askQuiz(side);if(gen!==G.gen)return;G.waitQuiz=-1;
     G.log.push(ok?-1-side:-3-side);Net.publish();
     if(ok){G.bonus=true;G.busy=false;setTurnUI();markThreats(side);snap();return;}
   }
   return nextTurn(side^1);
 }
 async function nextTurn(side){
-  G.bonus=false;G.turn=side;if(side===0)G.moveNo++;const E=G.S.E;
+  G.bonus=false;G.turn=side;if(side===0)G.moveNo++;const E=G.S.E,gen=G.gen;
   if(G.moveNo>MAX_TURNS){const a=E.material(G.board,0),b=E.material(G.board,1);return endGame(a>b?0:b>a?1:2,'time');}
   setTurnUI();
   if(inCheck(E,G.board,side)){const k=findKing(E,G.board,side);
-    if(isMate(E,G.board,side)){await fxMate(k,side^1);return endGame(side^1,'mate');}
-    fxCheck(k);if(G.mode==='ai')mood(side===0?'h':'s',2500);await sleep(650);}
+    if(isMate(E,G.board,side)){await fxMate(k,side^1);if(gen!==G.gen)return;return endGame(side^1,'mate');}
+    fxCheck(k);if(G.mode==='ai')mood(side===0?'h':'s',2500);await sleep(650);if(gen!==G.gen)return;}
   markThreats(side);snap();
   if(G.mode==='ai'&&side===1)return bossTurn();
   G.busy=false;Net.pump();
 }
-async function bossTurn(){G.busy=true;const X=G.S.bosses[G.boss];say(X.think,true);Snd.play('think');
-  await sleep(700);const t0=Date.now();const m=chooseMove(G.S.E,G.board,1,LV[X.elo]);const dt=Date.now()-t0;if(dt<350)await sleep(350-dt);
-  if(G.over||G.mode!=='ai')return;return commit(m,1,false);}
+async function bossTurn(){G.busy=true;const X=G.S.bosses[G.boss],gen=G.gen;say(X.think,true);Snd.play('think');
+  await sleep(700);if(gen!==G.gen)return;const t0=Date.now();const m=chooseMove(G.S.E,G.board,1,LV[X.elo]);const dt=Date.now()-t0;if(dt<350)await sleep(350-dt);
+  if(gen!==G.gen||G.over||G.mode!=='ai')return;return commit(m,1,false);}
 function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
   $('bHome').style.display=id==='menu'?'none':'';$('bHelp').style.display=id==='menu'?'none':'';
   $('crumb').textContent=id==='menu'||!G.S?'':'· '+G.S.num+' '+G.S.title;}
 function nameLine(el,name,elo){el.textContent=name;if(elo){const e=document.createElement('em');e.textContent='ELO '+elo;el.appendChild(e);}}
-function startGame(S,opt){G.S=S;G.mode=opt.mode;G.me=opt.me||0;G.boss=opt.boss||0;G.flip=G.mode==='net'&&G.me===1;
+function startGame(S,opt){G.gen++;G.S=S;G.mode=opt.mode;G.me=opt.me||0;G.boss=opt.boss||0;G.flip=G.mode==='net'&&G.me===1;
   const sv=opt.saved;G.board=sv?sv.board.slice():S.E.init();G.turn=0;G.sel=-1;G.busy=false;G.over=false;G.bonus=false;G.waitQuiz=-1;
   G.moveNo=sv?sv.moveNo:1;G.lost=sv?sv.lost:[[],[]];G.stats=sv&&sv.stats?sv.stats:[[],[]];G.log=[];
   document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'));
   const b=botSide(),top=$('avaTop'),bot=$('avaBot'),X=S.bosses[G.boss];
-  const plain=(el,side,txt)=>{el.textContent=txt;el.style.cssText=(side?'background:#4a4745;color:#eee;':'background:#f4f2ea;color:#444;')+'font-style:normal;font-family:inherit;font-size:15px';};
-  if(G.mode==='ai'){top.style.cssText='';top.innerHTML=face(X.face);}else plain(top,b^1,G.mode==='local'?'P2':'👤');
+  const plain=(el,side,txt)=>{el.innerHTML=txt;el.style.cssText=(side?'background:#4a4745;color:#eee;':'background:#f4f2ea;color:#444;')+'font-style:normal;font-family:inherit;font-size:15px';};
+  if(G.mode==='ai'){top.style.cssText='';top.innerHTML=face(X.face);}else plain(top,b^1,G.mode==='local'?'P2':ic('user'));
   plain(bot,b,G.mode==='local'?'P1':'คุณ');
   if(G.mode==='ai'){nameLine($('nameTop'),X.name,X.elo);nameLine($('nameBot'),Elo.name(),Elo.val);}
   else if(G.mode==='local'){nameLine($('nameTop'),'ผู้เล่น 2 (ดำ)');nameLine($('nameBot'),'ผู้เล่น 1 (ขาว)');}
@@ -1193,10 +1254,10 @@ function startGame(S,opt){G.S=S;G.mode=opt.mode;G.me=opt.me||0;G.boss=opt.boss||
   setTurnUI();markThreats(0);if(!sv)Snd.play('start');snap();
   if(G.mode==='ai'&&sv&&sv.turn===1){G.turn=1;setTurnUI();bossTurn();}}
 let wins={};try{wins=JSON.parse(localStorage.getItem('qd-wins2')||'{}');}catch(e){}
-async function endGame(w,why){G.over=true;G.busy=true;setTurnUI();clearThreats();snap();const S=G.S;
-  if(why!=='mate')await sleep(650);
+async function endGame(w,why){G.over=true;G.busy=true;setTurnUI();clearThreats();snap();const S=G.S,gen=G.gen;
+  if(why!=='mate'){await sleep(650);if(gen!==G.gen)return;}
   const b=botSide(),iWon=G.mode==='local'?w<2:w===b,draw=w===2;
-  $('eIcon').textContent=draw?'🤝':iWon?'🏆':'💥';
+  $('eIcon').innerHTML=endIcon(draw?'draw':iWon?'win':'lose');
   if(draw){Snd.play('quiz');$('eTitle').textContent='เสมอ!';$('eText').textContent='ครบจำนวนตาและเหลือหมากเท่ากันพอดี';}
   else{Snd.play(iWon?'win':'lose');if(iWon)confetti();
     $('eTitle').textContent=G.mode==='ai'?(iWon?'คุณชนะ'+S.bosses[G.boss].short+'!':'คุณแพ้'+S.bosses[G.boss].short):label(w)+'ชนะ!';
@@ -1277,17 +1338,18 @@ const Net={room:null,nr:null,code:'',host:false,opp:null,gid:0,pumping:false,uns
 /* ===================== MENUS + WIRING ===================== */
 function buildStages(){const box=$('stageList');box.innerHTML='';
   STAGES.forEach(S=>{const b=document.createElement('button');b.className='bcard'+(S.locked?' lock':'');const n=S.id?(wins[S.id]||[]).length:0;
-    b.innerHTML=`<div class="ava" style="background:${S.color}">${S.sym}</div><div><div class="tagn">${S.num}</div><h3>${S.title}</h3><p>${S.sub}</p></div><div class="stars">${S.locked?'🔒':'★'.repeat(n)+'☆'.repeat(4-n)}</div>`;
+    b.innerHTML=`<div class="ava" style="background:${S.color}">${S.sym}</div><div><div class="tagn">${S.num}</div><h3>${S.title}</h3><p>${S.sub}</p></div><div class="stars">${S.locked?ic('lock'):ic('star')+' '+n+'/'+S.bosses.length}</div>`;
     if(!S.locked)b.onclick=()=>{Snd.init();Snd.play('click');openStage(S);};box.appendChild(b);});}
 function openStage(S){G.S=S;$('stTitle').innerHTML=`<span>${S.num}</span> ${S.title}`;$('stSub').textContent=S.sub;
   const box=$('bossList');box.innerHTML='';const w=wins[S.id]||[];
   S.bosses.forEach((X,i)=>{const b=document.createElement('button');b.className='bcard';const d=eloDelta(Elo.val,X.elo,1);
-    b.innerHTML=`<div class="ava">${face(X.face)}</div><div><h3>${X.name}${w.includes(i)?'<span class="won">ชนะแล้ว ✓</span>':''}</h3><p>${X.desc}</p></div><div class="elob">${X.elo}<small>ELO · ชนะ +${d}</small></div>`;
+    const T=TIER[X.elo];b.style.setProperty('--tc',T[1]);
+    b.innerHTML=`<div class="ava big">${face(X.face)}</div><div class="bmid"><h3>${X.name}${w.includes(i)?'<span class="won">'+ic('ok')+' ชนะแล้ว</span>':''}</h3><p>${X.desc}</p><div class="tier"><span class="pips">${'<i class="on"></i>'.repeat(i+1)+'<i></i>'.repeat(S.bosses.length-i-1)}</span>${T[0]}</div></div><div class="elob">${X.elo}<small>ELO</small><em>ชนะ +${d}</em></div>`;
     b.onclick=()=>{Snd.init();startGame(S,{mode:'ai',boss:i});};box.appendChild(b);});
   show('modes');}
-function toMenu(){Net.leave();G.over=true;G.busy=true;snap();clearInterval(sayT);document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'));buildStages();
+function toMenu(){G.gen++;Net.leave();G.over=true;G.busy=true;snap();clearInterval(sayT);document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'));buildStages();
   if($('game').classList.contains('on')&&G.S){G.mode='ai';openStage(G.S);}else show('menu');}
-function openHelp(){Snd.init();Snd.play('click');$('helpBody').innerHTML=G.S.help()+`<h4>โบนัสคำถาม ⚡</h4><p>กินหมากของอีกฝ่ายได้เมื่อไร จะมีคำถามฟิสิกส์ ตอบถูก = ได้เล่นต่ออีก 1 ตา</p>
+function openHelp(){Snd.init();Snd.play('click');$('helpBody').innerHTML=G.S.help()+`<h4>${ic('bolt')} โบนัสคำถาม</h4><p>กินหมากของอีกฝ่ายได้เมื่อไร จะมีคำถามฟิสิกส์ ตอบถูก = ได้เล่นต่ออีก 1 ตา</p>
   <h4>รุก · รุกฆาต · ประเมินตาเดิน</h4><ul><li><b>CHECK (รุก)</b> ขึ้นเมื่อ${G.S.king}ของฝ่ายที่กำลังจะเดินถูกเล็งอยู่ ถ้าหนีไม่ได้เลยคือ <b>CHECKMATE</b> จบเกมทันที</li><li>ทุกตาของผู้เล่นจะได้ป้าย Brilliant / Great / Best / Excellent / Good / Inaccuracy / Mistake / Blunder และ % ความแม่นยำ</li><li>จุด <b style="color:var(--red)">!</b> สีแดงบนหมาก = ตัวนั้นกำลังจะถูกกินในตาถัดไป</li></ul>
   <h4>ELO</h4><p>เริ่มที่ 800 ชนะบอตหรือเพื่อนออนไลน์ที่ ELO สูงกว่าได้แต้มมาก (สูงสุด +32) ชนะคนที่ต่ำกว่าได้น้อย แพ้ก็เสียตามสัดส่วนเดียวกัน โหมดเครื่องเดียวกันไม่คิด ELO</p>
   <h4>เล่นกับคน</h4><ul><li><b>เครื่องเดียวกัน:</b> ผลัดกันเดินบนจอเดียว</li><li><b>ออนไลน์:</b> คนหนึ่งกด “สร้างห้อง” แล้วบอกรหัส 4 หลัก อีกคนเปิดหน้านี้แล้วใส่รหัส ทั้งคู่ต้องลงชื่อเข้าใช้และเปิดหน้านี้ได้</li></ul>`;$('mHelp').classList.add('on');}
@@ -1296,7 +1358,7 @@ $('bBoard').onclick=openBoard;$('bBoard2').onclick=openBoard;
 $('nickSave').onclick=()=>{Elo.nick=$('nick').value.trim().slice(0,16);Elo.save();Elo.push();Snd.play('ok');renderBoard(null);Elo.top().then(renderBoard);};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{b.closest('.modal').classList.remove('on');Snd.play('click');});
 for(const id of ['mHelp','mBoard'])$(id).addEventListener('pointerdown',e=>{if(e.target===$(id))$(id).classList.remove('on');});
-$('bSfx').onclick=()=>{Snd.init();Snd.sfx=!Snd.sfx;$('bSfx').classList.toggle('off',!Snd.sfx);$('bSfx').textContent=Snd.sfx?'🔊':'🔇';Snd.play('click');};
+$('bSfx').onclick=()=>{Snd.init();Snd.sfx=!Snd.sfx;$('bSfx').classList.toggle('off',!Snd.sfx);$('bSfx').innerHTML=ic(Snd.sfx?'sound':'mute');Snd.play('click');};
 $('bMus').onclick=()=>{Snd.mus=!Snd.mus;$('bMus').classList.toggle('off',!Snd.mus);Snd.init();if(Snd.mus)Snd.startMusic();else Snd.stopMusic();};
 $('bHome').onclick=()=>{Snd.play('click');toMenu();};
 $('bMorph').onclick=()=>{if(canAct()&&G.sel>=0&&G.S===UA)commit(G.sel<<6|G.sel,G.turn,false);};
