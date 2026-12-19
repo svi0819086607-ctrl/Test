@@ -1059,7 +1059,7 @@ const Elo={val:800,nick:'',w:0,l:0,db:null,uid:null,tried:false,
 };
 async function openBoard(){Snd.init();Snd.play('click');$('nick').value=Elo.nick;$('mBoard').classList.add('on');renderBoard(null);$('lbNote').textContent='กำลังโหลดอันดับของผู้เล่นคนอื่น…';
   const rows=await Elo.top();renderBoard(rows);
-  $('lbNote').textContent=rows?'ELO ของคุณจะถูกบันทึกขึ้นตารางเมื่อจบเกมกับบอตหรือเพื่อนออนไลน์':'ตอนนี้แสดงเฉพาะคุณกับนักฟิสิกส์ — ตารางรวมของผู้เล่นคนอื่นใช้ได้เมื่อเปิดหน้านี้แบบลงชื่อเข้าใช้และมีสิทธิ์บันทึก';}
+  $('lbNote').textContent=rows?'ELO ของคุณจะถูกบันทึกขึ้นตารางเมื่อจบเกมกับบอตหรือเพื่อนออนไลน์':'ตอนนี้แสดงเฉพาะคุณกับนักฟิสิกส์ — ELO ของคุณเก็บไว้ในเครื่องนี้ ยังไม่มีตารางรวมของผู้เล่นคนอื่นในหน้านี้';}
 function renderBoard(rows){const list=[];
   for(const S of [UB,UA])for(const X of S.bosses)list.push({bot:X,name:X.name,elo:X.elo,sub:'บอต · '+S.title});
   let mine=false;
@@ -1280,15 +1280,53 @@ async function endGame(w,why){G.over=true;G.busy=true;setTurnUI();clearThreats()
 /* ===================== ONLINE ROOM ===================== */
 /* Uses the page's `room` capability: a named room per 4-digit code. Each player keeps the whole game log
    in their presence; whoever is behind replays the other's extra entries after checking they are legal. */
+/* Outside a Claude artifact there is no `room`, so the same four calls (presence, peers, onPeers, leave) are
+   provided over a direct browser-to-browser link: WebRTC, introduced by the free public PeerJS broker.
+   The host takes the id qduel-<code>; the guest dials it and keeps redialling until the host is there. */
+const P2P={lib:null,
+  load(){return this.lib||(this.lib=new Promise(res=>{if(window.Peer)return res(true);const s=document.createElement('script');s.src='peerjs.min.js';
+    s.onload=()=>res(!!window.Peer);s.onerror=()=>res(false);document.head.appendChild(s);}));},
+  async join(code,host){
+    if(!await this.load())throw new Error('nolib');
+    return new Promise((resolve,reject)=>{
+      const hid='qduel-'+code,peer=host?new Peer(hid):new Peer();
+      const conns=new Map(),hs=new Set(),errs=new Set();let mine={},cur=[],dead=false,retry=0,opened=false;
+      const P=(id,p,me)=>({peer:id,isMe:me,sameTab:me,presence:p});
+      const fire=()=>{if(dead)return;cur=[P(peer.id,mine,true)];conns.forEach(c=>{if(c.pres)cur.push(P(c.conn.peer,c.pres,false));});hs.forEach(h=>h({peers:cur}));};
+      const redial=()=>{if(host||dead)return;clearTimeout(retry);retry=setTimeout(dial,2500);};
+      const wire=conn=>{const rec={conn,pres:null};
+        conn.on('open',()=>{conns.set(conn.peer,rec);conn.send({p:mine});fire();});
+        conn.on('data',d=>{if(d&&typeof d==='object'&&d.p&&typeof d.p==='object'&&!Array.isArray(d.p)){rec.pres=d.p;conns.set(conn.peer,rec);fire();}});
+        const gone=()=>{if(conns.get(conn.peer)===rec){conns.delete(conn.peer);fire();}redial();};
+        conn.on('close',gone);conn.on('error',gone);};
+      function dial(){if(dead||conns.has(hid))return;wire(peer.connect(hid,{reliable:true}));}
+      const api={name:code,
+        presence:async patch=>{mine=Object.assign({},mine,patch);conns.forEach(c=>{if(c.conn.open)c.conn.send({p:mine});});fire();},
+        peers:()=>cur,
+        onPeers:(h,e)=>{hs.add(h);if(e)errs.add(e);Promise.resolve().then(fire);return()=>{hs.delete(h);errs.delete(e);};},
+        leave:async()=>{dead=true;clearTimeout(retry);hs.clear();errs.clear();try{peer.destroy();}catch(e){}}};
+      peer.on('open',()=>{opened=true;if(host)peer.on('connection',wire);else dial();fire();resolve(api);});
+      peer.on('error',e=>{const t=(e&&e.type)||'error';
+        if(t==='peer-unavailable')return redial();                       // host not there yet
+        if(!opened){dead=true;try{peer.destroy();}catch(x){}return reject(new Error(t));}
+        if(t==='network'||t==='server-error'||t==='socket-error'||t==='socket-closed'){const l=[...errs];api.leave();l.forEach(f=>f({code:t}));}});
+      peer.on('disconnected',()=>{if(!dead)try{peer.reconnect();}catch(e){}});
+      setTimeout(()=>{if(!opened&&!dead){dead=true;try{peer.destroy();}catch(x){}reject(new Error('timeout'));}},12000);
+    });}};
 const Net={room:null,nr:null,code:'',host:false,opp:null,gid:0,pumping:false,unsub:null,oppElo:800,oppNick:'',
-  async open(){if(this.room)return this.room;const c=window.claude;if(!c||!c.use)return null;
-    try{this.room=await Promise.race([c.use('room'),sleep(9000).then(()=>null)]);}catch(e){this.room=null;}return this.room;},
+  async open(){if(this.room)return this.room;const c=window.claude;let r=null;
+    if(c&&c.use){try{r=await Promise.race([c.use('room'),sleep(9000).then(()=>null)]);}catch(e){}}
+    if(r)this.room={join:code=>r.join('qd-'+code)};
+    else if(await P2P.load())this.room={join:(code,host)=>P2P.join(code,host)};
+    return this.room;},
   lobby(title,code,text,spin=true){$('rTitle').textContent=title;$('rCode').textContent=code;$('rText').textContent=text;$('rSpin').style.display=spin?'':'none';$('mRoom').classList.add('on');},
   fail(msg){this.leave();this.lobby('เล่นออนไลน์ไม่ได้','',msg,false);},
-  async enter(code,host){this.lobby(host?'กำลังสร้างห้อง…':'กำลังเข้าห้อง…',code,'',true);
+  async enter(code,host,tries=0){this.lobby(host?'กำลังสร้างห้อง…':'กำลังเข้าห้อง…',code,'',true);
     const room=await this.open();
-    if(!room)return this.fail('มุมมองนี้เชื่อมต่อห้องไม่ได้ ต้องเปิดหน้านี้ขณะลงชื่อเข้าใช้ และเพื่อนต้องได้รับเชิญให้เปิดหน้านี้ด้วย — ระหว่างนี้ลองโหมด “เครื่องเดียวกัน” ได้');
-    try{this.nr=await room.join('qd-'+code);}catch(e){return this.fail('เข้าห้องไม่สำเร็จ ลองใหม่อีกครั้ง');}
+    if(!room)return this.fail('หน้านี้เชื่อมต่อห้องออนไลน์ไม่ได้ — ถ้าเปิดอยู่ใน Claude ให้เปิดเกมจากลิงก์เว็บสาธารณะแทน ระหว่างนี้ลองโหมด “เครื่องเดียวกัน” ได้');
+    try{this.nr=await room.join(code,host);}
+    catch(e){if(host&&e&&e.message==='unavailable-id'&&tries<4)return this.enter(String(1000+Math.floor(Math.random()*9000)),true,tries+1);
+      return this.fail('เข้าห้องไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง');}
     this.code=code;this.host=host;this.opp=null;this.gid=host?1:0;this.stage=G.S.id;
     this.unsub=this.nr.onPeers(()=>this.sync(),()=>{if(this.nr)this.fail('การเชื่อมต่อห้องขาดหาย');});
     await this.publish(true);
@@ -1352,7 +1390,7 @@ function toMenu(){G.gen++;Net.leave();G.over=true;G.busy=true;snap();clearInterv
 function openHelp(){Snd.init();Snd.play('click');$('helpBody').innerHTML=G.S.help()+`<h4>${ic('bolt')} โบนัสคำถาม</h4><p>กินหมากของอีกฝ่ายได้เมื่อไร จะมีคำถามฟิสิกส์ ตอบถูก = ได้เล่นต่ออีก 1 ตา</p>
   <h4>รุก · รุกฆาต · ประเมินตาเดิน</h4><ul><li><b>CHECK (รุก)</b> ขึ้นเมื่อ${G.S.king}ของฝ่ายที่กำลังจะเดินถูกเล็งอยู่ ถ้าหนีไม่ได้เลยคือ <b>CHECKMATE</b> จบเกมทันที</li><li>ทุกตาของผู้เล่นจะได้ป้าย Brilliant / Great / Best / Excellent / Good / Inaccuracy / Mistake / Blunder และ % ความแม่นยำ</li><li>จุด <b style="color:var(--red)">!</b> สีแดงบนหมาก = ตัวนั้นกำลังจะถูกกินในตาถัดไป</li></ul>
   <h4>ELO</h4><p>เริ่มที่ 800 ชนะบอตหรือเพื่อนออนไลน์ที่ ELO สูงกว่าได้แต้มมาก (สูงสุด +32) ชนะคนที่ต่ำกว่าได้น้อย แพ้ก็เสียตามสัดส่วนเดียวกัน โหมดเครื่องเดียวกันไม่คิด ELO</p>
-  <h4>เล่นกับคน</h4><ul><li><b>เครื่องเดียวกัน:</b> ผลัดกันเดินบนจอเดียว</li><li><b>ออนไลน์:</b> คนหนึ่งกด “สร้างห้อง” แล้วบอกรหัส 4 หลัก อีกคนเปิดหน้านี้แล้วใส่รหัส ทั้งคู่ต้องลงชื่อเข้าใช้และเปิดหน้านี้ได้</li></ul>`;$('mHelp').classList.add('on');}
+  <h4>เล่นกับคน</h4><ul><li><b>เครื่องเดียวกัน:</b> ผลัดกันเดินบนจอเดียว</li><li><b>ออนไลน์:</b> คนหนึ่งกด “สร้างห้อง” แล้วบอกรหัส 4 หลัก อีกคนเปิดลิงก์เกมเดียวกันแล้วใส่รหัส</li></ul>`;$('mHelp').classList.add('on');}
 $('bHelp').onclick=openHelp;$('bHow2').onclick=openHelp;$('bBack').onclick=()=>{Snd.play('click');show('menu');};
 $('bBoard').onclick=openBoard;$('bBoard2').onclick=openBoard;
 $('nickSave').onclick=()=>{Elo.nick=$('nick').value.trim().slice(0,16);Elo.save();Elo.push();Snd.play('ok');renderBoard(null);Elo.top().then(renderBoard);};
