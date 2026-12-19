@@ -3,152 +3,256 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quantum Duel — ศึกทวิภาวะ คลื่น–อนุภาค</title>
-<meta name="claude:search" content="Quantum Duel เกมกระดานวางแผน 1 ต่อ 1 สู้กับบอส AI ในหัวข้อฟิสิกส์อะตอม เรื่องทวิภาวะของคลื่นและอนุภาค ผู้เล่นเลื่อนโฟตอน อิเล็กตรอน และนิวตรอนบนกระดาน 7×7 สลับร่างคลื่นกับอนุภาค ใช้การชนและการแทรกสอดเพื่อกินหมาก พร้อมคำถามฟิสิกส์ภาษาไทย โทนสีเขียว-ครีมมินิมอลคล้ายเว็บหมากรุก มีแอนิเมชันและเสียงเอฟเฟกต์ A Thai physics strategy board game about wave-particle duality.">
+<title>Quantum Duel — เกมกระดานฟิสิกส์อะตอม</title>
+<meta name="claude:search" content="Quantum Duel เกมกระดานวางแผน 1 ต่อ 1 สำหรับเรียนฟิสิกส์อะตอม แบ่งเป็นด่านตามเนื้อหา ได้แก่ ปรากฏการณ์โฟโตอิเล็กทริก และทวิภาวะของคลื่นและอนุภาค เลือกสู้กับบอตนักฟิสิกส์ระดับโลกที่มีค่า ELO ต่างกัน เล่นสองคนในเครื่องเดียว หรือสร้างห้องด้วยรหัสเพื่อเล่นกับเพื่อนออนไลน์ มีตารางอันดับ ELO แผงอินโฟกราฟิกอธิบายทุกตา การประเมินตาเดินแบบ brilliant ถึง blunder เอฟเฟกต์รุกและรุกฆาต และคำถามฟิสิกส์ภาษาไทย โทนเขียว-ครีมมินิมอลคล้ายเว็บหมากรุก A Thai physics strategy board game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#302e2b; --panel:#262522; --panel2:#3c3a37; --line:#45423e;
   --light:#ebecd0; --dark:#739552; --green:#81b64c; --green-d:#5d9948;
-  --txt:#f1efe9; --mut:#b4b1aa; --gold:#f7c948; --blue:#5aa9e6; --orange:#e58f4a; --red:#e5533d;
+  --txt:#f1efe9; --mut:#b4b1aa; --red:#e5533d; --el:#58c7ff; --gold:#f7c948; --blue:#5aa9e6; --orange:#e58f4a;
+  --cV:#b57bff; --cA:#5c9dff; --cC:#35e8d6; --mCs:#f2c14e; --mCa:#e58f4a; --mZn:#aab6c4;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font-family:'Prompt',system-ui,'Noto Sans Thai',sans-serif;overflow-x:hidden}
-button{font-family:inherit;cursor:pointer;border:0;color:inherit}
-#app{max-width:600px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:8px 10px 14px}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);font-family:'Prompt',system-ui,'Noto Sans Thai',sans-serif;overflow-x:hidden}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer;border:0}
+#app{max-width:1080px;margin:0 auto;padding:8px 10px 18px}
 header{display:flex;align-items:center;gap:8px;padding:4px 2px 8px}
-.logo{font-weight:800;font-size:18px;letter-spacing:.3px;display:flex;align-items:center;gap:8px;flex:1}
+.logo{font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px;flex:1;min-width:0}
 .logo b{color:var(--green)}
-.logo .mark{width:28px;height:28px;border-radius:8px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:17px;box-shadow:0 3px 0 var(--green-d)}
-.ib{width:36px;height:36px;border-radius:8px;background:var(--panel2);font-size:16px;display:grid;place-items:center;transition:transform .12s,background .2s}
+.logo .mark{width:28px;height:28px;border-radius:8px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:17px;box-shadow:0 3px 0 var(--green-d);flex:none}
+.logo small{font-weight:500;font-size:12px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{min-width:36px;height:36px;border-radius:8px;background:var(--panel2);font-size:16px;display:grid;place-items:center;transition:transform .12s;flex:none;padding:0 8px}
 .ib:active{transform:scale(.92)} .ib.off{opacity:.45}
+.ib.elo{font-size:13px;font-weight:800;color:var(--gold)}
+@media (max-width:640px){#crumb{display:none}.logo{font-size:16px;gap:6px}.ib{min-width:32px;height:34px;padding:0 6px}header{gap:5px}}
 .btn{background:var(--green);color:#fff;font-weight:800;font-size:17px;padding:12px 20px;border-radius:10px;box-shadow:0 4px 0 var(--green-d);transition:transform .1s,box-shadow .1s,filter .2s}
 .btn:hover{filter:brightness(1.07)} .btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-d)}
 .btn.gray{background:var(--panel2);box-shadow:0 4px 0 #2b2927;font-weight:600}
 .btn.sm{font-size:14px;padding:9px 14px}
 .btn:disabled{opacity:.4;pointer-events:none}
-.screen{display:none;flex:1;flex-direction:column;animation:fadeUp .45s ease both}
-.screen.on{display:flex}
+.screen{display:none;animation:fadeUp .45s ease both}
+.screen.on{display:block}
 @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes fade{from{opacity:0}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes pulse{50%{scale:1.08}}
 
-/* ---------- menu ---------- */
-.hero{text-align:center;padding:18px 0 6px}
-.hero h1{font-size:34px;margin:8px 0 2px;font-weight:800;line-height:1.15}
+/* ---------- menus ---------- */
+.narrow{max-width:600px;margin:0 auto}
+.hero{text-align:center;padding:14px 0 6px}
+.hero h1{font-size:34px;margin:6px 0 2px;font-weight:800;line-height:1.15}
 .hero h1 span{color:var(--green)}
 .hero p{color:var(--mut);margin:4px 0;font-size:14.5px}
-.duo{display:flex;justify-content:center;align-items:center;gap:18px;height:86px;margin-top:6px}
-.duo .demo{position:relative;width:64px;height:64px}
-.duo .arrow{color:var(--mut);font-size:22px;animation:swap 2.4s ease-in-out infinite}
-@keyframes swap{50%{transform:scaleX(-1)}}
-.bosses{display:flex;flex-direction:column;gap:10px;margin:14px 0}
-.bcard{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:12px;padding:12px;text-align:left;border:2px solid transparent;transition:transform .15s,border-color .2s,background .2s}
-.bcard:hover{border-color:var(--green);transform:translateY(-2px);background:#2b2a27}
-.bcard:active{transform:scale(.98)}
-.ava{width:52px;height:52px;border-radius:10px;display:grid;place-items:center;font-size:26px;font-weight:800;flex:none;color:#fff;font-style:italic;font-family:Georgia,serif}
+.list{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.bcard{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:12px;padding:12px;text-align:left;border:2px solid transparent;transition:transform .15s,border-color .2s;width:100%}
+.bcard:hover{border-color:var(--green);transform:translateY(-2px)}
+.bcard.lock{opacity:.5;pointer-events:none}
+.ava{width:52px;height:52px;border-radius:10px;display:grid;place-items:center;font-size:23px;font-weight:800;flex:none;color:#fff;font-style:italic;font-family:Georgia,serif;transition:box-shadow .3s;overflow:hidden}
 .bcard h3{margin:0;font-size:16.5px} .bcard p{margin:2px 0 0;font-size:13px;color:var(--mut)}
-.stars{margin-left:auto;color:var(--gold);font-size:14px;letter-spacing:2px;white-space:nowrap}
-.won{font-size:11px;background:var(--green);color:#fff;padding:1px 7px;border-radius:20px;margin-left:6px;font-weight:600;vertical-align:middle}
+.bcard .tagn{font-size:11px;color:var(--green);font-weight:600;letter-spacing:.5px}
+.bcard:hover .face{animation:nod .5s ease}
+@keyframes nod{40%{transform:translateY(2px) rotate(-3deg)}70%{transform:rotate(3deg)}}
+.stars{margin-left:auto;color:var(--gold);font-size:14px;letter-spacing:2px;white-space:nowrap;text-align:right}
+.elob{margin-left:auto;text-align:right;white-space:nowrap;font-weight:800;color:var(--gold);font-size:17px;line-height:1.1}
+.elob small{display:block;font-size:10.5px;color:var(--mut);font-weight:500;letter-spacing:.5px}
+.won{font-size:11px;background:var(--green);color:#fff;padding:1px 7px;border-radius:20px;margin-left:6px;font-weight:600}
+.h6{font-size:12.5px;color:var(--mut);font-weight:600;letter-spacing:.6px;margin:18px 2px 0}
+.friend{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.joinrow{grid-column:1/-1;display:flex;gap:8px}
+.inp{flex:1;min-width:0;background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;outline:none}
+.inp:focus{border-color:var(--green)}
+#joinCode{font-size:18px;font-weight:800;letter-spacing:6px;text-align:center}
+.back{background:none;color:var(--mut);font-size:14px;padding:6px 2px}
+.face{width:100%;height:100%;display:block}
+.face .eyes{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.face .m-h,.face .m-s{display:none}
+.face[data-m=h] .m-n,.face[data-m=s] .m-n{display:none}
+.face[data-m=h] .m-h,.face[data-m=s] .m-s{display:inline}
+.face[data-m=h] .brow{transform:translateY(-1.2px)}
+.face[data-m=s] .brow.l{transform:rotate(-12deg)}.face[data-m=s] .brow.r{transform:rotate(12deg)}
+.face .brow{transform-box:fill-box;transform-origin:center;transition:transform .3s}
+.talk .face .mouth{animation:talk .2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes talk{to{transform:scaleY(3.2) translateY(.4px)}}
+.talk .face{animation:bobh .5s ease-in-out infinite}
+@keyframes bobh{50%{transform:translateY(-1.5px)}}
 
-/* ---------- game ---------- */
-.side{display:flex;align-items:center;gap:10px;padding:6px 2px;min-height:54px}
-.side .ava{width:42px;height:42px;font-size:21px;border-radius:8px}
-.side .nm{font-weight:600;font-size:14.5px;line-height:1.2}
+/* ---------- game layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:900px){.layout{grid-template-columns:minmax(0,1fr) 390px;align-items:start}
+  #sidePanel{position:sticky;top:8px;max-height:calc(100dvh - 16px);overflow:auto}}
+.side{display:flex;align-items:center;gap:10px;padding:6px 2px;min-height:58px}
+.side .ava{width:46px;height:46px;font-size:17px;border-radius:9px}
+.side .nm{font-weight:600;font-size:14.5px;line-height:1.25}
+.side .nm em{font-style:normal;color:var(--gold);font-size:12px;font-weight:800;margin-left:5px}
+.side.active .ava{box-shadow:0 0 0 3px var(--green)}
 .tray{display:flex;gap:2px;min-height:18px;flex-wrap:wrap}
-.chip{width:17px;height:17px;border-radius:50%;font-size:9.5px;font-weight:800;display:grid;place-items:center;animation:pop .35s cubic-bezier(.3,1.6,.5,1) both}
+.chip{min-width:18px;height:18px;padding:0 3px;border-radius:9px;font-size:9.5px;font-weight:800;display:grid;place-items:center;animation:pop .35s cubic-bezier(.3,1.6,.5,1) both}
 .chip.c0{background:#f4f2ea;color:#444}.chip.c1{background:#4a4745;color:#eee;border:1px solid #6a6764}
-@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
-.bubble{margin-left:auto;background:var(--panel);border-radius:12px 12px 12px 2px;padding:7px 11px;font-size:13px;max-width:56%;color:#e6e3dc;position:relative;transition:opacity .3s}
+.bubble{margin-left:auto;background:var(--panel);border-radius:12px 12px 12px 2px;padding:7px 11px;font-size:13px;max-width:56%;color:#e6e3dc;min-height:34px}
+.bubble:empty{display:none}
 .bubble.think::after{content:'';display:inline-block;width:18px;text-align:left;animation:dots 1s steps(4) infinite}
 @keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
 .turn{margin-left:auto;font-size:13px;color:var(--mut);text-align:right;line-height:1.3}
-.turn b{color:var(--txt);display:block;font-size:14.5px}
-.turn.me b{color:var(--green)}
-.side.active .ava{box-shadow:0 0 0 3px var(--green)}
-.ava{transition:box-shadow .3s}
-
-#boardWrap{align-self:center;width:min(100%,calc(100dvh - 318px),580px);min-width:260px}
-#board{position:relative;width:100%;aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);user-select:none;touch-action:manipulation}
-#board.shake{animation:shake .3s}
-@keyframes shake{20%{transform:translate(-3px,2px)}40%{transform:translate(3px,-2px)}60%{transform:translate(-2px,-1px)}80%{transform:translate(2px,1px)}}
+.turn b{color:var(--green);display:block;font-size:14.5px}
+#boardWrap{margin:0 auto;width:min(100%,calc(100dvh - 210px),640px);min-width:260px}
+#board{position:relative;width:100%;aspect-ratio:1;border-radius:6px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.35);user-select:none;touch-action:manipulation;transition:box-shadow .5s}
+#board.shake{animation:shake .32s}
+@keyframes shake{20%{transform:translate(-4px,2px)}40%{transform:translate(4px,-3px)}60%{transform:translate(-3px,-1px)}80%{transform:translate(2px,2px)}}
 #grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(7,1fr)}
 .sq{position:relative;background:var(--light)}
 .sq.d{background:var(--dark)}
-.sq .co{position:absolute;font-size:clamp(8px,2.2vw,11px);font-weight:600;opacity:.85;pointer-events:none}
+.sq .co{position:absolute;font-size:clamp(8px,1.6vmin,11px);font-weight:600;opacity:.85;pointer-events:none;color:var(--dark)}
+.sq.d .co{color:var(--light)}
 .sq .co.rk{top:2px;left:3px}.sq .co.fl{bottom:1px;right:3px}
-.sq .co{color:var(--dark)}.sq.d .co{color:var(--light)}
 .sq::before{content:'';position:absolute;inset:0;background:rgba(255,255,51,0);transition:background .25s}
-.sq.last::before{background:rgba(255,255,51,.42)}
+.sq.last::before{background:rgba(255,255,51,.4)}
 .sq.sel::before{background:rgba(255,255,51,.6)}
-.sq .dot,.sq .ring,.sq .spark{position:absolute;inset:0;margin:auto;pointer-events:none;animation:pop .22s ease both;z-index:5}
+.sq.chk::before{background:radial-gradient(circle,rgba(255,40,20,.95) 0,rgba(229,83,61,.7) 45%,rgba(229,83,61,0) 78%);animation:chk .7s ease-in-out infinite}
+@keyframes chk{50%{opacity:.45}}
+.sq .dot,.sq .ring,.sq .spark,.sq .tg{position:absolute;inset:0;margin:auto;pointer-events:none;animation:pop .22s ease both;z-index:5}
 .sq .dot{width:30%;height:30%;border-radius:50%;background:rgba(0,0,0,.17)}
 .sq .dot.w{background:transparent;border:3px dashed rgba(0,0,0,.3);width:40%;height:40%;animation:pop .22s ease both,spin 6s linear infinite}
-@keyframes spin{to{rotate:360deg}}
 .sq .ring{width:92%;height:92%;border-radius:50%;border:5px solid rgba(229,83,61,.75)}
 .sq .spark{width:46%;height:46%;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.9) 25%,rgba(229,83,61,.85) 60%,transparent 72%);animation:pop .22s ease both,pulse .9s ease-in-out infinite}
-@keyframes pulse{50%{scale:1.25}}
-.sq.doom::after{content:'✕';position:absolute;inset:0;display:grid;place-items:center;color:var(--red);font-size:clamp(20px,7vw,38px);font-weight:800;z-index:6;opacity:.9;animation:pulse .9s infinite;pointer-events:none;text-shadow:0 0 6px #fff}
-#pieces,#fx{position:absolute;inset:0;pointer-events:none}
-#fx{width:100%;height:100%;z-index:8}
-.pc{position:absolute;left:0;top:0;width:calc(100%/7);height:calc(100%/7);display:grid;place-items:center;transition:transform .26s cubic-bezier(.25,.9,.3,1),opacity .3s;z-index:3;will-change:transform;container-type:size}
-.pc.fly{transition:transform .46s cubic-bezier(.5,0,.2,1);z-index:6}
-.pc.fly .body{scale:1.18;filter:blur(1.2px);opacity:.75}
-.pc .body{position:relative;width:74%;height:74%;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:32cqw;line-height:1;white-space:nowrap;font-family:Georgia,'Times New Roman',serif;font-style:italic;transition:background .4s,box-shadow .4s,border-color .4s,scale .3s,filter .3s,opacity .3s,rotate .5s;z-index:2}
-.pc.s0 .body{background:radial-gradient(circle at 34% 28%,#fff,#e8e5db 70%);color:#45423f;box-shadow:0 3px 0 #b3b0a5,0 6px 9px rgba(0,0,0,.28),inset 0 0 0 3px var(--ac)}
-.pc.s1 .body{background:radial-gradient(circle at 34% 28%,#6e6b68,#3b3937 70%);color:#f4f1e8;box-shadow:0 3px 0 #201f1d,0 6px 9px rgba(0,0,0,.3),inset 0 0 0 3px var(--ac)}
-.pc.t1{--ac:var(--green)}.pc.t2{--ac:var(--gold)}.pc.t3{--ac:var(--blue)}.pc.t4{--ac:var(--orange)}
-.pc.t1 .body{width:84%;height:84%}
-.pc.t1 svg{width:76%;height:76%}
-.pc.wave.s0 .body{background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 2px var(--ac),0 0 0 2px #fff,0 0 16px 3px rgba(255,255,255,.75);color:#3a3836}
-.pc.wave.s1 .body{background:rgba(38,37,34,.72);box-shadow:inset 0 0 0 2px var(--ac),0 0 0 2px #262522,0 0 16px 3px rgba(0,0,0,.45);color:#fff}
-.pc .rip{position:absolute;width:74%;height:74%;border-radius:50%;border:2.5px solid var(--rc);opacity:0;z-index:1}
-.pc.s0{--rc:#fff}.pc.s1{--rc:#262522}
-.pc.wave .rip{animation:rip 2.2s ease-out infinite}
-.pc.wave .rip.r2{animation-delay:1.1s}
-@keyframes rip{0%{transform:scale(.75);opacity:.85}100%{transform:scale(1.42);opacity:0}}
-.pc.wave .body{animation:bob 2.2s ease-in-out infinite}
-@keyframes bob{50%{translate:0 -3%}}
-.pc .tilde{position:absolute;bottom:3%;line-height:1;font-size:.5em;font-weight:800;font-style:normal;opacity:0;transition:opacity .3s;font-family:'Prompt',sans-serif}
-.pc.wave .tilde{opacity:.95}
-.pc.morph .body{animation:morph .5s ease}
-@keyframes morph{0%{transform:scale(1) rotate(0)}50%{transform:scale(.25) rotate(180deg)}100%{transform:scale(1) rotate(360deg)}}
-.pc.dead{opacity:0;z-index:7}
-.pc.dead .body{scale:1.7;filter:blur(4px)}
-.pc.lift .body{translate:0 -6%;scale:1.07}
+.sq .tg{width:96%;height:96%;border-radius:22%;border:4px solid var(--tc);box-shadow:0 0 14px var(--tc),inset 0 0 12px var(--tc);animation:pop .22s ease both,pulse 1s ease-in-out infinite}
+.sq .tg.off{border-style:dashed;border-color:rgba(60,58,55,.75);box-shadow:none;animation:pop .22s ease both}
+.sq .tg em{position:absolute;top:-4px;right:-4px;background:var(--tc);color:#1c1b19;font-style:normal;font-weight:800;font-size:clamp(8px,1.7vmin,11px);border-radius:8px;padding:1px 5px;white-space:nowrap}
+.sq .tg.off em{background:#3c3a37;color:#fff}
+.sq.doom::after{content:'✕';position:absolute;inset:0;display:grid;place-items:center;color:var(--red);font-size:clamp(20px,6vmin,40px);font-weight:800;z-index:6;animation:pulse .8s infinite;pointer-events:none;text-shadow:0 0 6px #fff,0 0 2px #fff}
+#pieces,#fx,#pv,#floats{position:absolute;inset:0;pointer-events:none}
+#fx,#pv{width:100%;height:100%}
+#pv{z-index:4}#fx{z-index:8}#floats{z-index:9}
+.warn{position:absolute;width:3.4%;height:3.4%;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;font-size:clamp(7px,1.5vmin,10px);font-weight:800;box-shadow:0 0 0 1.5px #fff;animation:pulse 1s infinite}
+.float{position:absolute;transform:translate(-50%,-50%);background:rgba(28,27,25,.9);color:#fff;font-weight:800;font-size:clamp(10px,2.1vmin,14px);padding:3px 9px;border-radius:20px;white-space:nowrap;animation:floatUp 1.5s ease-out both;border:1.5px solid var(--fc,#fff)}
+@keyframes floatUp{0%{opacity:0;margin-top:6px;scale:.6}15%{opacity:1;scale:1.1}25%{scale:1}80%{opacity:1}100%{opacity:0;margin-top:-34px}}
+.mbadge{position:absolute;width:5.2%;height:5.2%;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(8px,1.9vmin,14px);box-shadow:0 2px 5px rgba(0,0,0,.45),0 0 0 1.5px rgba(255,255,255,.85);animation:pop .4s cubic-bezier(.3,1.8,.5,1) both;line-height:1}
+.rpop{position:absolute;transform:translate(-50%,-50%);color:#fff;font-weight:800;font-size:clamp(13px,3vmin,22px);padding:4px 14px;border-radius:30px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 0 2px rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.35);animation:rpop 1.7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes rpop{0%{scale:0;opacity:0;rotate:-8deg}14%{scale:1.2;opacity:1;rotate:2deg}24%{scale:1;rotate:0deg}80%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-26px}}
+.banner{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;padding:10px 6px;font-weight:800;color:#fff;letter-spacing:2px;font-size:clamp(20px,6vmin,44px);background:linear-gradient(90deg,transparent,rgba(180,30,15,.92) 20%,rgba(180,30,15,.92) 80%,transparent);text-shadow:0 2px 8px rgba(0,0,0,.6);animation:banner 1.5s cubic-bezier(.2,1.2,.3,1) both}
+.banner small{display:block;font-size:.38em;letter-spacing:1px;font-weight:600;opacity:.95}
+.banner.mate{background:linear-gradient(90deg,transparent,rgba(20,18,16,.96) 15%,rgba(20,18,16,.96) 85%,transparent);color:var(--gold);animation:banner 2.4s cubic-bezier(.2,1.2,.3,1) both;font-size:clamp(24px,7.5vmin,56px)}
+@keyframes banner{0%{opacity:0;scale:2.2 0}15%{opacity:1;scale:1 1.15}25%{scale:1}82%{opacity:1}100%{opacity:0;scale:1 .2}}
+
+.pc{position:absolute;left:0;top:0;width:calc(100%/7);height:calc(100%/7);display:grid;place-items:center;transition:transform .28s cubic-bezier(.25,.9,.3,1),opacity .35s;z-index:3;will-change:transform;container-type:size}
+.pc .body{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;line-height:1;white-space:nowrap;z-index:2}
+.pc.s0 .body{background:radial-gradient(circle at 34% 26%,#fff,#e6e3d9 72%);color:#3f3c3a}
+.pc.s1 .body{background:radial-gradient(circle at 34% 26%,#6e6b68,#373533 72%);color:#f4f1e8}
+.pc.dead{opacity:0;z-index:7}.pc.dead .body{scale:1.8;filter:blur(5px) brightness(2)}
+.pc.lift .body{translate:0 -7%;scale:1.08}
 .pc.enter{animation:drop .5s cubic-bezier(.3,1.5,.5,1) both}
 @keyframes drop{from{opacity:0;translate:0 -30%;scale:.5}to{opacity:1}}
+.pc.incheck .body{box-shadow:0 0 0 3px var(--red),0 0 22px 6px var(--red)!important;animation:pulse .7s infinite}
+/* --- stage A pieces: duality --- */
+.pc.a .body{width:74%;height:74%;border-radius:50%;font-size:32cqw;font-family:Georgia,'Times New Roman',serif;font-style:italic;transition:background .4s,box-shadow .4s,scale .3s,filter .3s,opacity .3s,translate .25s}
+.pc.a.s0 .body{box-shadow:0 3px 0 #b3b0a5,0 6px 9px rgba(0,0,0,.28),inset 0 0 0 3px var(--ac)}
+.pc.a.s1 .body{box-shadow:0 3px 0 #201f1d,0 6px 9px rgba(0,0,0,.3),inset 0 0 0 3px var(--ac)}
+.pc.a.t1{--ac:var(--green)}.pc.a.t2{--ac:var(--gold)}.pc.a.t3{--ac:var(--blue)}.pc.a.t4{--ac:var(--orange)}
+.pc.a.t1 .body{width:84%;height:84%}.pc.a.t1 svg{width:76%;height:76%}
+.pc.a.fly{transition:transform .46s cubic-bezier(.5,0,.2,1);z-index:6}
+.pc.a.fly .body{scale:1.18;filter:blur(1.2px);opacity:.75}
+.pc.a.wave.s0 .body{background:rgba(255,255,255,.72);box-shadow:inset 0 0 0 2px var(--ac),0 0 0 2px #fff,0 0 16px 3px rgba(255,255,255,.75)}
+.pc.a.wave.s1 .body{background:rgba(38,37,34,.72);box-shadow:inset 0 0 0 2px var(--ac),0 0 0 2px #262522,0 0 16px 3px rgba(0,0,0,.45);color:#fff}
+.pc.a .rip{position:absolute;width:74%;height:74%;border-radius:50%;border:2.5px solid var(--rc);opacity:0;z-index:1}
+.pc.a.s0{--rc:#fff}.pc.a.s1{--rc:#262522}
+.pc.a.wave .rip{animation:rip 2.2s ease-out infinite}.pc.a.wave .rip.r2{animation-delay:1.1s}
+@keyframes rip{0%{transform:scale(.75);opacity:.85}100%{transform:scale(1.42);opacity:0}}
+.pc.a .tilde{position:absolute;bottom:3%;font-size:.5em;font-weight:800;font-style:normal;opacity:0;transition:opacity .3s;font-family:'Prompt',sans-serif}
+.pc.a.wave .tilde{opacity:.95}
+.pc.a.morph .body{animation:morph .5s ease}
+@keyframes morph{0%{transform:scale(1) rotate(0)}50%{transform:scale(.25) rotate(180deg)}100%{transform:scale(1) rotate(360deg)}}
+/* --- stage B pieces: photoelectric --- */
+.pc.b .body{width:76%;height:76%;transition:scale .25s,translate .25s,filter .35s,box-shadow .3s}
+.pc.b.s0 .body{box-shadow:0 3px 0 #b3b0a5,0 6px 9px rgba(0,0,0,.28)}
+.pc.b.s1 .body{box-shadow:0 3px 0 #1e1d1b,0 6px 9px rgba(0,0,0,.3)}
+.pc.b b{font-size:30cqw}.pc.b small{font-size:13.5cqw;font-weight:600;opacity:.8;margin-top:1cqw}
+.pc.b.plate b{font-size:27cqw}.pc.b.lamp b{font-size:28cqw}
+.pc.b.lamp .body{border-radius:50%;border:3px solid var(--lc)}
+.pc.b.lamp.s0 .body{box-shadow:0 3px 0 #b3b0a5,0 6px 9px rgba(0,0,0,.28),0 0 12px var(--lc),inset 0 0 10px color-mix(in srgb,var(--lc) 55%,transparent)}
+.pc.b.lamp.s1 .body{box-shadow:0 3px 0 #1e1d1b,0 6px 9px rgba(0,0,0,.3),0 0 12px var(--lc),inset 0 0 12px color-mix(in srgb,var(--lc) 60%,transparent)}
+.pc.b.lamp::before{content:'';position:absolute;width:104%;height:104%;border-radius:50%;background:repeating-conic-gradient(var(--lc) 0 7deg,transparent 7deg 30deg);opacity:.5;-webkit-mask:radial-gradient(circle,transparent 52%,#000 54%,transparent 72%);mask:radial-gradient(circle,transparent 52%,#000 54%,transparent 72%);animation:spin 14s linear infinite;z-index:1}
+.pips{position:absolute;bottom:8%;display:flex;gap:3cqw}
+.pips i{width:7cqw;height:7cqw;border-radius:50%;background:var(--lc);box-shadow:0 0 4px var(--lc)}
+.pc.b.lamp small{margin-bottom:9cqw}
+.u2{--lc:var(--cV)}.u3{--lc:var(--cA)}.u4{--lc:var(--cC)}.u5{--mc:var(--mCs)}.u6{--mc:var(--mCa)}.u7{--mc:var(--mZn)}
+.pc.b.charge .body{scale:1.15;filter:brightness(1.35) drop-shadow(0 0 10px var(--lc))}
+.pc.b.plate .body{border-radius:20%;border:3px solid var(--mc);width:74%;height:74%}
+.pc.b.plate.s0 .body{background:linear-gradient(135deg,#fff 0%,#dedbd0 45%,#f6f4ec 55%,#cfccc1 100%)}
+.pc.b.plate.s1 .body{background:linear-gradient(135deg,#75726e 0%,#3d3b39 45%,#5b5855 55%,#302e2c 100%)}
+.pc.b.hit .body{animation:hit .45s ease}
+@keyframes hit{30%{scale:1.2;filter:brightness(1.9)}}
+.pc.b.kol .body{border-radius:50%;width:86%;height:86%;border:3.5px solid var(--green)}
+.pc.b.kol svg{width:70%;height:70%}
+.pc.b.kol::before{content:'';position:absolute;width:86%;height:86%;border-radius:50%;border:2px solid var(--green);animation:rip 2.4s ease-out infinite;opacity:0}
 
-.bar{display:flex;align-items:center;gap:8px;margin-top:8px;min-height:48px}
-.info{flex:1;font-size:13px;color:var(--mut);line-height:1.35}
-.info b{color:var(--txt)}
-.fact{margin-top:8px;background:var(--panel);border-radius:10px;padding:9px 12px;font-size:13px;color:#dcd9d1;min-height:54px;display:flex;gap:8px;align-items:flex-start;line-height:1.45}
-.fact i{font-style:normal;flex:none}
-.fact span{animation:fadeUp .4s ease both}
-.legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;font-size:11.5px;color:var(--mut);margin-top:8px}
-.legend em{font-style:normal;display:inline-flex;align-items:center;gap:4px}
-.legend u{width:9px;height:9px;border-radius:50%;display:inline-block}
+.bar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:6px}
+.rate{display:inline-block;font-size:11.5px;font-weight:800;padding:1px 9px;border-radius:20px;color:#1c1b19;margin-left:6px;animation:pop .35s cubic-bezier(.3,1.6,.5,1) both;white-space:nowrap}
+.accv{font-size:11.5px;color:var(--mut);font-weight:500;margin-left:6px;white-space:nowrap}
+
+/* ---------- side panel ---------- */
+#sidePanel{display:flex;flex-direction:column;gap:10px}
+.pcard{background:var(--panel);border-radius:12px;padding:12px 13px}
+.pcard h5{margin:0 0 6px;font-size:12px;letter-spacing:.6px;color:var(--mut);font-weight:600;display:flex;align-items:center;gap:6px}
+.pcard h5 i{font-style:normal;width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);flex:none}
+.pcard .ttl{font-size:16px;font-weight:800;margin:0 0 4px;line-height:1.3}
+.pcard p,.pcard li{font-size:13.2px;color:#d8d5cd;line-height:1.5;margin:3px 0}
+.pcard ul{padding-left:18px;margin:4px 0}
+.anim{animation:fadeUp .35s ease both}
+.eq{background:#1c1b19;border-radius:9px;padding:8px 10px;font-size:15.5px;text-align:center;margin:6px 0;font-family:Georgia,serif;font-style:italic}
+.eq b{font-style:normal;font-family:'Prompt',sans-serif;color:var(--el);font-size:17px}
+.eq.bad b{color:var(--red)}
+.tag{display:inline-block;font-size:11px;font-weight:600;border-radius:20px;padding:1px 9px;margin:0 4px 4px 0;background:var(--panel2)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.stat div{background:#1c1b19;border-radius:8px;padding:6px 4px;text-align:center;font-size:11px;color:var(--mut);line-height:1.3}
+.stat div b{display:block;color:var(--txt);font-size:14.5px}
+.phead{display:flex;gap:11px;align-items:center}
+.demo{position:relative;width:54px;height:54px;flex:none}
+.demo .pc{width:100%;height:100%;position:relative}
+.sec{font-size:12px;color:var(--green);font-weight:600;margin:8px 0 1px}
+.mx{width:100%;border-collapse:separate;border-spacing:3px;font-size:12.5px;text-align:center}
+.mx th{font-weight:600;color:var(--mut);font-size:11.5px;padding:2px}
+.mx td{background:#1c1b19;border-radius:6px;padding:6px 2px;font-weight:800;transition:background .3s,box-shadow .3s}
+.mx td.no{color:#77736c;font-weight:500}.mx td.z{color:#c9a23a}.mx td.ok{color:var(--el)}
+.mx td.hl{background:#34322f}.mx td.cur{box-shadow:0 0 0 2px var(--green);background:#3a4a2b}
+.mx th.l{text-align:left;white-space:nowrap}
+.mx th u{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;text-decoration:none}
+.mx tr.ghost th,.mx tr.ghost td{opacity:.6}
+.note{font-size:11.5px!important;color:var(--mut)!important}
+svg text{font-family:'Prompt',sans-serif}
+.dia{width:100%;height:auto;display:block}
+.dia .wv{stroke-dasharray:6 5;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-22}}
+.dia .el{animation:elgo 1.9s cubic-bezier(.15,.7,.3,1) infinite}
+@keyframes elgo{0%,12%{transform:translateX(0);opacity:0}14%{opacity:1}70%,88%{transform:translateX(var(--dx));opacity:1}100%{transform:translateX(var(--dx));opacity:0}}
+.dia .jig{animation:jig .35s linear infinite}
+@keyframes jig{50%{transform:translate(1.5px,-1.5px)}}
+.dia .glow{animation:glow 1.9s ease-in-out infinite}
+@keyframes glow{50%{opacity:.4}}
 
 /* ---------- modal ---------- */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.62);display:none;place-items:center;z-index:50;padding:14px;backdrop-filter:blur(3px)}
 .modal.on{display:grid;animation:fade .25s ease}
-@keyframes fade{from{opacity:0}}
-.card{background:var(--panel);border-radius:14px;padding:20px;max-width:480px;width:100%;max-height:90dvh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:cardIn .35s cubic-bezier(.3,1.4,.5,1) both}
+.card{background:var(--panel);border-radius:14px;padding:20px;max-width:520px;width:100%;max-height:90dvh;overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:cardIn .35s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes cardIn{from{transform:scale(.85) translateY(20px);opacity:0}}
 .card h2{margin:0 0 8px;font-size:21px}
 .card h4{margin:14px 0 4px;color:var(--green);font-size:15px}
 .card p,.card li{font-size:14px;color:#d8d5cd;line-height:1.55;margin:4px 0}
 .card ul{padding-left:20px;margin:4px 0}
-.card .row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
-.card .row .btn{flex:1}
+.card .row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.card .row .btn{flex:1}
+.gal{display:grid;grid-template-columns:54px 1fr;gap:8px 12px;align-items:center;margin-top:8px}
+.gal p{margin:0}
 .tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
 .tbl td,.tbl th{padding:5px 6px;border-bottom:1px solid var(--line);text-align:left;color:#d8d5cd}
 .tbl th{color:var(--mut);font-weight:500}
-.pill{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f4f2ea;color:#444;font-weight:800;font-family:Georgia,serif;font-style:italic;font-size:12px;margin-right:5px}
-.qtag{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.5px}
-.qq{font-size:16.5px;font-weight:600;margin:6px 0 12px;line-height:1.45;color:var(--txt)}
+.qtag{font-size:12px;color:var(--gold);font-weight:600}
+.qq{font-size:16.5px;font-weight:600;margin:6px 0 12px;line-height:1.45}
 .opts{display:flex;flex-direction:column;gap:8px}
-.opt{background:var(--panel2);border-radius:9px;padding:11px 13px;text-align:left;font-size:14.5px;border:2px solid transparent;transition:transform .12s,background .2s,border-color .2s}
-.opt:hover{border-color:#6b6863}.opt:active{transform:scale(.98)}
+.opt{background:var(--panel2);border-radius:9px;padding:11px 13px;text-align:left;font-size:14.5px;border:2px solid transparent;transition:transform .12s,background .2s}
+.opt:hover{border-color:#6b6863}
 .opt.ok{background:#3f6b2a;border-color:var(--green)}
 .opt.no{background:#6b2d24;border-color:var(--red);animation:shake .3s}
 .opt.lock{pointer-events:none}
@@ -156,317 +260,299 @@ header{display:flex;align-items:center;gap:8px;padding:4px 2px 8px}
 .expl.on{display:block;animation:fadeUp .3s ease}
 .big{font-size:54px;text-align:center;margin:0;animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
 .center{text-align:center}
-@media (min-width:700px){.hero h1{font-size:40px}}
-@media (prefers-reduced-motion:reduce){.pc.wave .rip,.pc.wave .body,.sq .dot.w{animation:none}}
-.rate{display:inline-block;font-size:11.5px;font-weight:800;padding:1px 9px;border-radius:20px;color:#1c1b19;margin-left:6px;animation:pop .35s cubic-bezier(.3,1.6,.5,1) both;white-space:nowrap}
-.accv{font-size:11.5px;color:var(--mut);font-weight:500;margin-left:6px;white-space:nowrap}
-.mbadge{position:absolute;width:5.2%;height:5.2%;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:clamp(8px,1.9vmin,14px);z-index:9;box-shadow:0 2px 5px rgba(0,0,0,.45),0 0 0 1.5px rgba(255,255,255,.85);animation:pop .4s cubic-bezier(.3,1.8,.5,1) both;pointer-events:none;line-height:1}
-.rpop{position:absolute;transform:translate(-50%,-50%);color:#fff;font-weight:800;font-size:clamp(13px,3vmin,22px);padding:4px 14px;border-radius:30px;z-index:10;white-space:nowrap;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.4),0 0 0 2px rgba(255,255,255,.85);text-shadow:0 1px 2px rgba(0,0,0,.35);animation:rpop 1.7s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes rpop{0%{scale:0;opacity:0;rotate:-8deg}14%{scale:1.2;opacity:1;rotate:2deg}24%{scale:1;rotate:0deg}80%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-26px}}
-#board{transition:box-shadow .5s}
-#eStats{margin-top:10px}
-.accBig{font-size:34px;font-weight:800;color:var(--green);line-height:1.1}
+#eStats{margin-top:8px}
+.eloLine{font-size:22px;font-weight:800;margin-top:8px;color:var(--gold)}
+.eloLine span{font-size:15px;border-radius:20px;padding:1px 10px;margin-left:6px;color:#1c1b19;display:inline-block;animation:pop .5s .5s cubic-bezier(.3,1.8,.5,1) both}
+.accBig{font-size:26px;font-weight:800;color:var(--green);line-height:1.1;margin-top:8px}
 .accBig small{display:block;font-size:12px;color:var(--mut);font-weight:500}
 .cls{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:8px}
 .cls span{font-size:11.5px;font-weight:700;border-radius:20px;padding:2px 9px;color:#1c1b19}
+.code{font-size:46px;font-weight:800;letter-spacing:12px;color:var(--green);margin:6px 0 2px;padding-left:12px}
+.spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--panel2);border-top-color:var(--green);animation:spin .9s linear infinite;margin:10px auto}
+.lb{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.lbr{display:flex;align-items:center;gap:10px;background:#1c1b19;border-radius:9px;padding:6px 10px;font-size:14px;animation:fadeUp .3s ease both}
+.lbr.me{background:#3a4a2b;box-shadow:0 0 0 2px var(--green)}
+.lbr .rk{width:22px;text-align:center;font-weight:800;color:var(--mut)}
+.lbr .av{width:30px;height:30px;border-radius:7px;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--panel2);font-size:14px}
+.lbr .nn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbr .nn small{color:var(--mut);font-size:11px;margin-left:5px}
+.lbr .ee{font-weight:800;color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.pc.b.lamp::before,.pc.b.kol::before,.pc.a.wave .rip{animation:none}}
 </style>
 </head>
 <body>
 <div id="app">
   <header>
-    <div class="logo"><span class="mark">λ</span><span>Quantum<b>Duel</b></span></div>
-    <button class="ib" id="bHelp" title="วิธีเล่น" aria-label="วิธีเล่น">?</button>
+    <div class="logo"><span class="mark">λ</span><span>Quantum<b>Duel</b></span><small id="crumb"></small></div>
+    <button class="ib elo" id="bBoard" title="ตารางอันดับ ELO" aria-label="ตารางอันดับ ELO">🏆 <span id="myElo">800</span></button>
+    <button class="ib" id="bHelp" title="วิธีเล่น" aria-label="วิธีเล่น" style="display:none">?</button>
     <button class="ib" id="bSfx" title="เสียงเอฟเฟกต์" aria-label="เสียงเอฟเฟกต์">🔊</button>
     <button class="ib" id="bMus" title="เพลงประกอบ" aria-label="เพลงประกอบ">♪</button>
-    <button class="ib" id="bHome" title="เมนูหลัก" aria-label="เมนูหลัก" style="display:none">⌂</button>
+    <button class="ib" id="bHome" title="กลับเมนู" aria-label="กลับเมนู" style="display:none">⌂</button>
   </header>
 
-  <!-- MENU -->
-  <section class="screen on" id="menu">
+  <section class="screen on narrow" id="menu">
     <div class="hero">
-      <div class="duo">
-        <div class="demo"><div class="pc s0 t3" style="width:100%;height:100%"><i class="rip"></i><i class="rip r2"></i><div class="body">e⁻</div></div></div>
-        <div class="arrow">⇄</div>
-        <div class="demo"><div class="pc s0 t3 wave" style="width:100%;height:100%"><i class="rip"></i><i class="rip r2"></i><div class="body">e⁻<span class="tilde">∿</span></div></div></div>
-      </div>
-      <h1>ศึก<span>ทวิภาวะ</span><br>คลื่น–อนุภาค</h1>
+      <h1>Quantum<span>Duel</span></h1>
       <p>ฟิสิกส์อะตอม · เกมกระดานประลองปัญญา 1 ต่อ 1</p>
-      <p style="font-size:13px">สลับร่าง <b style="color:#fff">อนุภาค ●</b> กับ <b style="color:#fff">คลื่น ∿</b> ให้ถูกจังหวะ แล้วทำลายนิวเคลียสของบอส</p>
+      <p style="font-size:13px">เลือกด่านตามเนื้อหา แล้วท้าดวลนักฟิสิกส์ระดับโลก หรือชวนเพื่อนมาเล่น</p>
     </div>
-    <div class="bosses" id="bossList"></div>
-    <button class="btn gray" id="bHow2">📖 วิธีเล่น & สรุปเนื้อหา</button>
+    <div class="list" id="stageList"></div>
+    <button class="btn gray" id="bBoard2" style="width:100%">🏆 ตารางอันดับ ELO</button>
   </section>
 
-  <!-- GAME -->
+  <section class="screen narrow" id="modes">
+    <button class="back" id="bBack">‹ เลือกด่าน</button>
+    <div class="hero" style="padding-top:2px">
+      <h1 id="stTitle" style="font-size:28px"></h1>
+      <p id="stSub"></p>
+    </div>
+    <div class="h6">🤖 เล่นกับบอต — เลือกนักฟิสิกส์ที่จะท้าดวล</div>
+    <div class="list" id="bossList" style="margin-top:8px"></div>
+    <div class="h6">👥 เล่นกับคน</div>
+    <div class="friend">
+      <button class="btn gray sm" id="bLocal">เครื่องเดียวกัน (2 คน)</button>
+      <button class="btn sm" id="bCreate">สร้างห้องออนไลน์</button>
+      <div class="joinrow">
+        <input class="inp" id="joinCode" inputmode="numeric" maxlength="4" placeholder="รหัสห้อง" aria-label="รหัสห้อง 4 หลัก">
+        <button class="btn gray sm" id="bJoin">เข้าห้อง</button>
+      </div>
+    </div>
+    <button class="btn gray" id="bHow2" style="width:100%;margin-top:16px">📖 วิธีเล่น & หมากทั้งหมด</button>
+  </section>
+
   <section class="screen" id="game">
-    <div class="side" id="sideBoss">
-      <div class="ava" id="bossAva"></div>
-      <div><div class="nm" id="bossName"></div><div class="tray" id="trayBoss"></div></div>
-      <div class="bubble" id="bubble"></div>
-    </div>
-    <div id="boardWrap">
-      <div id="board"><div id="grid"></div><div id="pieces"></div><canvas id="fx"></canvas></div>
-    </div>
-    <div class="side" id="sideMe">
-      <div class="ava" style="background:#f4f2ea;color:#444;font-style:normal;font-family:inherit;font-size:16px">คุณ</div>
-      <div><div class="nm">นักฟิสิกส์ฝึกหัด<span id="rate"></span></div><div class="tray" id="trayMe"></div></div>
-      <div class="turn" id="turn"></div>
-    </div>
-    <div class="bar">
-      <div class="info" id="info"></div>
-      <button class="btn sm" id="bMorph" disabled>แปลงร่าง</button>
-    </div>
-    <div class="fact"><i>💡</i><span id="fact"></span></div>
-    <div class="legend">
-      <em><u style="background:var(--gold)"></u>γ โฟตอน λ=6</em>
-      <em><u style="background:var(--blue)"></u>e⁻ อิเล็กตรอน λ=3</em>
-      <em><u style="background:var(--orange)"></u>n นิวตรอน λ=2</em>
-      <em><u style="background:var(--green)"></u>นิวเคลียส</em>
+    <div class="layout">
+      <div>
+        <div class="side" id="sideTop">
+          <div class="ava" id="avaTop"></div>
+          <div><div class="nm"><span id="nameTop"></span><span id="rateTop"></span></div><div class="tray" id="trayTop"></div></div>
+          <div class="bubble" id="bubble"></div>
+        </div>
+        <div id="boardWrap">
+          <div id="board"><div id="grid"></div><svg id="pv"></svg><div id="pieces"></div><canvas id="fx"></canvas><div id="floats"></div></div>
+        </div>
+        <div class="side" id="sideBot">
+          <div class="ava" id="avaBot"></div>
+          <div><div class="nm"><span id="nameBot"></span><span id="rateBot"></span></div><div class="tray" id="trayBot"></div></div>
+          <div class="turn" id="turn"></div>
+        </div>
+        <div class="bar" id="actBar"><button class="btn sm" id="bMorph" disabled>แปลงร่าง</button></div>
+      </div>
+      <aside id="sidePanel">
+        <div class="pcard"><h5><i></i>ตอนนี้เกิดอะไรขึ้น</h5><div id="live"></div></div>
+        <div class="pcard"><h5><i style="background:var(--gold);box-shadow:0 0 8px var(--gold)"></i>หมากที่เลือก — หน้าที่และความสามารถ</h5><div id="pinfo"></div></div>
+        <div class="pcard"><h5><i style="background:var(--el);box-shadow:0 0 8px var(--el)"></i><span id="refTitle"></span></h5><div id="matrix"></div></div>
+      </aside>
     </div>
   </section>
 </div>
 
-<!-- HOW TO -->
-<div class="modal" id="mHelp"><div class="card">
-  <h2>📖 วิธีเล่น</h2>
-  <p><b>เป้าหมาย:</b> ใช้หมากในร่าง <b>อนุภาค</b> ชนนิวเคลียสของบอสให้ได้ก่อนที่บอสจะชนของเรา</p>
-  <h4>หมากทุกตัวมี 2 ร่าง (ทวิภาวะ)</h4>
-  <ul>
-    <li><b>● อนุภาค</b> — เดินได้ 1 ช่องรอบตัว กินด้วยการ <b>ชน</b> (เดินทับ) หมากอนุภาคของศัตรู</li>
-    <li><b>∿ คลื่น</b> — พุ่งเป็นเส้นตรง 8 ทิศ ไกลไม่เกินความยาวคลื่น λ และ <b>เลี้ยวเบน</b> ข้ามหัวหมากอื่นได้ แต่ชนใครไม่ได้</li>
-    <li>กด <b>แปลงร่าง</b> เพื่อสลับร่างอยู่กับที่ (ใช้ 1 ตา)</li>
-  </ul>
-  <h4>ใครกินใครได้</h4>
-  <ul>
-    <li><b>อนุภาค</b> ถูกกินได้ด้วย <b>การชน</b> เท่านั้น — คลื่นทำอะไรไม่ได้</li>
-    <li><b>คลื่น</b> ถูกกินได้ด้วย <b>การแทรกสอด</b> เท่านั้น — เอาคลื่นของเรา 2 ตัวประกบคลื่นศัตรูในแนวเส้นตรง (ตรงหรือทแยง) แล้วมันจะหักล้างหายไป อนุภาคชนคลื่นไม่ได้</li>
-    <li>เดินเข้าไปอยู่ระหว่างคลื่นศัตรู 2 ตัวเอง <b>ไม่โดนกิน</b></li>
-  </ul>
-  <h4>หมากแต่ละชนิด: λ = h / mv</h4>
-  <table class="tbl">
-    <tr><th>หมาก</th><th>มวล</th><th>λ (ระยะคลื่น)</th><th>พิเศษ</th></tr>
-    <tr><td><span class="pill">γ</span>โฟตอน</td><td>ไม่มีมวลนิ่ง</td><td>6 ช่อง</td><td>เริ่มเกมเป็นคลื่น</td></tr>
-    <tr><td><span class="pill">e⁻</span>อิเล็กตรอน</td><td>เบา</td><td>3 ช่อง</td><td>—</td></tr>
-    <tr><td><span class="pill">n</span>นิวตรอน</td><td>หนัก</td><td>2 ช่อง</td><td>ร่างอนุภาคถูกชนได้โดยนิวตรอน/นิวเคลียสเท่านั้น (โมเมนตัมสูง)</td></tr>
-    <tr><td><span class="pill" style="font-style:normal">N</span>นิวเคลียส</td><td>หนักมาก</td><td>—</td><td>เป็นอนุภาคเสมอ ถูกชน = แพ้</td></tr>
-  </table>
-  <h4>โบนัสคำถาม ⚡</h4>
-  <p>ทุกครั้งที่เรากินหมากได้ จะมีคำถามฟิสิกส์ ตอบถูก = <b>ได้เดินต่ออีก 1 ตา</b></p>
-  <h4>สรุปเนื้อหา</h4>
-  <ul>
-    <li>แสงและสสารแสดงสมบัติได้ทั้งคลื่น (แทรกสอด เลี้ยวเบน) และอนุภาค (ชน มีโมเมนตัม)</li>
-    <li>สมมติฐานเดอ บรอยล์: <b>λ = h/p = h/mv</b> โมเมนตัมมาก → ความยาวคลื่นสั้น</li>
-    <li>เดวิสสัน–เจอร์เมอร์ และ จี.พี. ทอมสัน ยืนยันว่าอิเล็กตรอนเลี้ยวเบนได้จริง</li>
-  </ul>
-  <div class="row"><button class="btn" data-close>เข้าใจแล้ว!</button></div>
-</div></div>
+<div class="modal" id="mHelp"><div class="card"><div id="helpBody"></div><div class="row"><button class="btn" data-close>เข้าใจแล้ว!</button></div></div></div>
 
-<!-- QUIZ -->
 <div class="modal" id="mQuiz"><div class="card">
-  <div class="qtag">⚡ คำถามโบนัส — ตอบถูกได้เดินต่ออีก 1 ตา</div>
+  <div class="qtag" id="qTag"></div>
   <div class="qq" id="qText"></div>
   <div class="opts" id="qOpts"></div>
   <div class="expl" id="qExpl"></div>
   <div class="row"><button class="btn" id="qNext" style="display:none">ไปต่อ</button></div>
 </div></div>
 
-<!-- RESULT -->
+<div class="modal" id="mRoom"><div class="card center">
+  <h2 id="rTitle"></h2>
+  <div class="code" id="rCode"></div>
+  <p id="rText"></p>
+  <div class="spin" id="rSpin"></div>
+  <div class="row"><button class="btn gray" id="rCancel">ยกเลิก</button></div>
+</div></div>
+
+<div class="modal" id="mBoard"><div class="card">
+  <h2>🏆 ตารางอันดับ ELO</h2>
+  <p>ชนะคู่แข่งที่ ELO สูงกว่าได้แต้มมาก ชนะคนที่ต่ำกว่าได้น้อย — แพ้ก็เสียแต้มตามสัดส่วนเดียวกัน</p>
+  <div class="joinrow" style="margin-top:8px"><input class="inp" id="nick" maxlength="16" placeholder="ชื่อเล่นของคุณ" aria-label="ชื่อเล่นของคุณ"><button class="btn gray sm" id="nickSave">บันทึกชื่อ</button></div>
+  <div class="lb" id="lbList"></div>
+  <p class="note" id="lbNote"></p>
+  <div class="row"><button class="btn" data-close>ปิด</button></div>
+</div></div>
+
 <div class="modal" id="mEnd"><div class="card center">
   <p class="big" id="eIcon"></p>
   <h2 id="eTitle"></h2>
   <p id="eText"></p>
+  <div id="eElo"></div>
   <div id="eStats"></div>
   <div class="row">
     <button class="btn gray" id="eMenu">เมนู</button>
     <button class="btn gray" id="eAgain">เล่นอีกครั้ง</button>
-    <button class="btn" id="eNext">บอสถัดไป ▸</button>
+    <button class="btn" id="eNext">คู่ต่อไป ▸</button>
   </div>
 </div></div>
 
 <script>
 //<ENGINE>
-const DR=[-1,-1,-1,0,0,1,1,1],DC=[-1,0,1,-1,1,-1,0,1];
-const RANGE=[0,0,6,3,2],VAL=[0,0,5,3,4];
-const T_N=1,T_G=2,T_E=3,T_H=4,WAVE=16,NSQ=49;
-const mk=(t,side,w)=>t|(side<<3)|(w?WAVE:0);
-const sideOf=v=>(v>>3)&1;
-function initBoard(){
-  const b=new Array(NSQ).fill(0),back=[2,3,4,1,4,3,2];
-  for(let c=0;c<7;c++){b[c]=mk(back[c],1,back[c]===T_G);b[42+c]=mk(back[c],0,back[c]===T_G);}
-  for(const c of [1,3,5]){b[7+c]=mk(T_E,1,0);b[35+c]=mk(T_E,0,0);}
-  return b;
-}
-// move = from<<6 | to ; from===to means "morph in place"
-function genMoves(b,side){
-  const caps=[],quiet=[];
-  for(let sq=0;sq<NSQ;sq++){
-    const v=b[sq]; if(!v||sideOf(v)!==side)continue;
-    const t=v&7,r=(sq/7)|0,c=sq%7;
-    if(v&WAVE){
-      const R=RANGE[t];
-      for(let d=0;d<8;d++){let rr=r,cc=c;
-        for(let k=0;k<R;k++){rr+=DR[d];cc+=DC[d];if(rr<0||rr>6||cc<0||cc>6)break;
-          const q=rr*7+cc;if(!b[q])quiet.push(sq<<6|q);}}
-      quiet.push(sq<<6|sq);
-    }else{
-      for(let d=0;d<8;d++){const rr=r+DR[d],cc=c+DC[d];if(rr<0||rr>6||cc<0||cc>6)continue;
-        const q=rr*7+cc,u=b[q];
-        if(!u)quiet.push(sq<<6|q);
-        else if(sideOf(u)!==side&&!(u&WAVE)&&((u&7)!==T_H||t===T_H||t===T_N)){
-          if((u&7)===T_N)caps.unshift(sq<<6|q);else caps.push(sq<<6|q);}
-      }
-      if(t!==T_N)quiet.push(sq<<6|sq);
+/* Shared geometry. Every rule set (stage) exposes the same engine interface:
+   init() gen(b,side) make(b,m)->u unmake(b,u) kd(u)->side whose king died or -1
+   ev(b,side) sideOf(v) typeOf(v) to(m) from(m) capLike(b,m) material(b,side) kingType
+   A move is one integer, so the same search, rating and online sync serve every stage. */
+const DR=[-1,-1,-1,0,0,1,1,1],DC=[-1,0,1,-1,1,-1,0,1],NSQ=49;
+
+/* ---------- stage A: wave-particle duality ---------- */
+const A=(()=>{
+  const RANGE=[0,0,6,3,2],VAL=[0,0,5,3,4],T_N=1,T_G=2,T_E=3,T_H=4,WAVE=16;
+  const mk=(t,side,w)=>t|(side<<3)|(w?WAVE:0),sideOf=v=>(v>>3)&1,typeOf=v=>v&7;
+  function init(){const b=new Array(NSQ).fill(0),back=[2,3,4,1,4,3,2];
+    for(let c=0;c<7;c++){b[c]=mk(back[c],1,back[c]===T_G);b[42+c]=mk(back[c],0,back[c]===T_G);}
+    for(const c of [1,3,5]){b[7+c]=mk(T_E,1,0);b[35+c]=mk(T_E,0,0);}return b;}
+  // move = from<<6 | to ; from===to means "morph in place"
+  function gen(b,side){const caps=[],quiet=[];
+    for(let sq=0;sq<NSQ;sq++){const v=b[sq];if(!v||sideOf(v)!==side)continue;const t=v&7,r=(sq/7)|0,c=sq%7;
+      if(v&WAVE){const R=RANGE[t];
+        for(let d=0;d<8;d++){let rr=r,cc=c;for(let k=0;k<R;k++){rr+=DR[d];cc+=DC[d];if(rr<0||rr>6||cc<0||cc>6)break;const q=rr*7+cc;if(!b[q])quiet.push(sq<<6|q);}}
+        quiet.push(sq<<6|sq);
+      }else{
+        for(let d=0;d<8;d++){const rr=r+DR[d],cc=c+DC[d];if(rr<0||rr>6||cc<0||cc>6)continue;const q=rr*7+cc,u=b[q];
+          if(!u)quiet.push(sq<<6|q);
+          else if(sideOf(u)!==side&&!(u&WAVE)&&((u&7)!==T_H||t===T_H||t===T_N)){if((u&7)===T_N)caps.unshift(sq<<6|q);else caps.push(sq<<6|q);}}
+        if(t!==T_N)quiet.push(sq<<6|sq);}
+    }return caps.concat(quiet);}
+  function interf(b,sq,u){const v=b[sq],side=sideOf(v),r=(sq/7)|0,c=sq%7;
+    for(let d=0;d<8;d++){const r2=r+2*DR[d],c2=c+2*DC[d];if(r2<0||r2>6||c2<0||c2>6)continue;
+      const a=(r+DR[d])*7+c+DC[d],x=b[a];if(!x||!(x&WAVE)||sideOf(x)===side)continue;
+      const p=b[r2*7+c2];if(p&&(p&WAVE)&&sideOf(p)===side){u.cap.push(a,x);b[a]=0;}}}
+  function make(b,m){const f=m>>6,t=m&63,p=b[f],u={f,t,p,cap:[]};
+    if(f===t){b[f]=p^WAVE;if(b[f]&WAVE)interf(b,f,u);}
+    else if(p&WAVE){b[t]=p;b[f]=0;interf(b,t,u);}
+    else{if(b[t])u.cap.push(t,b[t]);b[t]=p;b[f]=0;}
+    return u;}
+  function unmake(b,u){if(u.f!==u.t)b[u.t]=0;b[u.f]=u.p;for(let i=0;i<u.cap.length;i+=2)b[u.cap[i]]=u.cap[i+1];}
+  function kd(u){for(let i=1;i<u.cap.length;i+=2)if((u.cap[i]&7)===T_N)return sideOf(u.cap[i]);return -1;}
+  function ev(b,side){let n0=-1,n1=-1;
+    for(let i=0;i<NSQ;i++){const v=b[i];if((v&7)===T_N){if(sideOf(v))n1=i;else n0=i;}}
+    let s=0;
+    for(let i=0;i<NSQ;i++){const v=b[i];if(!v)continue;const t=v&7;if(t===T_N)continue;const sd=sideOf(v),en=sd?n0:n1;let x=VAL[t];
+      if(v&WAVE)x+=0.2;else{const d=Math.max(Math.abs(((i/7)|0)-((en/7)|0)),Math.abs(i%7-en%7));x+=(7-d)*0.13;}
+      s+=sd?x:-x;}
+    return side?s:-s;}
+  function material(b,side){let s=0;for(let i=0;i<NSQ;i++){const v=b[i];if(v&&sideOf(v)===side)s+=VAL[v&7];}return s;}
+  return {RANGE,VAL,T_N,T_G,T_E,T_H,WAVE,mk,sideOf,typeOf,init,gen,make,unmake,kd,ev,material,kingType:T_N,
+    to:m=>m&63,from:m=>m>>6,capLike:(b,m)=>(m>>6)!==(m&63)&&!!b[m&63]};
+})();
+
+/* ---------- stage B: photoelectric effect ---------- */
+const B=(()=>{
+  const T_K=1,T_V=2,T_A=3,T_C=4,T_CS=5,T_CA=6,T_ZN=7;
+  const HF=[0,0,3,4,6,0,0,0],INT=[0,0,2,1,1,0,0,0],WF=[0,0,0,0,0,2,3,4],VAL=[0,14,3.2,3.4,5,4,3,2.4];
+  const mk=(t,side)=>t|(side<<4),sideOf=v=>v>>4,typeOf=v=>v&15,isLamp=t=>t>=2&&t<=4,isPlate=t=>t>=5;
+  function init(){const b=new Array(NSQ).fill(0);
+    const back=[[0,T_A],[2,T_V],[3,T_K],[4,T_V],[6,T_C]],front=[[1,T_CA],[2,T_CS],[4,T_CS],[5,T_ZN]];
+    for(const [c,t] of back){b[42+c]=mk(t,0);b[6-c]=mk(t,1);}
+    for(const [c,t] of front){b[35+c]=mk(t,0);b[7+6-c]=mk(t,1);}return b;}
+  // a lamp at sq shines in direction d. null = the light meets no metal plate.
+  function shot(b,sq,d){const t=b[sq]&15;let r=((sq/7)|0)+DR[d],c=sq%7+DC[d];
+    while(r>=0&&r<7&&c>=0&&c<7&&!b[r*7+c]){r+=DR[d];c+=DC[d];}
+    if(r<0||r>6||c<0||c>6)return null;
+    const p=r*7+c,pt=b[p]&15;if(pt<5)return null;
+    const ke=HF[t]-WF[pt],res={plate:p,ke,hits:[],end:p};if(ke<=0)return res;
+    let n=INT[t];
+    for(let k=1;k<=ke;k++){r+=DR[d];c+=DC[d];if(r<0||r>6||c<0||c>6)break;const q=r*7+c;res.end=q;if(b[q]){res.hits.push(q);if(--n===0)break;}}
+    return res;}
+  // move = from | to<<6 | dir<<12 | fire<<15   (fire: "to" is the metal plate that gets lit)
+  function gen(b,side){const caps=[],quiet=[];
+    for(let sq=0;sq<NSQ;sq++){const v=b[sq];if(!v||sideOf(v)!==side)continue;const t=v&15,r=(sq/7)|0,c=sq%7;
+      if(isLamp(t))for(let d=0;d<8;d++){const res=shot(b,sq,d);
+        if(res&&res.hits.length){let s=0;for(const h of res.hits)s+=sideOf(b[h])===side?-VAL[b[h]&15]:VAL[b[h]&15];caps.push([s,sq|res.plate<<6|d<<12|1<<15]);}}
+      for(let d=0;d<8;d++){const rr=r+DR[d],cc=c+DC[d];if(rr<0||rr>6||cc<0||cc>6)continue;const q=rr*7+cc;if(!b[q])quiet.push(sq|q<<6);}
     }
-  }
-  return caps.concat(quiet);
-}
-function interf(b,sq,u){
-  const v=b[sq],side=sideOf(v),r=(sq/7)|0,c=sq%7;
-  for(let d=0;d<8;d++){
-    const r2=r+2*DR[d],c2=c+2*DC[d];if(r2<0||r2>6||c2<0||c2>6)continue;
-    const a=(r+DR[d])*7+c+DC[d],x=b[a];if(!x||!(x&WAVE)||sideOf(x)===side)continue;
-    const p=b[r2*7+c2];if(p&&(p&WAVE)&&sideOf(p)===side){u.cap.push(a,x);b[a]=0;}
-  }
-}
-function doMove(b,m){
-  const f=m>>6,t=m&63,p=b[f],u={f,t,p,cap:[]};
-  if(f===t){b[f]=p^WAVE;if(b[f]&WAVE)interf(b,f,u);}
-  else if(p&WAVE){b[t]=p;b[f]=0;interf(b,t,u);}
-  else{if(b[t])u.cap.push(t,b[t]);b[t]=p;b[f]=0;}
-  return u;
-}
-function undoMove(b,u){
-  if(u.f!==u.t)b[u.t]=0;
-  b[u.f]=u.p;
-  for(let i=0;i<u.cap.length;i+=2)b[u.cap[i]]=u.cap[i+1];
-}
-function evalBoard(b,side){
-  let n0=-1,n1=-1;
-  for(let i=0;i<NSQ;i++){const v=b[i];if((v&7)===T_N){if(sideOf(v))n1=i;else n0=i;}}
-  let s=0;
-  for(let i=0;i<NSQ;i++){const v=b[i];if(!v)continue;const t=v&7;if(t===T_N)continue;
-    const sd=sideOf(v),en=sd?n0:n1;
-    let x=VAL[t];
-    if(v&WAVE)x+=0.2;
-    else{const d=Math.max(Math.abs(((i/7)|0)-((en/7)|0)),Math.abs(i%7-en%7));x+=(7-d)*0.13;}
-    s+=sd?x:-x;
-  }
-  return side?s:-s;
-}
+    caps.sort((a,b)=>b[0]-a[0]);return caps.map(x=>x[1]).concat(quiet);}
+  function make(b,m){const f=m&63,t=(m>>6)&63,u={f,t,fire:m>>15,cap:[]};
+    if(u.fire){const res=shot(b,f,(m>>12)&7);for(const h of res.hits){u.cap.push(h,b[h]);b[h]=0;}}
+    else{b[t]=b[f];b[f]=0;}return u;}
+  function unmake(b,u){if(u.fire){for(let i=0;i<u.cap.length;i+=2)b[u.cap[i]]=u.cap[i+1];}else{b[u.f]=b[u.t];b[u.t]=0;}}
+  function kd(u){for(let i=1;i<u.cap.length;i+=2)if((u.cap[i]&15)===T_K)return sideOf(u.cap[i]);return -1;}
+  function ev(b,side){let s=0;
+    for(let i=0;i<NSQ;i++){const v=b[i];if(!v)continue;const t=v&15,sd=sideOf(v),sg=sd?1:-1;
+      if(t!==T_K)s+=sg*VAL[t];
+      if(isLamp(t))for(let d=0;d<8;d++){const res=shot(b,i,d);if(!res)continue;
+        for(const h of res.hits){const hv=b[h];s+=sg*(sideOf(hv)===sd?-0.06:0.13)*VAL[hv&15];}
+        if(res.ke>0&&!res.hits.length)s+=sg*0.04*res.ke;}}
+    return side?s:-s;}
+  function material(b,side){let s=0;for(let i=0;i<NSQ;i++){const v=b[i];if(v&&sideOf(v)===side&&(v&15)!==T_K)s+=VAL[v&15];}return s;}
+  return {T_K,HF,INT,WF,VAL,mk,sideOf,typeOf,isLamp,isPlate,init,shot,gen,make,unmake,kd,ev,material,kingType:T_K,
+    to:m=>(m>>6)&63,from:m=>m&63,capLike:(b,m)=>!!(m>>15)};
+})();
+
+/* ---------- search, shared by every stage ---------- */
 let nodes=0,deadline=0;
-function negamax(b,side,depth,alpha,beta,ply){
-  if((++nodes&2047)===0&&Date.now()>deadline)throw 0;
-  if(depth===0)return evalBoard(b,side);
-  const ms=genMoves(b,side);
-  let best=-1e9;
+function negamax(S,b,side,depth,alpha,beta,ply){
+  if((++nodes&1023)===0&&Date.now()>deadline)throw 0;
+  if(depth===0)return S.ev(b,side);
+  const ms=S.gen(b,side);let best=-1e9;
   for(let i=0;i<ms.length;i++){
-    const m=ms[i],tv=b[m&63];
-    if(tv&&(tv&7)===T_N&&(m>>6)!==(m&63))return 100000-ply;
-    const u=doMove(b,m);
-    const sc=-negamax(b,side^1,depth-1,-beta,-alpha,ply+1);
-    undoMove(b,u);
+    const u=S.make(b,ms[i]),dk=S.kd(u);let sc;
+    if(dk>=0)sc=dk===side?-(100000-ply):100000-ply;
+    else{try{sc=-negamax(S,b,side^1,depth-1,-beta,-alpha,ply+1);}catch(e){S.unmake(b,u);throw e;}}
+    S.unmake(b,u);
     if(sc>best){best=sc;if(sc>alpha){alpha=sc;if(alpha>=beta)break;}}
   }
   return best;
 }
-function chooseMove(b,side,cfg){
-  const ms=genMoves(b,side);
+function rootScore(S,b,side,m,depth,alpha,beta){
+  const u=S.make(b,m),dk=S.kd(u);let sc;
+  try{sc=dk>=0?(dk===side?-100000:100000):-negamax(S,b,side^1,depth-1,-beta,-alpha,1);}finally{S.unmake(b,u);}
+  return sc;
+}
+function chooseMove(S,b,side,cfg){
+  const ms=S.gen(b,side);
   for(let i=ms.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;
-    const ca=!!b[ms[i]&63]&&(ms[i]>>6)!==(ms[i]&63),cb=!!b[ms[j]&63]&&(ms[j]>>6)!==(ms[j]&63);
-    if(ca===cb){const x=ms[i];ms[i]=ms[j];ms[j]=x;}}
-  let bestMove=ms[0];
-  deadline=Date.now()+cfg.time;nodes=0;
+    if(!S.capLike(b,ms[i])&&!S.capLike(b,ms[j])){const x=ms[i];ms[i]=ms[j];ms[j]=x;}}
+  let bestMove=ms[0];deadline=Date.now()+cfg.time;nodes=0;
   try{
     for(let d=1;d<=cfg.depth;d++){
       let alpha=-1e9,best=-1e9,bm=ms[0];
       for(let i=0;i<ms.length;i++){
-        const m=ms[i],tv=b[m&63];
-        let sc;
-        if(tv&&(tv&7)===T_N&&(m>>6)!==(m&63))sc=100000;
-        else{const u=doMove(b,m);
-          try{sc=-negamax(b,side^1,d-1,-1e9,cfg.noise?1e9:-alpha,1);}finally{undoMove(b,u);}}
+        let sc=rootScore(S,b,side,ms[i],d,cfg.noise?-1e9:alpha,1e9);
         if(cfg.noise&&Math.abs(sc)<5000)sc+=(Math.random()-.5)*cfg.noise;
-        if(sc>best){best=sc;bm=m;if(sc>alpha)alpha=sc;}
+        if(sc>best){best=sc;bm=ms[i];if(sc>alpha)alpha=sc;}
       }
-      bestMove=bm;
-      const k=ms.indexOf(bm);ms.splice(k,1);ms.unshift(bm);
+      bestMove=bm;const k=ms.indexOf(bm);ms.splice(k,1);ms.unshift(bm);
       if(best>50000)break;
     }
   }catch(e){if(e!==0)throw e;}
   return bestMove;
 }
-function hasNucleus(b,side){for(let i=0;i<NSQ;i++){const v=b[i];if((v&7)===T_N&&sideOf(v)===side)return true;}return false;}
-function material(b,side){let s=0;for(let i=0;i<NSQ;i++){const v=b[i];if(v&&sideOf(v)===side)s+=VAL[v&7];}return s;}
-function analyze(b,side,depth,time){
-  deadline=Date.now()+time;nodes=0;const ms=genMoves(b,side),out=[];
-  try{for(const m of ms){const tv=b[m&63];let sc;
-    if(tv&&(tv&7)===T_N&&(m>>6)!==(m&63))sc=100000;
-    else{const u=doMove(b,m);try{sc=-negamax(b,side^1,depth-1,-1e9,1e9,1);}finally{undoMove(b,u);}}
-    out.push([m,sc]);}}catch(e){if(e!==0)throw e;return null;}
+function analyze(S,b,side,depth,time){
+  deadline=Date.now()+time;nodes=0;const out=[];
+  try{for(const m of S.gen(b,side))out.push([m,rootScore(S,b,side,m,depth,-1e9,1e9)]);}catch(e){if(e!==0)throw e;return null;}
   return out;
 }
+// can the opponent destroy side's king right now?
+function inCheck(S,b,side){for(const m of S.gen(b,side^1)){const u=S.make(b,m),dk=S.kd(u);S.unmake(b,u);if(dk===side)return true;}return false;}
+// in check, and every reply still loses the king
+function isMate(S,b,side){
+  if(!inCheck(S,b,side))return false;
+  for(const m of S.gen(b,side)){const u=S.make(b,m),dk=S.kd(u);let safe=false;
+    if(dk===(side^1))safe=true;else if(dk<0)safe=!inCheck(S,b,side);
+    S.unmake(b,u);if(safe)return false;}
+  return true;
+}
+function findKing(S,b,side){for(let i=0;i<NSQ;i++){const v=b[i];if(v&&S.typeOf(v)===S.kingType&&S.sideOf(v)===side)return i;}return -1;}
+const eloExpected=(me,opp)=>1/(1+Math.pow(10,(opp-me)/400));
+const eloDelta=(me,opp,score)=>Math.round(32*(score-eloExpected(me,opp)));
 //</ENGINE>
 </script>
 
 <script>
-/* ===================== DATA ===================== */
-const BOSSES=[
-  {name:'ดร.แลมบ์ดา',sym:'λ',color:'#5aa9e6',stars:1,desc:'มือใหม่หัดแทรกสอด ชอบเดินพลาด',depth:2,time:700,noise:3.2,
-   hi:'ยินดีต้อนรับ! ฉันเพิ่งหัดเป็นคลื่นเองนะ',think:'อืม… λ = h/mv',
-   cap:['เย้! ชนโดนแล้ว','โมเมนตัมฉันชนะ!'],lost:['โอ๊ะ หักล้างหายไปเลย…','เจ็บนะนั่น'],win:'ครั้งหน้าลองทบทวน λ = h/p ดูนะ',lose:'เก่งมาก! เธอเข้าใจทวิภาวะแล้ว'},
-  {name:'ศ.พไซ',sym:'ψ',color:'#b07cd8',stars:2,desc:'วางกับดักแทรกสอดเก่ง คิดล่วงหน้า 3 ตา',depth:3,time:1300,noise:0.5,
-   hi:'ฟังก์ชันคลื่นของฉันครอบคลุมทั้งกระดาน',think:'กำลังคำนวณ ψ',
-   cap:['คาดการณ์ไว้แล้ว','การวัดทำให้เธอยุบตัว'],lost:['น่าสนใจ…','เฟสตรงข้ามพอดีเลยสินะ'],win:'ความน่าจะเป็นอยู่ข้างฉัน',lose:'ยอมรับ… เธออ่านคลื่นของฉันออก'},
-  {name:'จอมควอนตัม ℏ',sym:'ℏ',color:'#e5533d',stars:3,desc:'บอสใหญ่ คำนวณลึก ไม่ปรานี',depth:5,time:2200,noise:0,
-   hi:'ไม่มีใครรู้ทั้งตำแหน่งและโมเมนตัมของฉันพร้อมกัน',think:'Δx·Δp ≥ ℏ/2',
-   cap:['ความไม่แน่นอนเล่นงานเธอแล้ว','หายไปในพริบตา'],lost:['หึ… แค่ควอนตัมเดียว','อย่าเพิ่งดีใจ'],win:'กลับไปอ่านบทที่ 19 มาใหม่',lose:'เป็นไปไม่ได้… เธอคือนักฟิสิกส์ตัวจริง!'}
-];
-const NAMES=['','นิวเคลียส','โฟตอน','อิเล็กตรอน','นิวตรอน'];
-const SYMS=['','N','γ','e⁻','n'];
-const MAX_TURNS=70;
-const FACTS={
-  start:'หมากทุกตัวเป็นได้ทั้งอนุภาคและคลื่น — นี่คือ “ทวิภาวะของคลื่นและอนุภาค” แตะหมากของคุณเพื่อเริ่ม',
-  toWave:'เดอ บรอยล์ (ค.ศ. 1924): อนุภาคที่มีโมเมนตัม p จะมีความยาวคลื่น λ = h/p = h/mv เรียกว่า “คลื่นสสาร”',
-  toPart:'เมื่อคลื่นถูกตรวจวัด มันจะแสดงตัวเป็นอนุภาค ณ ตำแหน่งเดียว เหมือนโฟตอนที่ตกกระทบฉากทีละจุด',
-  waveMove:'คลื่นเลี้ยวเบนอ้อมสิ่งกีดขวางได้ — เดวิสสันและเจอร์เมอร์พบว่าอิเล็กตรอนก็เลี้ยวเบนผ่านผลึกนิกเกิลได้เหมือนคลื่น',
-  photon:'โฟตอนไม่มีมวลนิ่ง แต่มีโมเมนตัม p = h/λ และพลังงาน E = hf จึงพุ่งได้ไกลที่สุดบนกระดาน',
-  neutron:'นิวตรอนหนักกว่าอิเล็กตรอนราว 1,839 เท่า ที่ความเร็วเท่ากัน λ = h/mv จึงสั้นกว่ามาก',
-  collide:'การชนแสดงสมบัติ “อนุภาค”: ในปรากฏการณ์คอมป์ตัน โฟตอนชนอิเล็กตรอนแล้วถ่ายโอนโมเมนตัมเหมือนลูกบิลเลียด',
-  interf:'การแทรกสอดแบบหักล้าง: คลื่นสองขบวนเฟสตรงข้ามมาซ้อนทับกัน แอมพลิจูดรวมเป็นศูนย์ — สมบัติของ “คลื่น” เท่านั้น',
-  heavy:'วัตถุมวลมากมีโมเมนตัมสูง λ จึงสั้นจนสังเกตสมบัติคลื่นไม่ได้ — ลูกบอลจึงไม่เลี้ยวเบนผ่านประตู',
-  eMove:'กล้องจุลทรรศน์อิเล็กตรอนใช้คลื่นอิเล็กตรอนซึ่งมี λ สั้นกว่าแสงมาก จึงเห็นรายละเอียดเล็กกว่ากล้องแสง'
-};
-const QUIZ=[
- {q:'สมมติฐานของเดอ บรอยล์ ความยาวคลื่นของอนุภาคมวล m ความเร็ว v คือข้อใด',o:['λ = h/mv','λ = mv/h','λ = hf','λ = mc²/h'],a:0,e:'λ = h/p โดย p = mv คือโมเมนตัม'},
- {q:'ถ้าโมเมนตัมของอิเล็กตรอนเพิ่มเป็น 2 เท่า ความยาวคลื่นเดอ บรอยล์จะเป็นอย่างไร',o:['เพิ่มเป็น 2 เท่า','ลดเหลือครึ่งหนึ่ง','เท่าเดิม','ลดเหลือ 1/4'],a:1,e:'λ = h/p แปรผกผันกับโมเมนตัม p เพิ่ม 2 เท่า λ จึงเหลือ 1/2'},
- {q:'การทดลองใดยืนยันว่าอิเล็กตรอนมีสมบัติของคลื่น',o:['หยดน้ำมันของมิลลิแกน','การกระเจิงแอลฟาของรัทเทอร์ฟอร์ด','การเลี้ยวเบนของเดวิสสัน–เจอร์เมอร์','หลอดรังสีแคโทดของทอมสัน'],a:2,e:'เดวิสสันและเจอร์เมอร์ยิงอิเล็กตรอนใส่ผลึกนิกเกิลแล้วพบลวดลายการเลี้ยวเบน'},
- {q:'ปรากฏการณ์ใดแสดงว่าแสงมีสมบัติเป็น “อนุภาค”',o:['การแทรกสอด','การเลี้ยวเบน','โพลาไรเซชัน','ปรากฏการณ์โฟโตอิเล็กทริก'],a:3,e:'โฟโตอิเล็กทริกอธิบายได้เมื่อมองแสงเป็นก้อนพลังงาน (โฟตอน) E = hf'},
- {q:'ปรากฏการณ์ใดแสดงสมบัติ “คลื่น” ของอิเล็กตรอน',o:['การเลี้ยวเบนผ่านผลึก','การชนกับอะตอม','การเบนในสนามไฟฟ้า','การมีประจุลบ'],a:0,e:'การเลี้ยวเบนและการแทรกสอดเป็นสมบัติเฉพาะของคลื่น'},
- {q:'โปรตอนและอิเล็กตรอนเคลื่อนที่ด้วยความเร็วเท่ากัน อนุภาคใดมีความยาวคลื่นเดอ บรอยล์ยาวกว่า',o:['โปรตอน','อิเล็กตรอน','เท่ากัน','บอกไม่ได้'],a:1,e:'λ = h/mv อิเล็กตรอนมวลน้อยกว่า จึงมี λ ยาวกว่า'},
- {q:'โมเมนตัมของโฟตอนที่มีความยาวคลื่น λ คือข้อใด',o:['p = hλ','p = h/λ','p = λ/h','p = hf'],a:1,e:'โฟตอนมีโมเมนตัม p = h/λ แม้ไม่มีมวลนิ่ง'},
- {q:'เหตุใดเราจึงไม่เห็นลูกฟุตบอลแสดงสมบัติคลื่น',o:['ลูกฟุตบอลไม่มีโมเมนตัม','ค่า h มีค่ามากเกินไป','มวลมากทำให้ λ สั้นมากจนสังเกตไม่ได้','ลูกฟุตบอลไม่มีประจุ'],a:2,e:'λ = h/mv เมื่อ m มาก λ จะสั้นกว่าขนาดอะตอมหลายเท่าตัว'},
- {q:'พลังงานจลน์ของอิเล็กตรอนเพิ่มเป็น 4 เท่า ความยาวคลื่นเดอ บรอยล์จะเป็นกี่เท่าของเดิม',o:['1/4 เท่า','1/2 เท่า','2 เท่า','4 เท่า'],a:1,e:'p = √(2mEk) เมื่อ Ek เป็น 4 เท่า p เป็น 2 เท่า λ = h/p จึงเหลือ 1/2'},
- {q:'ในการทดลองช่องคู่ เมื่อยิงอิเล็กตรอนทีละตัวเป็นจำนวนมาก บนฉากจะเกิดอะไร',o:['แถบสว่าง 2 แถบเท่านั้น','ริ้วการแทรกสอดหลายแถบ','จุดเดียวตรงกลาง','ไม่มีอะไรเกิดขึ้น'],a:1,e:'อิเล็กตรอนแต่ละตัวตกเป็นจุด (อนุภาค) แต่สะสมเป็นริ้วแทรกสอด (คลื่น)'},
- {q:'ปรากฏการณ์คอมป์ตันคือการที่โฟตอนชนกับอิเล็กตรอน แล้วโฟตอนที่กระเจิงออกมาเป็นอย่างไร',o:['ความยาวคลื่นยาวขึ้น','ความยาวคลื่นสั้นลง','ความถี่สูงขึ้น','ความเร็วลดลง'],a:0,e:'โฟตอนเสียพลังงานและโมเมนตัมให้อิเล็กตรอน λ จึงยาวขึ้น — หลักฐานว่าแสงเป็นอนุภาค'},
- {q:'อิเล็กตรอนถูกเร่งจากหยุดนิ่งด้วยความต่างศักย์ V ความยาวคลื่นเดอ บรอยล์คือข้อใด',o:['λ = h/√(2meV)','λ = h/(meV)','λ = √(2meV)/h','λ = hV/me'],a:0,e:'eV = p²/2m ดังนั้น p = √(2meV) และ λ = h/p'},
- {q:'ถ้าเพิ่มความต่างศักย์เร่งอิเล็กตรอนให้สูงขึ้น ความยาวคลื่นของอิเล็กตรอนจะเป็นอย่างไร',o:['ยาวขึ้น','สั้นลง','เท่าเดิม','เป็นศูนย์'],a:1,e:'V มากขึ้น โมเมนตัมมากขึ้น λ = h/√(2meV) จึงสั้นลง'},
- {q:'กล้องจุลทรรศน์อิเล็กตรอนมีกำลังแยกสูงกว่ากล้องแสงเพราะเหตุใด',o:['อิเล็กตรอนมีประจุ','อิเล็กตรอนเร็วกว่าแสง','คลื่นอิเล็กตรอนมี λ สั้นกว่าแสงมาก','อิเล็กตรอนมีมวลมากกว่าโฟตอน'],a:2,e:'ยิ่ง λ สั้น ยิ่งแยกรายละเอียดเล็ก ๆ ได้ดี'},
- {q:'ค่าคงตัวของพลังค์ h มีหน่วยเป็นอะไร',o:['J/s','J·s','kg·m/s','eV/m'],a:1,e:'h ≈ 6.63 × 10⁻³⁴ J·s (จูล·วินาที)'},
- {q:'ข้อใดกล่าวถึง “ทวิภาวะของคลื่นและอนุภาค” ได้ถูกต้อง',o:['แสงเป็นคลื่นเท่านั้น','สสารเป็นอนุภาคเท่านั้น','ทั้งแสงและสสารแสดงสมบัติได้ทั้งคลื่นและอนุภาค','เฉพาะแสงเท่านั้นที่เป็นได้ทั้งสองอย่าง'],a:2,e:'แสงมีสมบัติอนุภาค (โฟตอน) และสสารก็มีสมบัติคลื่น (คลื่นสสาร)'}
-];
-
 /* ===================== AUDIO ===================== */
 const Snd={ac:null,sfx:true,mus:true,mg:null,sg:null,timer:null,
   init(){ if(this.ac){ if(this.ac.state==='suspended')this.ac.resume().catch(()=>{}); return; }
     try{const AC=window.AudioContext||window.webkitAudioContext;this.ac=new AC();
       this.sg=this.ac.createGain();this.sg.gain.value=.9;this.sg.connect(this.ac.destination);
-      this.mg=this.ac.createGain();this.mg.gain.value=.16;this.mg.connect(this.ac.destination);
-      if(this.mus)this.startMusic();
-    }catch(e){this.ac=null;} },
+      this.mg=this.ac.createGain();this.mg.gain.value=.15;this.mg.connect(this.ac.destination);
+      if(this.mus)this.startMusic();}catch(e){this.ac=null;} },
   tone(f,d,o={}){ if(!this.ac||!this.sfx)return; const ac=this.ac,t=ac.currentTime+(o.at||0);
     const os=ac.createOscillator(),g=ac.createGain();os.type=o.type||'sine';
     os.frequency.setValueAtTime(f,t); if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+d);
-    const v=o.g||.2; g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+(o.atk||.008));g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(o.g||.2,t+(o.atk||.008));g.gain.exponentialRampToValueAtTime(0.0001,t+d);
     os.connect(g);g.connect(this.sg);os.start(t);os.stop(t+d+.05); },
   noise(d,o={}){ if(!this.ac||!this.sfx)return; const ac=this.ac,t=ac.currentTime+(o.at||0);
     const n=Math.max(1,(ac.sampleRate*d)|0),buf=ac.createBuffer(1,n,ac.sampleRate),ch=buf.getChannelData(0);
@@ -475,16 +561,21 @@ const Snd={ac:null,sfx:true,mus:true,mg:null,sg:null,timer:null,
     fl.frequency.setValueAtTime(o.f||1000,t); if(o.fto)fl.frequency.exponentialRampToValueAtTime(o.fto,t+d); fl.Q.value=o.q||1;
     const g=ac.createGain();g.gain.setValueAtTime(o.g||.3,t);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
     s.connect(fl);fl.connect(g);g.connect(this.sg);s.start(t); },
-  play(n){ const T=this.tone.bind(this),N=this.noise.bind(this);
+  play(n,k=1){ const T=this.tone.bind(this),N=this.noise.bind(this);
     switch(n){
       case 'click': T(660,.06,{type:'triangle',g:.12}); break;
-      case 'select': T(520,.07,{type:'triangle',g:.14}); T(780,.09,{type:'sine',g:.1,at:.04}); break;
-      case 'move': N(.06,{f:1700,q:1.2,g:.5}); T(190,.09,{type:'sine',g:.3,to:120}); break;
+      case 'select': T(520,.07,{type:'triangle',g:.14}); T(780,.09,{g:.1,at:.04}); break;
+      case 'move': N(.06,{f:1700,q:1.2,g:.5}); T(190,.09,{g:.3,to:120}); break;
       case 'whoosh': N(.45,{f:400,fto:3200,q:2.5,g:.28}); T(300,.42,{to:900,g:.1}); T(304,.42,{to:912,g:.08}); break;
-      case 'capture': N(.16,{f:900,q:.7,g:.7}); T(150,.22,{to:55,g:.5}); T(1200,.25,{type:'triangle',g:.1,at:.03,to:400}); break;
       case 'interf': T(440,.55,{g:.16}); T(446,.55,{g:.16}); T(880,.3,{g:.1,at:.3,to:220,type:'sawtooth'}); N(.3,{f:2500,fto:300,q:1.5,g:.3,at:.32}); break;
       case 'toWave': T(260,.4,{to:1040,g:.16}); T(390,.4,{to:1560,g:.08,at:.05}); N(.35,{f:600,fto:4000,q:3,g:.12}); break;
       case 'toPart': T(980,.22,{to:220,g:.18}); T(140,.12,{g:.35,at:.2,to:90}); N(.05,{f:1500,g:.35,at:.2}); break;
+      case 'beam': T(500+k*220,.32,{type:'sawtooth',g:.07,to:1400+k*500}); T(1000+k*440,.3,{g:.1,to:2800+k*800}); N(.3,{f:3000,fto:7000,q:4,g:.1}); break;
+      case 'eject': T(1800,.18,{type:'square',g:.07,to:300}); N(.12,{f:4000,q:2,g:.25}); T(240,.3,{g:.2,to:700,at:.05}); break;
+      case 'dud': T(180,.22,{type:'triangle',g:.2,to:110}); N(.15,{f:400,q:1,g:.2}); break;
+      case 'capture': N(.2,{f:800,q:.7,g:.8}); T(150,.26,{to:50,g:.55}); T(1300,.3,{type:'triangle',g:.1,at:.03,to:300}); N(.4,{f:5000,fto:800,q:1,g:.12,at:.05}); break;
+      case 'check': T(880,.12,{type:'square',g:.09}); T(1175,.12,{type:'square',g:.09,at:.13}); T(880,.12,{type:'square',g:.09,at:.26}); T(1175,.3,{type:'square',g:.09,at:.39}); N(.25,{f:2500,q:3,g:.12}); break;
+      case 'mate': N(.5,{f:200,q:.6,g:.8}); T(98,1.6,{type:'sawtooth',g:.16,to:49}); [392,494,587,784,988,1175].forEach((f,i)=>T(f,.7,{type:'triangle',g:.14,at:.25+i*.11})); T(1568,1.4,{g:.09,at:.95}); N(1.2,{f:6000,q:5,g:.07,at:.9}); break;
       case 'quiz': [523,659,784].forEach((f,i)=>T(f,.18,{type:'triangle',g:.14,at:i*.07})); break;
       case 'ok': [659,784,1047,1319].forEach((f,i)=>T(f,.2,{type:'triangle',g:.16,at:i*.08})); break;
       case 'no': T(220,.25,{type:'sawtooth',g:.12,to:160}); T(165,.35,{type:'sawtooth',g:.12,at:.18,to:110}); break;
@@ -492,198 +583,504 @@ const Snd={ac:null,sfx:true,mus:true,mg:null,sg:null,timer:null,
       case 'lose': [392,349,311,262].forEach((f,i)=>T(f,.45,{type:'triangle',g:.15,at:i*.22})); T(98,1.2,{g:.2,at:.5}); break;
       case 'start': T(196,.5,{g:.14}); [392,494,587,784].forEach((f,i)=>T(f,.3,{type:'triangle',g:.13,at:.1+i*.09})); break;
       case 'think': T(880,.05,{g:.04}); break;
-      case 'warn': T(740,.1,{type:'square',g:.06}); T(740,.1,{type:'square',g:.06,at:.14}); break;
+      case 'talk': T(300+Math.random()*160,.045,{type:'triangle',g:.035}); break;
+      case 'join': [587,784,1175].forEach((f,i)=>T(f,.22,{type:'triangle',g:.14,at:i*.09})); break;
+      case 'eloUp': [784,988,1319].forEach((f,i)=>T(f,.25,{type:'triangle',g:.12,at:.5+i*.1})); break;
     }},
   startMusic(){ if(!this.ac||this.timer)return; const ac=this.ac;
     const chords=[[220,261.6,329.6,392],[174.6,220,261.6,329.6],[130.8,196,246.9,329.6],[196,246.9,293.7,392]];
     const penta=[523.3,587.3,659.3,784,880,1046.5];let i=0;
     const step=()=>{ if(!this.mus)return; const t=ac.currentTime+.05,ch=chords[i++%4];
-      ch.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=k?'sine':'triangle';o.frequency.value=f/ (k?1:2);
+      ch.forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=k?'sine':'triangle';o.frequency.value=f/(k?1:2);
         g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(.16,t+1.4);g.gain.linearRampToValueAtTime(0.0001,t+4.2);
         o.connect(g);g.connect(this.mg);o.start(t);o.stop(t+4.4);});
       for(let n=0;n<3;n++){ if(Math.random()<.7){const o=ac.createOscillator(),g=ac.createGain(),tt=t+.4+n*1.2+Math.random()*.5;
-        o.type='sine';o.frequency.value=penta[(Math.random()*penta.length)|0];
-        g.gain.setValueAtTime(0.0001,tt);g.gain.exponentialRampToValueAtTime(.12,tt+.02);g.gain.exponentialRampToValueAtTime(0.0001,tt+1.6);
+        o.frequency.value=penta[(Math.random()*penta.length)|0];
+        g.gain.setValueAtTime(0.0001,tt);g.gain.exponentialRampToValueAtTime(.11,tt+.02);g.gain.exponentialRampToValueAtTime(0.0001,tt+1.6);
         o.connect(g);g.connect(this.mg);o.start(tt);o.stop(tt+1.7);} } };
     step();this.timer=setInterval(step,4000); },
   stopMusic(){ clearInterval(this.timer);this.timer=null; }
 };
 
-/* ===================== FX CANVAS ===================== */
+/* ===================== STATE + VIEW HELPERS ===================== */
 const $=id=>document.getElementById(id);
-const fxc=$('fx'),fxx=fxc.getContext('2d');let fxList=[],fxRun=false,cell=50;
-function fxResize(){const r=$('board').getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);
-  fxc.width=r.width*d;fxc.height=r.height*d;fxx.setTransform(d,0,0,d,0,0);cell=r.width/7;}
-function fxAdd(dur,draw){fxList.push({t0:performance.now(),dur,draw});if(!fxRun){fxRun=true;requestAnimationFrame(fxLoop);}}
-function fxLoop(now){fxx.clearRect(0,0,fxc.width,fxc.height);
-  fxList=fxList.filter(e=>{const p=(now-e.t0)/e.dur;if(p<0)return true;if(p>=1)return false;e.draw(p);return true;});
-  if(fxList.length)requestAnimationFrame(fxLoop);else fxRun=false;}
-const cx=sq=>(sq%7+.5)*cell,cy=sq=>(((sq/7)|0)+.5)*cell;
-function fxBurst(sq,col){const x=cx(sq),y=cy(sq),ps=[];for(let i=0;i<22;i++){const a=Math.random()*6.283,s=.6+Math.random()*1.5;ps.push([Math.cos(a)*s,Math.sin(a)*s,2+Math.random()*3.5]);}
-  fxAdd(650,p=>{const e=1-Math.pow(1-p,3);fxx.fillStyle=col;ps.forEach(q=>{fxx.globalAlpha=1-p;fxx.beginPath();fxx.arc(x+q[0]*e*cell*.75,y+q[1]*e*cell*.75,q[2]*(1-p*.6),0,6.283);fxx.fill();});
-    fxx.globalAlpha=(1-p)*.8;fxx.strokeStyle='#fff';fxx.lineWidth=4*(1-p);fxx.beginPath();fxx.arc(x,y,cell*(.3+e*.7),0,6.283);fxx.stroke();fxx.globalAlpha=1;});}
-function fxRings(sq,col,n=3,delay=0){const x=cx(sq),y=cy(sq);
-  for(let i=0;i<n;i++){const e={t0:performance.now()+delay+i*130,dur:700,draw:p=>{fxx.globalAlpha=(1-p)*.8;fxx.strokeStyle=col;fxx.lineWidth=3;fxx.beginPath();fxx.arc(x,y,cell*(.25+p*.75),0,6.283);fxx.stroke();fxx.globalAlpha=1;}};
-    fxList.push(e);} if(!fxRun){fxRun=true;requestAnimationFrame(fxLoop);} }
-function fxTrail(a,b,col){const x1=cx(a),y1=cy(a),x2=cx(b),y2=cy(b),L=Math.hypot(x2-x1,y2-y1),nx=-(y2-y1)/L,ny=(x2-x1)/L;
-  fxAdd(620,p=>{const head=Math.min(1,p*1.5);fxx.strokeStyle=col;fxx.lineWidth=3;fxx.lineCap='round';fxx.globalAlpha=(1-p)*.9;fxx.beginPath();
-    for(let s=0;s<=head;s+=.01){const w=Math.sin(s*L/cell*6.283*1.5-p*14)*cell*.13*(1-Math.abs(s-head*.5)/(head*.5+.001)*.4);
-      const x=x1+(x2-x1)*s+nx*w,y=y1+(y2-y1)*s+ny*w;s?fxx.lineTo(x,y):fxx.moveTo(x,y);}
-    fxx.stroke();fxx.globalAlpha=1;});}
-function fxBeam(a,b){const x1=cx(a),y1=cy(a),x2=cx(b),y2=cy(b),L=Math.hypot(x2-x1,y2-y1),nx=-(y2-y1)/L,ny=(x2-x1)/L;
-  fxAdd(720,p=>{fxx.lineCap='round';
-    [['#fff',1],['#ff6b57',-1]].forEach(([col,sg])=>{fxx.strokeStyle=col;fxx.lineWidth=3.5;fxx.globalAlpha=Math.min(1,(1-p)*1.6);fxx.beginPath();
-      for(let s=0;s<=1.001;s+=.02){const w=Math.sin(s*6.283*2.5+p*22)*cell*.2*sg*(1-p);
-        const x=x1+(x2-x1)*s+nx*w,y=y1+(y2-y1)*s+ny*w;s?fxx.lineTo(x,y):fxx.moveTo(x,y);}
-      fxx.stroke();});
-    fxx.globalAlpha=1;});}
-function confetti(){const W=fxc.clientWidth,ps=[];const cols=['#81b64c','#f7c948','#5aa9e6','#fff','#e58f4a'];
-  for(let i=0;i<80;i++)ps.push([Math.random()*W,-Math.random()*W*.5,(Math.random()-.5)*2,2+Math.random()*3,cols[i%5],Math.random()*6]);
-  fxAdd(2600,p=>{ps.forEach(q=>{const y=q[1]+p*q[3]*W*.5,x=q[0]+Math.sin(p*8+q[5])*20+q[2]*p*60;fxx.fillStyle=q[4];fxx.globalAlpha=1-p*p;fxx.fillRect(x,y,6,9);});fxx.globalAlpha=1;});}
-
-/* ===================== GAME STATE / UI ===================== */
-const G={stats:[],board:null,turn:0,sel:-1,busy:false,boss:0,moveNo:1,bonus:false,over:true,els:[],lost:[[],[]]};
-let wins=[];try{wins=JSON.parse(localStorage.getItem('qd-wins')||'[]');}catch(e){}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* mode: 'ai' (side 0 = you, side 1 = bot) | 'local' (two people, one device) | 'net' (online room; me = my side) */
+const G={S:null,board:null,turn:0,sel:-1,busy:true,over:true,mode:'ai',me:0,boss:0,moveNo:1,bonus:false,waitQuiz:-1,
+  els:[],lost:[[],[]],acts:{},stats:[[],[]],log:[],flip:false};
+const MAX_TURNS=70;
+const vs=sq=>G.flip?48-sq:sq;                         // board square -> square as drawn
+const fxc=$('fx'),fxx=fxc.getContext('2d');let fxList=[],fxRun=false,cell=50;
+function fxResize(){const r=$('board').getBoundingClientRect();if(!r.width)return;const d=Math.min(2,window.devicePixelRatio||1);
+  fxc.width=r.width*d;fxc.height=r.height*d;fxx.setTransform(d,0,0,d,0,0);cell=r.width/7;$('pv').setAttribute('viewBox',`0 0 ${r.width} ${r.width}`);}
+function fxAdd(dur,draw,delay=0){fxList.push({t0:performance.now()+delay,dur,draw});if(!fxRun){fxRun=true;requestAnimationFrame(fxLoop);}}
+function fxLoop(now){fxx.clearRect(0,0,fxc.width,fxc.height);
+  fxList=fxList.filter(e=>{const p=(now-e.t0)/e.dur;if(p<0)return true;if(p>=1)return false;fxx.save();e.draw(p);fxx.restore();return true;});
+  if(fxList.length)requestAnimationFrame(fxLoop);else fxRun=false;}
+const cx=sq=>(vs(sq)%7+.5)*cell,cy=sq=>(((vs(sq)/7)|0)+.5)*cell;
+const pctX=(sq,o=.5)=>((vs(sq)%7+o)/7*100)+'%',pctY=(sq,o=.5)=>((((vs(sq)/7)|0)+o)/7*100)+'%';
+const dist=(a,b)=>Math.max(Math.abs(a%7-b%7),Math.abs(((a/7)|0)-((b/7)|0)));
+const ease=p=>1-Math.pow(1-p,3);
+const sqEl=sq=>$('grid').children[vs(sq)];
+const sqName=sq=>'abcdefg'[sq%7]+(7-((sq/7)|0));
+function place(el,sq){const v=vs(sq);el.style.transform=`translate(${(v%7)*100}%,${((v/7)|0)*100}%)`;}
+function shake(){const b=$('board');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),340);}
+function glowBoard(col,ms=900){const b=$('board');b.style.boxShadow=`0 0 0 4px ${col},0 0 50px ${col}`;setTimeout(()=>b.style.boxShadow='',ms);}
+function floatText(sq,txt,col='#fff',dy=-.42){const d=document.createElement('div');d.className='float';d.textContent=txt;d.style.setProperty('--fc',col);
+  d.style.left=pctX(sq);d.style.top=((((vs(sq)/7)|0)+.5+dy)/7*100)+'%';$('floats').appendChild(d);setTimeout(()=>d.remove(),1550);}
+function setLive(html){$('live').innerHTML='<div class="anim">'+html+'</div>';}
+function setPiece(html){$('pinfo').innerHTML='<div class="anim">'+html+'</div>';}
+function label(side){return G.mode==='ai'?(side?G.S.bosses[G.boss].short:'คุณ'):G.mode==='local'?('ผู้เล่น '+(side+1)):(side===G.me?'คุณ':'เพื่อน');}
+function isHuman(side){return G.mode==='local'||(G.mode==='ai'&&side===0)||(G.mode==='net'&&side===G.me);}
+function canAct(){return !G.busy&&!G.over&&G.waitQuiz<0&&isHuman(G.turn);}
+/* speech bubble with a typewriter and a talking face */
+let sayT=0,moodT=0;
+function say(txt,think){const b=$('bubble'),av=$('avaTop');clearInterval(sayT);b.classList.toggle('think',!!think);
+  if(!txt){b.textContent='';av.classList.remove('talk');return;}
+  let i=0;b.textContent='';av.classList.add('talk');
+  sayT=setInterval(()=>{i+=2;b.textContent=txt.slice(0,i);if(i%6===0)Snd.play('talk');if(i>=txt.length){clearInterval(sayT);setTimeout(()=>av.classList.remove('talk'),150);}},30);}
+function mood(m,hold=3200){const f=$('avaTop').querySelector('.face');if(!f)return;f.setAttribute('data-m',m);clearTimeout(moodT);if(hold)moodT=setTimeout(()=>f.setAttribute('data-m','n'),hold);}
+
+/* cartoon portrait of a physicist, drawn from a small spec */
+function face(f){const sk=f.skin||'#f1c9a5',h=f.hc||'#3a2e28',mc=f.mc||h;
+  const HAIR={
+    short:`<path d="M18.5,27 q-1,-16 13.5,-16 q14.5,0 13.5,16 q-3,-8 -13.5,-8 q-10.5,0 -13.5,8z"/>`,
+    slick:`<path d="M18.5,27 q-1.5,-17 14,-16.5 q14,.5 13,16.5 q-2,-9 -8,-10.5 q-10,3 -19,10.5z"/>`,
+    wavy:`<path d="M17,28 q-3,-20 15,-20 q18,0 15,20 q-3,-9 -6,-10 q-4,2.5 -9,0 q-5,2.5 -9,0 q-3,1 -6,10z"/>`,
+    wild:`<path d="M19,26 q1,-9 7,-11 q-1,4 1,6 q3,-5 9,-5 q-1,3 1,5 q3,-3 5,-2 q3,3 3,7 q-4,-6 -13,-6 q-9,0 -13,6z"/>`,
+    bald:`<path d="M18.6,31 q-2.5,-9 1.5,-13 q-.6,7 .4,13z"/><path d="M45.4,31 q2.5,-9 -1.5,-13 q.6,7 -.4,13z"/>`,
+    reced:`<path d="M18.8,28 q-1.5,-10 5,-14 q-2.5,5 -2.5,10z"/><path d="M45.2,28 q1.5,-10 -5,-14 q2.5,5 2.5,10z"/><path d="M24.5,13.8 q7.5,-4.5 15,0 q-7.5,-1.8 -15,0z"/>`};
+  let s=`<svg class="face" data-m="n" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="${f.bg}"/>`;
+  if(f.hair==='wild')s+=[[15,22,7],[19,13,7],[29,8,8],[40,10,7.5],[48,18,7],[13,31,5],[51,30,5]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="${c[2]}" fill="${h}"/>`).join('');
+  s+=`<path d="M6,64 q2,-19 26,-19 q24,0 26,19z" fill="${f.suit||'#2b2a28'}"/><path d="M25,45.5 l7,9 7,-9z" fill="#f4f2ea"/>`;
+  s+=f.bow?`<path d="M26.5,49 l5.5,2.6 5.5,-2.6 v6.4 l-5.5,-2.6 -5.5,2.6z" fill="${f.tie||'#8c2f2f'}"/>`:`<path d="M30.4,48.5 h3.2 l1.6,11 -3.2,3.5 -3.2,-3.5z" fill="${f.tie||'#3d5a80'}"/>`;
+  s+=`<rect x="27.5" y="38" width="9" height="9" fill="${sk}"/><ellipse cx="18.6" cy="29" rx="2.2" ry="3.2" fill="${sk}"/><ellipse cx="45.4" cy="29" rx="2.2" ry="3.2" fill="${sk}"/><ellipse cx="32" cy="28" rx="13" ry="15" fill="${sk}"/>`;
+  if(f.beard)s+=`<path d="M19.2,29 q-.2,22 12.8,22 q13,0 12.8,-22 q-2.5,9 -12.8,9 q-10.3,0 -12.8,-9z" fill="${h}"/>`;
+  s+=`<g fill="${h}">${HAIR[f.hair]||''}</g>`;
+  s+=`<g fill="none" stroke="${f.hair==='wild'||f.hair==='bald'?'#8d8a84':h}" stroke-width="1.5" stroke-linecap="round"><path class="brow l" d="M23.5,22.8 q3,-1.6 6,-.2"/><path class="brow r" d="M34.5,22.6 q3,-1.4 6,.2"/></g>`;
+  s+=`<g class="eyes" fill="#2a2522"><circle cx="26.6" cy="27" r="1.75"/><circle cx="37.4" cy="27" r="1.75"/></g>`;
+  if(f.glasses)s+=`<g fill="rgba(255,255,255,.18)" stroke="#2a2522" stroke-width="1.3"><circle cx="26.6" cy="27" r="4.6"/><circle cx="37.4" cy="27" r="4.6"/><path d="M31.2,27 h1.6 M22,26.5 l-3,-1 M42,26.5 l3,-1" fill="none"/></g>`;
+  s+=`<path d="M32,29 q-1.8,4 .2,4.6" fill="none" stroke="#c79a78" stroke-width="1.3" stroke-linecap="round"/>`;
+  const my=f.must||f.beard?40.4:38.6;
+  s+=`<g class="mouth" fill="none" stroke="${f.beard?'#f1c9a5':'#7a3b2e'}" stroke-width="1.7" stroke-linecap="round"><path class="m-n" d="M28.5,${my} q3.5,1.4 7,0"/><path class="m-h" d="M27.5,${my-.8} q4.5,4.6 9,0"/><path class="m-s" d="M28.5,${my+1.2} q3.5,-2.8 7,0"/></g>`;
+  if(f.must)s+=`<path d="M24.2,36.6 q4,-4.2 7.8,-1.2 q3.8,-3 7.8,1.2 q-4,2.6 -7.8,.6 q-3.8,2 -7.8,-.6z" fill="${mc}"/>`;
+  return s+'</svg>';}
+
+/* --- generic canvas effects --- */
+function fxBurst(sq,col){const x=cx(sq),y=cy(sq),ps=[],sh=[];
+  for(let i=0;i<26;i++){const a=Math.random()*6.283,s=.4+Math.random()*1.7;ps.push([Math.cos(a)*s,Math.sin(a)*s,1+Math.random()*2.5]);}
+  for(let i=0;i<12;i++){const a=Math.random()*6.283,s=.5+Math.random()*1.1;sh.push([Math.cos(a)*s,Math.sin(a)*s,Math.random()*6.283,(Math.random()-.5)*14,4+Math.random()*7]);}
+  fxAdd(800,p=>{const e=ease(p);fxx.globalAlpha=1-p;fxx.fillStyle=col;
+    sh.forEach(q=>{fxx.save();fxx.translate(x+q[0]*e*cell*.9,y+q[1]*e*cell*.9+p*p*cell*.4);fxx.rotate(q[2]+q[3]*p);fxx.fillRect(-q[4]/2,-q[4]/2,q[4],q[4]*.7);fxx.restore();});
+    fxx.globalCompositeOperation='lighter';
+    ps.forEach(q=>{fxx.fillStyle=p<.3?'#fff':'#58c7ff';fxx.beginPath();fxx.arc(x+q[0]*e*cell,y+q[1]*e*cell,q[2]*(1-p),0,6.283);fxx.fill();});
+    fxx.strokeStyle='#fff';fxx.lineWidth=5*(1-p);fxx.beginPath();fxx.arc(x,y,cell*(.2+e*.85),0,6.283);fxx.stroke();});
+  fxFlash(sq,'#58c7ff',0,1.2);}
+function fxFlash(sq,col,delay=0,size=1){const x=cx(sq),y=cy(sq);
+  fxAdd(480,p=>{fxx.globalCompositeOperation='lighter';const r=cell*(.3+ease(p)*.9)*size;
+    const g=fxx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,255,255,'+(1-p)+')');g.addColorStop(.4,col);g.addColorStop(1,'transparent');
+    fxx.globalAlpha=1-p;fxx.fillStyle=g;fxx.beginPath();fxx.arc(x,y,r,0,6.283);fxx.fill();},delay);}
+function fxRings(sq,col,n=3,delay=0){const x=cx(sq),y=cy(sq);
+  for(let i=0;i<n;i++)fxAdd(700,p=>{fxx.globalCompositeOperation='lighter';fxx.globalAlpha=(1-p)*.85;fxx.strokeStyle=col;fxx.shadowColor=col;fxx.shadowBlur=10;fxx.lineWidth=3;fxx.beginPath();fxx.arc(x,y,cell*(.25+p*.8),0,6.283);fxx.stroke();},delay+i*130);}
+function confetti(){const W=fxc.clientWidth,ps=[];const cols=['#81b64c','#f7c948','#58c7ff','#fff','#b57bff'];
+  for(let i=0;i<90;i++)ps.push([Math.random()*W,-Math.random()*W*.5,(Math.random()-.5)*2,2+Math.random()*3,cols[i%5],Math.random()*6]);
+  fxAdd(2800,p=>{ps.forEach(q=>{const y=q[1]+p*q[3]*W*.5,x=q[0]+Math.sin(p*8+q[5])*20+q[2]*p*60;fxx.fillStyle=q[4];fxx.globalAlpha=1-p*p;fxx.fillRect(x,y,6,9);});});}
+
+/* bot strength by rating */
+const LV={800:{depth:1,time:500,noise:2.6},1200:{depth:2,time:700,noise:1.4},1600:{depth:3,time:1300,noise:.4},2000:{depth:5,time:2200,noise:0}};
+
+/* ===================== STAGE A UI: DUALITY ===================== */
 const NUC_SVG='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(30 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(-30 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(90 20 20)"/><circle cx="20" cy="20" r="3.6" fill="currentColor" stroke="none"/></svg>';
+function sine(x1,x2,y,amp,wl,ph=0){let d='';for(let x=x1;x<=x2;x+=2)d+=(x===x1?'M':'L')+x+','+(y+Math.sin((x-x1)/wl*6.283+ph)*amp).toFixed(1);return d;}
+const UA={
+  id:'duality',E:A,num:'ด่าน 3',title:'ทวิภาวะของคลื่นและอนุภาค',sub:'สลับร่างอนุภาค ● กับคลื่น ∿ แล้วชนนิวเคลียสของอีกฝ่าย',sym:'λ',color:'#5aa9e6',king:'นิวเคลียส',
+  SYM:['','N','γ','e⁻','n'],
+  P:{1:{n:'นิวเคลียส',kind:'เป้าหมายหลัก',col:'#81b64c',mass:'หนักมาก',mean:'ใจกลางอะตอมซึ่งมีมวลมากจนไม่แสดงสมบัติคลื่นให้เห็น ในเกมจึงเป็นอนุภาคเสมอ ถูกชนเมื่อไรคือแพ้'},
+     2:{n:'โฟตอน',kind:'อนุภาคของแสง',col:'#f7c948',mass:'ไม่มีมวลนิ่ง',mean:'โฟตอนไม่มีมวลนิ่ง แต่มีโมเมนตัม p = h/λ และพลังงาน E = hf จึงพุ่งได้ไกลที่สุด แสงเป็นได้ทั้งคลื่น (แทรกสอด เลี้ยวเบน) และอนุภาค (โฟโตอิเล็กทริก คอมป์ตัน)'},
+     3:{n:'อิเล็กตรอน',kind:'อนุภาคมวลเบา',col:'#5aa9e6',mass:'9.1×10⁻³¹ kg',mean:'เดวิสสัน–เจอร์เมอร์ยิงอิเล็กตรอนใส่ผลึกนิกเกิลแล้วพบลวดลายการเลี้ยวเบน ยืนยันว่าสสารก็เป็นคลื่นได้ตามสมมติฐานของเดอ บรอยล์'},
+     4:{n:'นิวตรอน',kind:'อนุภาคมวลมาก',col:'#e58f4a',mass:'≈ 1,839 เท่าของ e⁻',mean:'มวลมากทำให้โมเมนตัมสูง ความยาวคลื่น λ = h/mv จึงสั้น (พุ่งได้แค่ 2 ช่อง) แต่ในร่างอนุภาคก็ถูกชนให้กระเด็นได้ยาก'}},
+  bosses:[
+    {name:'อาร์เธอร์ คอมป์ตัน',short:'คอมป์ตัน',elo:800,desc:'ค.ศ. 1923 · แสดงว่าโฟตอนชนอิเล็กตรอนได้เหมือนอนุภาค',face:{bg:'#5aa9e6',hair:'slick',hc:'#2e2622',must:1},
+     hi:'มาลองชนกันดูไหม? ผมถนัดเรื่องการชนเป็นพิเศษ',think:'โมเมนตัมก่อนชน = หลังชน',cap:['กระเจิงไปเลย!','p = h/λ ไม่เคยโกหก'],lost:['โอ๊ะ ผมลืมดูคลื่นของคุณ','ชนไม่โดนแฮะ'],win:'ฝึกเรื่องการชนอีกนิดนะ',lose:'ยอดเยี่ยม! คุณเข้าใจสมบัติอนุภาคของแสงแล้ว'},
+    {name:'คลินตัน เดวิสสัน',short:'เดวิสสัน',elo:1200,desc:'ค.ศ. 1927 · พิสูจน์ว่าอิเล็กตรอนเลี้ยวเบนผ่านผลึกได้',face:{bg:'#6da544',hair:'reced',hc:'#b9b5ad',glasses:1,suit:'#3b3a38'},
+     hi:'อิเล็กตรอนของผมเลี้ยวเบนผ่านผลึกนิกเกิลมาแล้ว กระดานนี้ง่ายกว่าเยอะ',think:'กำลังดูลวดลายการเลี้ยวเบน',cap:['เลี้ยวเบนมาโดนพอดี','ผลการทดลองยืนยัน'],lost:['หืม ลวดลายเปลี่ยนไป','ต้องจดบันทึกตานี้ไว้'],win:'การทดลองไม่เคยหลอกใคร',lose:'คุณอ่านคลื่นได้เฉียบกว่าเครื่องวัดของผม'},
+    {name:'หลุยส์ เดอ บรอยล์',short:'เดอ บรอยล์',elo:1600,desc:'ค.ศ. 1924 · เสนอคลื่นสสาร λ = h/p',face:{bg:'#b07cd8',hair:'wavy',hc:'#2a2320',must:1,bow:1},
+     hi:'ทุกอนุภาคมีคลื่นของมัน… รวมถึงหมากของคุณด้วย',think:'λ = h / p',cap:['คลื่นสสารของผมมาถึงก่อน','สง่างามใช่ไหมล่ะ'],lost:['น่าสนใจ…','เฟสตรงข้ามพอดีเลยสินะ'],win:'ลองคิดถึงความยาวคลื่นของหมากแต่ละตัวดู',lose:'วิทยานิพนธ์ของผมไม่ได้เตรียมรับมือกับคุณ'},
+    {name:'แอร์วิน ชเรอดิงเงอร์',short:'ชเรอดิงเงอร์',elo:2000,desc:'ค.ศ. 1926 · สมการคลื่นของอนุภาค',face:{bg:'#c9453a',hair:'reced',hc:'#5a4a3e',glasses:1,bow:1,tie:'#2f4858'},
+     hi:'ฟังก์ชันคลื่นของผมครอบคลุมทั้งกระดาน คุณจะหนีไปไหน',think:'กำลังแก้สมการคลื่น ψ',cap:['ฟังก์ชันคลื่นยุบตัวแล้ว','ความน่าจะเป็นอยู่ข้างผม'],lost:['หึ… แค่ควอนตัมเดียว','อย่าเพิ่งดีใจ'],win:'กลับไปทบทวนคลื่นสสารมาใหม่',lose:'เป็นไปไม่ได้… คุณคือนักฟิสิกส์ตัวจริง!'}],
+  quiz:[
+   {q:'สมมติฐานของเดอ บรอยล์ ความยาวคลื่นของอนุภาคมวล m ความเร็ว v คือข้อใด',o:['λ = h/mv','λ = mv/h','λ = hf','λ = mc²/h'],a:0,e:'λ = h/p โดย p = mv คือโมเมนตัม'},
+   {q:'ถ้าโมเมนตัมของอิเล็กตรอนเพิ่มเป็น 2 เท่า ความยาวคลื่นเดอ บรอยล์จะเป็นอย่างไร',o:['เพิ่มเป็น 2 เท่า','ลดเหลือครึ่งหนึ่ง','เท่าเดิม','ลดเหลือ 1/4'],a:1,e:'λ = h/p แปรผกผันกับโมเมนตัม p เพิ่ม 2 เท่า λ จึงเหลือ 1/2'},
+   {q:'การทดลองใดยืนยันว่าอิเล็กตรอนมีสมบัติของคลื่น',o:['หยดน้ำมันของมิลลิแกน','การกระเจิงแอลฟาของรัทเทอร์ฟอร์ด','การเลี้ยวเบนของเดวิสสัน–เจอร์เมอร์','หลอดรังสีแคโทดของทอมสัน'],a:2,e:'เดวิสสันและเจอร์เมอร์ยิงอิเล็กตรอนใส่ผลึกนิกเกิลแล้วพบลวดลายการเลี้ยวเบน'},
+   {q:'ปรากฏการณ์ใดแสดงว่าแสงมีสมบัติเป็น “อนุภาค”',o:['การแทรกสอด','การเลี้ยวเบน','โพลาไรเซชัน','ปรากฏการณ์โฟโตอิเล็กทริก'],a:3,e:'โฟโตอิเล็กทริกอธิบายได้เมื่อมองแสงเป็นก้อนพลังงาน (โฟตอน) E = hf'},
+   {q:'ปรากฏการณ์ใดแสดงสมบัติ “คลื่น” ของอิเล็กตรอน',o:['การเลี้ยวเบนผ่านผลึก','การชนกับอะตอม','การเบนในสนามไฟฟ้า','การมีประจุลบ'],a:0,e:'การเลี้ยวเบนและการแทรกสอดเป็นสมบัติเฉพาะของคลื่น'},
+   {q:'โปรตอนและอิเล็กตรอนเคลื่อนที่ด้วยความเร็วเท่ากัน อนุภาคใดมีความยาวคลื่นเดอ บรอยล์ยาวกว่า',o:['โปรตอน','อิเล็กตรอน','เท่ากัน','บอกไม่ได้'],a:1,e:'λ = h/mv อิเล็กตรอนมวลน้อยกว่า จึงมี λ ยาวกว่า'},
+   {q:'โมเมนตัมของโฟตอนที่มีความยาวคลื่น λ คือข้อใด',o:['p = hλ','p = h/λ','p = λ/h','p = hf'],a:1,e:'โฟตอนมีโมเมนตัม p = h/λ แม้ไม่มีมวลนิ่ง'},
+   {q:'เหตุใดเราจึงไม่เห็นลูกฟุตบอลแสดงสมบัติคลื่น',o:['ลูกฟุตบอลไม่มีโมเมนตัม','ค่า h มีค่ามากเกินไป','มวลมากทำให้ λ สั้นมากจนสังเกตไม่ได้','ลูกฟุตบอลไม่มีประจุ'],a:2,e:'λ = h/mv เมื่อ m มาก λ จะสั้นกว่าขนาดอะตอมหลายเท่าตัว'},
+   {q:'พลังงานจลน์ของอิเล็กตรอนเพิ่มเป็น 4 เท่า ความยาวคลื่นเดอ บรอยล์จะเป็นกี่เท่าของเดิม',o:['1/4 เท่า','1/2 เท่า','2 เท่า','4 เท่า'],a:1,e:'p = √(2mEk) เมื่อ Ek เป็น 4 เท่า p เป็น 2 เท่า λ = h/p จึงเหลือ 1/2'},
+   {q:'ในการทดลองช่องคู่ เมื่อยิงอิเล็กตรอนทีละตัวเป็นจำนวนมาก บนฉากจะเกิดอะไร',o:['แถบสว่าง 2 แถบเท่านั้น','ริ้วการแทรกสอดหลายแถบ','จุดเดียวตรงกลาง','ไม่มีอะไรเกิดขึ้น'],a:1,e:'อิเล็กตรอนแต่ละตัวตกเป็นจุด (อนุภาค) แต่สะสมเป็นริ้วแทรกสอด (คลื่น)'},
+   {q:'ปรากฏการณ์คอมป์ตันคือการที่โฟตอนชนกับอิเล็กตรอน แล้วโฟตอนที่กระเจิงออกมาเป็นอย่างไร',o:['ความยาวคลื่นยาวขึ้น','ความยาวคลื่นสั้นลง','ความถี่สูงขึ้น','ความเร็วลดลง'],a:0,e:'โฟตอนเสียพลังงานและโมเมนตัมให้อิเล็กตรอน λ จึงยาวขึ้น — หลักฐานว่าแสงเป็นอนุภาค'},
+   {q:'อิเล็กตรอนถูกเร่งจากหยุดนิ่งด้วยความต่างศักย์ V ความยาวคลื่นเดอ บรอยล์คือข้อใด',o:['λ = h/√(2meV)','λ = h/(meV)','λ = √(2meV)/h','λ = hV/me'],a:0,e:'eV = p²/2m ดังนั้น p = √(2meV) และ λ = h/p'},
+   {q:'ถ้าเพิ่มความต่างศักย์เร่งอิเล็กตรอนให้สูงขึ้น ความยาวคลื่นของอิเล็กตรอนจะเป็นอย่างไร',o:['ยาวขึ้น','สั้นลง','เท่าเดิม','เป็นศูนย์'],a:1,e:'V มากขึ้น โมเมนตัมมากขึ้น λ = h/√(2meV) จึงสั้นลง'},
+   {q:'กล้องจุลทรรศน์อิเล็กตรอนมีกำลังแยกสูงกว่ากล้องแสงเพราะเหตุใด',o:['อิเล็กตรอนมีประจุ','อิเล็กตรอนเร็วกว่าแสง','คลื่นอิเล็กตรอนมี λ สั้นกว่าแสงมาก','อิเล็กตรอนมีมวลมากกว่าโฟตอน'],a:2,e:'ยิ่ง λ สั้น ยิ่งแยกรายละเอียดเล็ก ๆ ได้ดี'},
+   {q:'ค่าคงตัวของพลังค์ h มีหน่วยเป็นอะไร',o:['J/s','J·s','kg·m/s','eV/m'],a:1,e:'h ≈ 6.63 × 10⁻³⁴ J·s (จูล·วินาที)'},
+   {q:'ข้อใดกล่าวถึง “ทวิภาวะของคลื่นและอนุภาค” ได้ถูกต้อง',o:['แสงเป็นคลื่นเท่านั้น','สสารเป็นอนุภาคเท่านั้น','ทั้งแสงและสสารแสดงสมบัติได้ทั้งคลื่นและอนุภาค','เฉพาะแสงเท่านั้นที่เป็นได้ทั้งสองอย่าง'],a:2,e:'แสงมีสมบัติอนุภาค (โฟตอน) และสสารก็มีสมบัติคลื่น (คลื่นสสาร)'}],
+  chip(v){return this.SYM[v&7];},
+  pieceHTML(v){const t=v&7;return `<div class="pc a s${A.sideOf(v)} t${t}${v&A.WAVE?' wave':''}"><i class="rip"></i><i class="rip r2"></i><div class="body">${t===1?NUC_SVG:this.SYM[t]}<span class="tilde">∿</span></div></div>`;},
+  help(){return `<h2>📖 วิธีเล่น — ทวิภาวะของคลื่นและอนุภาค</h2>
+  <p><b>เป้าหมาย:</b> ใช้หมากในร่าง <b>อนุภาค</b> ชนนิวเคลียสของอีกฝ่าย</p>
+  <h4>หมากทุกตัวมี 2 ร่าง</h4><ul>
+    <li><b>● อนุภาค</b> — เดิน 1 ช่องรอบตัว กินด้วยการ <b>ชน</b> (เดินทับ) หมากอนุภาคของศัตรู</li>
+    <li><b>∿ คลื่น</b> — พุ่งเป็นเส้นตรง 8 ทิศ ไกลไม่เกินความยาวคลื่น λ และ <b>เลี้ยวเบน</b> ข้ามหัวหมากอื่นได้ แต่ชนใครไม่ได้</li>
+    <li>กด <b>แปลงร่าง</b> เพื่อสลับร่างอยู่กับที่ (ใช้ 1 ตา)</li></ul>
+  <h4>ใครกินใครได้</h4><ul>
+    <li><b>อนุภาค</b> ถูกกินได้ด้วย <b>การชน</b> เท่านั้น</li>
+    <li><b>คลื่น</b> ถูกกินได้ด้วย <b>การแทรกสอด</b> เท่านั้น — เอาคลื่นของเรา 2 ตัวประกบคลื่นศัตรูในแนวเส้นตรง แล้วมันจะหักล้างหายไป</li>
+    <li>เดินเข้าไปอยู่ระหว่างคลื่นศัตรู 2 ตัวเอง ไม่โดนกิน</li></ul>
+  <h4>หมากแต่ละชนิด: λ = h / mv</h4>
+  <table class="tbl"><tr><th>หมาก</th><th>มวล</th><th>λ</th><th>พิเศษ</th></tr>
+    <tr><td>γ โฟตอน</td><td>ไม่มีมวลนิ่ง</td><td>6 ช่อง</td><td>เริ่มเกมเป็นคลื่น</td></tr>
+    <tr><td>e⁻ อิเล็กตรอน</td><td>เบา</td><td>3 ช่อง</td><td>—</td></tr>
+    <tr><td>n นิวตรอน</td><td>หนัก</td><td>2 ช่อง</td><td>ร่างอนุภาคถูกชนได้โดย n หรือนิวเคลียสเท่านั้น</td></tr>
+    <tr><td>นิวเคลียส</td><td>หนักมาก</td><td>—</td><td>อนุภาคเสมอ ถูกชน = แพ้</td></tr></table>`;},
+  refTitle:'ความยาวคลื่นเดอ บรอยล์ λ = h/mv (= ระยะพุ่งในร่างคลื่น)',
+  ref(){return `<table class="mx"><tr><th></th><th>มวล</th><th>λ (ช่อง)</th><th>ร่างอนุภาคถูกชนโดย</th></tr>`+
+    [2,3,4].map(t=>`<tr><th class="l"><u style="background:${this.P[t].col}"></u>${this.SYM[t]} ${this.P[t].n}</th><td data-t="${t}" style="font-weight:500;font-size:11px">${this.P[t].mass}</td><td data-t="${t}" class="ok">${A.RANGE[t]}</td><td data-t="${t}" style="font-weight:500;font-size:11px">${t===4?'n, นิวเคลียส':'ทุกตัว'}</td></tr>`).join('')+
+    `</table><p class="note">มวล (โมเมนตัม) มาก → λ สั้น · อนุภาคตายด้วยการชน · คลื่นตายด้วยการแทรกสอด</p>`;},
+  hl(t){document.querySelectorAll('.mx td').forEach(td=>td.classList.toggle('hl',+td.dataset.t===t));},
+  dia(kind,col='#5aa9e6'){const W='<svg class="dia" viewBox="0 0 320 84">';
+    if(kind==='toWave')return W+`<circle cx="46" cy="42" r="13" fill="${col}"/><text x="46" y="76" text-anchor="middle" font-size="9.5" fill="#b4b1aa">อนุภาค: อยู่ที่จุดเดียว</text><path d="M78,42 h34 m-7,-5 l7,5 -7,5" stroke="#b4b1aa" stroke-width="2" fill="none"/><path class="wv" d="${sine(130,300,42,13,34)}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/><text x="215" y="76" text-anchor="middle" font-size="9.5" fill="#b4b1aa">คลื่นสสาร: แผ่ออก มีความยาวคลื่น λ</text></svg>`;
+    if(kind==='toPart')return W+`<path class="wv" d="${sine(20,180,42,13,34)}" fill="none" stroke="${col}" stroke-width="3" stroke-linecap="round"/><text x="100" y="76" text-anchor="middle" font-size="9.5" fill="#b4b1aa">คลื่น: แผ่ไปทั่ว</text><path d="M196,42 h34 m-7,-5 l7,5 -7,5" stroke="#b4b1aa" stroke-width="2" fill="none"/><circle cx="270" cy="42" r="19" fill="${col}" opacity=".25" class="glow"/><circle cx="270" cy="42" r="13" fill="${col}"/><text x="270" y="76" text-anchor="middle" font-size="9.5" fill="#b4b1aa">ถูกวัด → เป็นจุด</text></svg>`;
+    if(kind==='interf')return W+`<path class="wv" d="${sine(20,190,24,10,40)}" fill="none" stroke="#fff" stroke-width="2.5"/><path class="wv" d="${sine(20,190,52,10,40,3.1416)}" fill="none" stroke="#ff6b57" stroke-width="2.5"/><text x="105" y="78" text-anchor="middle" font-size="9.5" fill="#b4b1aa">สองคลื่นเฟสตรงข้าม</text><text x="212" y="44" font-size="16" fill="#b4b1aa">=</text><line x1="234" y1="38" x2="304" y2="38" stroke="#77736c" stroke-width="3" stroke-dasharray="3 4"/><text x="269" y="78" text-anchor="middle" font-size="9.5" fill="#e5533d">หักล้างเป็นศูนย์</text></svg>`;
+    if(kind==='collide')return W+`<circle cx="80" cy="40" r="12" fill="${col}"/><path d="M98,40 h50 m-8,-5 l8,5 -8,5" stroke="${col}" stroke-width="2.5" fill="none" class="wv"/><text x="120" y="30" text-anchor="middle" font-size="10" fill="${col}">p = mv</text><circle cx="172" cy="40" r="12" fill="#77736c" class="jig"/><path d="M190,34 l40,-16 M190,46 l40,16" stroke="#e5533d" stroke-width="2" stroke-dasharray="3 4"/><text x="160" y="78" text-anchor="middle" font-size="9.5" fill="#b4b1aa">ชนแล้วถ่ายโอนโมเมนตัม — สมบัติของอนุภาค</text></svg>`;
+    return W+`<path class="wv" d="${sine(14,130,40,10,26)}" fill="none" stroke="${col}" stroke-width="3"/><rect x="138" y="6" width="10" height="24" rx="2" fill="#77736c"/><rect x="138" y="50" width="10" height="24" rx="2" fill="#77736c"/>`+[18,30,42].map(r=>`<path d="M150,${40-r} a${r},${r} 0 0 1 0,${2*r}" fill="none" stroke="${col}" stroke-width="2" opacity="${1-r/60}" class="glow"/>`).join('')+`<text x="250" y="38" text-anchor="middle" font-size="10" fill="${col}">เลี้ยวเบน</text><text x="250" y="52" text-anchor="middle" font-size="9.5" fill="#b4b1aa">อ้อมสิ่งกีดขวางได้</text></svg>`;},
+  liveStart(){setLive(`<p class="ttl">เริ่มเกม</p><p>แตะหมากเพื่อดูช่องที่เดินได้ และอ่านหน้าที่ของมันในการ์ดด้านล่าง</p>${this.dia('toWave')}<div class="eq">λ = h / p = h / mv</div><p>หมากทุกตัวเป็นได้ทั้ง <b>อนุภาค ●</b> และ <b>คลื่น ∿</b> — นี่คือทวิภาวะของคลื่นและอนุภาค</p>`);},
+  showPiece(v){if(!v){setPiece('<p>แตะหมากตัวใดก็ได้บนกระดาน เพื่อดูว่ามันคืออะไร ทำอะไรได้ และสื่อถึงอะไรในฟิสิกส์</p>');this.hl(0);return;}
+    const t=v&7,D=this.P[t],w=v&A.WAVE;let h=`<div class="phead"><div class="demo">${this.pieceHTML(v)}</div><div><p class="ttl">${D.n}</p><span class="tag">${D.kind}</span><span class="tag">${t===1?'อนุภาคเสมอ':w?'ร่างคลื่น ∿':'ร่างอนุภาค ●'}</span></div></div>`;
+    if(t!==1)h+=`<div class="stat"><div><b style="color:${D.col}">${A.RANGE[t]} ช่อง</b>ความยาวคลื่น λ</div><div><b style="font-size:12px">${D.mass}</b>มวล</div><div><b>${w?'แทรกสอด':'การชน'}</b>ตอนนี้แพ้ทาง</div></div>`;
+    h+=`<p class="sec">ทำอะไรได้ตอนนี้</p><ul>`+(t===1?'<li>เดิน 1 ช่อง ชนหมากอนุภาคได้ทุกชนิด</li><li>แปลงร่างไม่ได้ และห้ามถูกชน</li>'
+      :w?`<li>พุ่งเป็นเส้นตรง 8 ทิศ ได้ไกล ${A.RANGE[t]} ช่อง ข้ามหมากอื่นได้ (เลี้ยวเบน)</li><li>ชนใครไม่ได้ แต่ <b>ประกบคลื่นศัตรู</b> กับคลื่นพวกเดียวกันเพื่อหักล้างได้</li><li>อนุภาคชนเราไม่ได้</li>`
+      :`<li>เดิน 1 ช่อง <b>ชน</b> อนุภาคศัตรูเพื่อกิน${t===4?'':' (ยกเว้นนิวตรอน)'}</li><li>คลื่นศัตรูทำอะไรเราไม่ได้${t===4?' และมีแค่ n หรือนิวเคลียสที่ชนเราได้':''}</li>`)+
+      (t===1?'':'<li>กด “แปลงร่าง” เพื่อสลับร่าง (ใช้ 1 ตา)</li>')+`</ul><p class="sec">สื่อถึงอะไร</p><p>${D.mean}</p>`;
+    setPiece(h);this.hl(t);},
+  select(sq,own){const v=G.board[sq],t=v&7,w=v&A.WAVE;this.showPiece(v);const mb=$('bMorph');mb.disabled=true;mb.textContent='แปลงร่าง';
+    if(!own)return;
+    const prev=m=>{const u=A.make(G.board,m),c=u.cap.slice();A.unmake(G.board,u);return c;};
+    for(const m of A.gen(G.board,G.turn)){if((m>>6)!==sq)continue;const to=m&63;if(to===sq)continue;const mark=document.createElement('i');
+      if(G.board[to])mark.className='ring';
+      else{const caps=prev(m);if(caps.length){mark.className='spark';for(let i=0;i<caps.length;i+=2)sqEl(caps[i]).classList.add('doom');}else mark.className='dot'+(w?' w':'');}
+      sqEl(to).appendChild(mark);G.acts[to]={move:m};}
+    if(t!==1){mb.disabled=false;const caps=prev(sq<<6|sq);mb.textContent=(w?'● ยุบเป็นอนุภาค':'∿ แปลงเป็นคลื่น')+(caps.length?' ✦':'');
+      for(let i=0;i<caps.length;i+=2)sqEl(caps[i]).classList.add('doom');}},
+  fxTrail(a,b,col){const x1=cx(a),y1=cy(a),x2=cx(b),y2=cy(b),L=Math.hypot(x2-x1,y2-y1),nx=-(y2-y1)/L,ny=(x2-x1)/L;
+    fxAdd(650,p=>{const head=Math.min(1,p*1.5);fxx.globalCompositeOperation='lighter';fxx.strokeStyle=col;fxx.shadowColor=col;fxx.shadowBlur=12;fxx.lineWidth=3.5;fxx.lineCap='round';fxx.globalAlpha=(1-p)*.95;fxx.beginPath();
+      for(let s=0;s<=head;s+=.01){const w=Math.sin(s*L/cell*9.4-p*14)*cell*.13;const x=x1+(x2-x1)*s+nx*w,y=y1+(y2-y1)*s+ny*w;s?fxx.lineTo(x,y):fxx.moveTo(x,y);}
+      fxx.stroke();});},
+  fxBeam(a,b){const x1=cx(a),y1=cy(a),x2=cx(b),y2=cy(b),L=Math.hypot(x2-x1,y2-y1),nx=-(y2-y1)/L,ny=(x2-x1)/L;
+    fxAdd(760,p=>{fxx.lineCap='round';fxx.globalCompositeOperation='lighter';
+      [['#fff',1],['#ff6b57',-1]].forEach(([col,sg])=>{fxx.strokeStyle=col;fxx.shadowColor=col;fxx.shadowBlur=14;fxx.lineWidth=3.5;fxx.globalAlpha=Math.min(1,(1-p)*1.6);fxx.beginPath();
+        for(let s=0;s<=1.001;s+=.02){const w=Math.sin(s*6.283*2.5+p*22)*cell*.2*sg*(1-p);const x=x1+(x2-x1)*s+nx*w,y=y1+(y2-y1)*s+ny*w;s?fxx.lineTo(x,y):fxx.moveTo(x,y);}
+        fxx.stroke();});});},
+  async animate(m,side){const f=m>>6,t=m&63,v=G.board[f],ty=v&7,wasWave=v&A.WAVE,el=G.els[f],D=this.P[ty],who=label(side);
+    const u=A.make(G.board,m);setLast(f,t);const colMine=A.sideOf(v)?'#262522':'#fff';
+    if(f===t){el.classList.add('morph');
+      if(wasWave){Snd.play('toPart');setTimeout(()=>el.classList.remove('wave'),230);fxRings(f,D.col,1);
+        setLive(`<p class="ttl">${who}ยุบ${D.n}เป็นอนุภาค</p>${this.dia('toPart',D.col)}<p>เมื่อคลื่นถูกตรวจวัด มันจะแสดงตัวเป็นอนุภาค ณ ตำแหน่งเดียว เหมือนโฟตอนที่ตกกระทบฉากทีละจุด</p><ul><li>ตอนนี้ชนหมากอื่นได้แล้ว</li><li>แต่ก็ถูกชนได้เช่นกัน</li></ul>`);}
+      else{Snd.play('toWave');setTimeout(()=>el.classList.add('wave'),230);fxRings(f,D.col,3,150);
+        setLive(`<p class="ttl">${who}แปลง${D.n}เป็นคลื่น</p>${this.dia('toWave',D.col)}<div class="eq">λ = h / mv → <b>${A.RANGE[ty]} ช่อง</b></div><p>เดอ บรอยล์ (ค.ศ. 1924): อนุภาคที่มีโมเมนตัม p มีความยาวคลื่น λ = h/p เรียกว่า “คลื่นสสาร” ${ty===4?'นิวตรอนมวลมาก λ จึงสั้น':ty===2?'โฟตอนไม่มีมวลนิ่ง จึงพุ่งได้ไกลที่สุด':''}</p>`);}
+      await sleep(520);el.classList.remove('morph');
+    }else if(wasWave){el.classList.add('fly');Snd.play('whoosh');this.fxTrail(f,t,D.col);place(el,t);G.els[t]=el;G.els[f]=null;
+      if(!u.cap.length)setLive(`<p class="ttl">คลื่น${D.n}ของ${who}พุ่งไป ${sqName(t)}</p>${this.dia('diff',D.col)}<p>คลื่นเคลื่อนที่ได้ไกลเท่าความยาวคลื่น (${A.RANGE[ty]} ช่อง) และ <b>เลี้ยวเบน</b> อ้อมสิ่งกีดขวางได้ — เดวิสสันและเจอร์เมอร์พบว่าอิเล็กตรอนก็เลี้ยวเบนผ่านผลึกได้เหมือนคลื่น</p>`);
+      await sleep(470);el.classList.remove('fly');fxRings(t,colMine,2);
+    }else{const victim=u.cap.length?G.els[t]:null;place(el,t);G.els[t]=el;G.els[f]=null;
+      if(victim){const vt=u.cap[1]&7;await sleep(150);victim.classList.add('dead');setTimeout(()=>victim.remove(),400);Snd.play('capture');
+        fxBurst(t,A.sideOf(u.cap[1])?'#4a4745':'#f4f2ea');shake();
+        setLive(`<p class="ttl">${who}ใช้${D.n}ชน${this.P[vt].n}</p>${this.dia('collide',D.col)}<p>การชนคือสมบัติของ <b>อนุภาค</b>: ในปรากฏการณ์คอมป์ตัน โฟตอนชนอิเล็กตรอนแล้วถ่ายโอนโมเมนตัมเหมือนลูกบิลเลียด (p = h/λ)</p>`);
+        await sleep(280);}
+      else{Snd.play('move');setLive(`<p class="ttl">${who}ขยับ${D.n}ไป ${sqName(t)}</p><p>ในร่างอนุภาค หมากมีตำแหน่งแน่นอนและเดินได้ทีละ 1 ช่อง ${ty===4?'วัตถุมวลมากมี λ สั้นจนแทบไม่แสดงสมบัติคลื่น':'ถ้าอยากไปไกล ลองแปลงเป็นคลื่น'}</p>`);await sleep(240);}
+    }
+    if(u.cap.length&&(f===t||wasWave)){await sleep(80);Snd.play('interf');
+      const names=[];for(let i=0;i<u.cap.length;i+=2){const a=u.cap[i];this.fxBeam(t,2*a-t);names.push(this.P[u.cap[i+1]&7].n);}
+      setLive(`<p class="ttl">${who}หักล้างคลื่น${names.join(', ')}</p>${this.dia('interf')}<p><b>การแทรกสอดแบบหักล้าง:</b> คลื่นสองขบวนเฟสตรงข้ามมาซ้อนทับกัน แอมพลิจูดรวมเป็นศูนย์ — เกิดได้กับคลื่นเท่านั้น และเป็นหลักฐานว่าอิเล็กตรอนเป็นคลื่นได้ (การทดลองช่องคู่)</p>`);
+      await sleep(430);
+      for(let i=0;i<u.cap.length;i+=2){const a=u.cap[i],ve=G.els[a];G.els[a]=null;if(ve){ve.classList.add('dead');setTimeout(()=>ve.remove(),400);}fxBurst(a,'#ff6b57');}
+      shake();await sleep(380);}
+    return u;},
+  describe(m,v){const f=m>>6,t=m&63,n=this.P[v&7].n;if(f===t)return (v&A.WAVE)?`${n}ของผมยุบเป็นอนุภาค`:`${n}ของผมกลายเป็นคลื่น`;return (v&A.WAVE)?`คลื่น${n}พุ่งไป ${sqName(t)}`:`${n}ขยับไป ${sqName(t)}`;},
+  winText:'นิวเคลียสของอีกฝ่ายถูกชนแตกกระจาย',tip:'อนุภาคศัตรูที่อยู่ติดนิวเคลียสคืออันตราย ส่วนคลื่นชนเราไม่ได้จนกว่าจะยุบตัว'
+};
 
+/* ===================== STAGE B UI: PHOTOELECTRIC ===================== */
+const AMM='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 26a13 13 0 0 1 26 0"/><path d="M20 26l7-11"/><circle cx="20" cy="26" r="2.4" fill="currentColor" stroke="none"/><path d="M10 33h20" opacity=".5"/></svg>';
+function wavy(x1,x2,y,amp=5,wl=14){let d=`M${x1},${y}`;for(let x=x1;x<x2;x+=wl/2)d+=` q${wl/4},${((x-x1)/(wl/2))%2?amp:-amp} ${wl/2},0`;return d;}
+const UB={
+  id:'photo',E:B,num:'ด่าน 2',title:'ปรากฏการณ์โฟโตอิเล็กทริก',sub:'จัดแนว หลอดแสง → แผ่นโลหะ → เป้า แล้วยิงโฟโตอิเล็กตรอน',sym:'hf',color:'#b57bff',king:'ขั้วรับ',
+  P:{1:{n:'ขั้วรับ (แอโนด)',short:'ขั้วรับ',chip:'A',kind:'เป้าหมายหลัก',role:['เดินได้ 1 ช่อง','ห้ามโดนโฟโตอิเล็กตรอนเด็ดขาด — โดนเมื่อไรแพ้ทันที'],mean:'ในหลอดโฟโตอิเล็กทริก อิเล็กตรอนที่หลุดจากแคโทดจะวิ่งมาที่ขั้วแอโนด ทำให้มี “กระแสโฟโตอิเล็กตรอน” ไหลในวงจร ในเกมนี้ ถ้ากระแสไหลถึงขั้วรับของใคร คนนั้นแพ้'},
+     2:{n:'หลอดแสงม่วง',short:'แสงม่วง',chip:'3',kind:'แหล่งกำเนิดแสง',col:'#b57bff',lam:'413 nm',mean:'โฟตอนแสงม่วงมีพลังงานต่ำที่สุดในเกม (hf = 3 eV) แต่หลอดนี้ “สว่างมาก” ปล่อยโฟตอนมาก จึงได้อิเล็กตรอนมาก — ความเข้มเพิ่มจำนวนอิเล็กตรอน ไม่ได้เพิ่มพลังงานของแต่ละตัว'},
+     3:{n:'หลอด UV',short:'แสง UV',chip:'4',kind:'แหล่งกำเนิดแสง',col:'#5c9dff',lam:'310 nm',mean:'รังสีอัลตราไวโอเลตมีความถี่สูงกว่าแสงที่ตามองเห็น โฟตอนแต่ละตัวจึงมีพลังงานมากกว่า (E = hf = 4 eV)'},
+     4:{n:'หลอด UV พลังงานสูง',short:'UV-C',chip:'6',kind:'แหล่งกำเนิดแสง',col:'#35e8d6',lam:'207 nm',mean:'ความถี่สูงที่สุดในเกม โฟตอนพลังงาน 6 eV ทำให้อิเล็กตรอนหลุดจากโลหะได้ทุกชนิด และเหลือพลังงานจลน์มากที่สุด'},
+     5:{n:'แผ่นซีเซียม',short:'ซีเซียม',chip:'Cs',kind:'แผ่นโลหะ (แคโทด)',col:'#f2c14e',f0:'4.8×10¹⁴ Hz',mean:'ซีเซียมยึดอิเล็กตรอนไว้หลวมที่สุด (W ต่ำ) อิเล็กตรอนจึงหลุดง่ายและวิ่งได้ไกล — เป็นฐานยิงที่ดีที่สุด แต่อีกฝ่ายก็ใช้แสงของเขายิงผ่านแผ่นนี้ได้ง่ายเช่นกัน'},
+     6:{n:'แผ่นแคลเซียม',short:'แคลเซียม',chip:'Ca',kind:'แผ่นโลหะ (แคโทด)',col:'#e58f4a',f0:'7.3×10¹⁴ Hz',mean:'ฟังก์ชันงานปานกลาง แสงม่วง (3 eV) มีพลังงานเท่ากับ W พอดี จึงอยู่ที่ “ความถี่ขีดเริ่ม” — อิเล็กตรอนหลุดแต่ไม่มีพลังงานจลน์'},
+     7:{n:'แผ่นสังกะสี',short:'สังกะสี',chip:'Zn',kind:'แผ่นโลหะ (แคโทด)',col:'#aab6c4',f0:'9.7×10¹⁴ Hz',mean:'สังกะสียึดอิเล็กตรอนแน่น (W สูง) ต้องใช้แสงความถี่สูงมากจึงจะหลุด — ยิงไม่ไกล แต่ปลอดภัยไว้ใกล้ขั้วรับของเรา เพราะแสงของอีกฝ่ายแทบใช้งานมันไม่ได้'}},
+  bosses:[
+    {name:'ไฮน์ริช เฮิรตซ์',short:'เฮิรตซ์',elo:800,desc:'ค.ศ. 1887 · คนแรกที่สังเกตเห็นปรากฏการณ์โฟโตอิเล็กทริก',face:{bg:'#5c9dff',hair:'short',hc:'#3a2e28',beard:1,must:1},
+     hi:'ผมเห็นประกายไฟกระโดดง่ายขึ้นเมื่อมีแสง UV… แต่ยังไม่รู้ว่าทำไม',think:'ขอสังเกตอีกสักครู่',cap:['โอ้ มีประกายไฟจริงด้วย!','น่าอัศจรรย์'],lost:['แปลกจัง… ทำไมถึงหลุดได้','ผมต้องทดลองซ้ำ'],win:'ลองดูตาราง KE = hf − W อีกทีนะ',lose:'คุณเข้าใจสิ่งที่ผมได้แต่สังเกต ยอดเยี่ยม!'},
+    {name:'โรเบิร์ต มิลลิแกน',short:'มิลลิแกน',elo:1200,desc:'ค.ศ. 1916 · วัดค่า h จากโฟโตอิเล็กทริกอย่างแม่นยำ',face:{bg:'#e58f4a',hair:'reced',hc:'#c9c5bd',bow:1,tie:'#2f4858'},
+     hi:'ผมวัดศักย์หยุดยั้งมานับไม่ถ้วน ขอวัดฝีมือคุณหน่อย',think:'กำลังอ่านค่าจากโวลต์มิเตอร์',cap:['ตรงตามที่วัดได้เป๊ะ','eVs = KEmax'],lost:['ค่านี้คลาดเคลื่อนไปนิด','ขอปรับเครื่องมือก่อน'],win:'ข้อมูลไม่เคยโกหก',lose:'ผลการทดลองชี้ว่าคุณเก่งกว่าผม'},
+    {name:'มักซ์ พลังค์',short:'พลังค์',elo:1600,desc:'ค.ศ. 1900 · เสนอว่าพลังงานมาเป็นก้อน E = hf',face:{bg:'#7c8a99',hair:'bald',hc:'#d8d5cd',must:1,glasses:1,mc:'#b9b5ad'},
+     hi:'พลังงานมาเป็นก้อน ๆ ทีละ hf… ผมจะส่งให้คุณทีละก้อน',think:'E = hf',cap:['หนึ่งควอนตัม ส่งถึงแล้ว','ค่าคงตัวของผมทำงานดี'],lost:['อืม… แนวนั้นผมมองข้ามไป','น่าสนใจ'],win:'ความเข้มไม่ช่วยอะไรถ้าความถี่ไม่ถึง',lose:'คุณใช้ควอนตัมได้ดีกว่าคนที่คิดมันขึ้นมาเสียอีก'},
+    {name:'อัลเบิร์ต ไอน์สไตน์',short:'ไอน์สไตน์',elo:2000,desc:'ค.ศ. 1905 · อธิบายโฟโตอิเล็กทริกด้วยโฟตอน (โนเบล 1921)',face:{bg:'#c9453a',hair:'wild',hc:'#eceae4',must:1,mc:'#a9a6a0',suit:'#4a4038'},
+     hi:'แสงคืออนุภาค โฟตอนหนึ่งตัวต่ออิเล็กตรอนหนึ่งตัว… มาดูกันว่าคุณเล็งแม่นแค่ไหน',think:'KE = hf − W',cap:['โฟตอนหนึ่งตัว อิเล็กตรอนหนึ่งตัว','ง่ายเหมือนสมการของผม'],lost:['ฮ่า ๆ เฉียบมาก','จินตนาการของคุณไม่เลว'],win:'กลับไปทบทวนสมการโฟโตอิเล็กทริกมาใหม่นะ',lose:'ยอดเยี่ยม! จินตนาการสำคัญกว่าความรู้จริง ๆ'}],
+  quiz:[
+   {q:'สมการโฟโตอิเล็กทริกของไอน์สไตน์คือข้อใด',o:['KEmax = hf − W','KEmax = hf + W','KEmax = W − hf','KEmax = hf × W'],a:0,e:'พลังงานโฟตอน hf ถูกใช้เป็นฟังก์ชันงาน W ที่เหลือเป็นพลังงานจลน์สูงสุดของอิเล็กตรอน'},
+   {q:'ถ้าเพิ่มความเข้มแสง โดยความถี่เท่าเดิม (และสูงกว่าขีดเริ่ม) จะเกิดอะไรขึ้น',o:['KEmax เพิ่มขึ้น','จำนวนโฟโตอิเล็กตรอนเพิ่มขึ้น','ความถี่ขีดเริ่มลดลง','ฟังก์ชันงานลดลง'],a:1,e:'ความเข้มมาก = โฟตอนมาก = อิเล็กตรอนหลุดมาก (กระแสเพิ่ม) แต่ KEmax ของแต่ละตัวเท่าเดิม'},
+   {q:'ฉายแสงความถี่ต่ำกว่าความถี่ขีดเริ่ม แต่เข้มมากและฉายนานมาก จะเกิดอะไรขึ้น',o:['อิเล็กตรอนหลุดช้า ๆ','อิเล็กตรอนหลุดเมื่อสะสมพลังงานพอ','ไม่มีอิเล็กตรอนหลุดเลย','อิเล็กตรอนหลุดแต่พลังงานต่ำ'],a:2,e:'โฟตอน 1 ตัวให้พลังงานแก่อิเล็กตรอน 1 ตัว ถ้า hf < W ก็ไม่หลุด ไม่ว่าจะมีโฟตอนมากแค่ไหน'},
+   {q:'ฟังก์ชันงาน (W) ของโลหะคืออะไร',o:['พลังงานจลน์ของอิเล็กตรอนที่หลุด','พลังงานน้อยที่สุดที่ทำให้อิเล็กตรอนหลุดจากผิวโลหะ','พลังงานของโฟตอนที่ตกกระทบ','ความต่างศักย์ที่หยุดอิเล็กตรอน'],a:1,e:'W = hf₀ คือพลังงานต่ำสุดที่ต้องใช้ดึงอิเล็กตรอนออกจากผิวโลหะ ขึ้นกับชนิดของโลหะ'},
+   {q:'ความสัมพันธ์ระหว่างฟังก์ชันงาน W กับความถี่ขีดเริ่ม f₀ คือข้อใด',o:['W = h/f₀','W = hf₀','W = f₀/h','W = hf₀²'],a:1,e:'ที่ความถี่ขีดเริ่ม อิเล็กตรอนหลุดพอดีโดย KE = 0 จึงได้ hf₀ = W'},
+   {q:'แสงพลังงานโฟตอน 5 eV ตกกระทบโลหะที่มีฟังก์ชันงาน 2 eV พลังงานจลน์สูงสุดของอิเล็กตรอนเป็นเท่าใด',o:['7 eV','2.5 eV','3 eV','10 eV'],a:2,e:'KEmax = hf − W = 5 − 2 = 3 eV'},
+   {q:'ถ้า KEmax ของโฟโตอิเล็กตรอนเท่ากับ 4 eV ศักย์หยุดยั้งมีค่าเท่าใด',o:['0.25 V','2 V','4 V','16 V'],a:2,e:'eVs = KEmax ดังนั้น Vs = 4 V'},
+   {q:'กราฟระหว่าง KEmax (แกนตั้ง) กับความถี่ f (แกนนอน) มีความชันเท่ากับอะไร',o:['ฟังก์ชันงาน W','ค่าคงตัวของพลังค์ h','ประจุอิเล็กตรอน e','ความถี่ขีดเริ่ม f₀'],a:1,e:'KEmax = hf − W เป็นเส้นตรง ความชัน = h จุดตัดแกนตั้ง = −W'},
+   {q:'ปรากฏการณ์โฟโตอิเล็กทริกแสดงว่าแสงมีสมบัติใด',o:['สมบัติของคลื่น','สมบัติของอนุภาค','ไม่มีพลังงาน','เดินทางเป็นเส้นโค้ง'],a:1,e:'ต้องมองแสงเป็นก้อนพลังงาน (โฟตอน) E = hf จึงอธิบายได้'},
+   {q:'ทฤษฎีคลื่นของแสงอธิบายข้อใดในปรากฏการณ์โฟโตอิเล็กทริก “ไม่ได้”',o:['แสงสะท้อนจากผิวโลหะ','การมีความถี่ขีดเริ่ม','แสงเดินทางเป็นเส้นตรง','แสงมีความเข้ม'],a:1,e:'ตามทฤษฎีคลื่น แสงเข้มพอควรทำให้อิเล็กตรอนหลุดได้ทุกความถี่ แต่การทดลองพบว่าต้องเกินความถี่ขีดเริ่มเท่านั้น'},
+   {q:'ถ้าเพิ่มความถี่ของแสงที่ตกกระทบ (ความเข้มเท่าเดิม) ศักย์หยุดยั้งจะเป็นอย่างไร',o:['เพิ่มขึ้น','ลดลง','เท่าเดิม','เป็นศูนย์'],a:0,e:'f มากขึ้น → KEmax = hf − W มากขึ้น → Vs = KEmax/e มากขึ้น'},
+   {q:'โลหะ A มีฟังก์ชันงาน 2 eV โลหะ B มี 4 eV ฉายแสง 3 eV ใส่ทั้งคู่ ข้อใดถูก',o:['หลุดทั้งสองโลหะ','หลุดเฉพาะ A','หลุดเฉพาะ B','ไม่หลุดทั้งคู่'],a:1,e:'3 eV > 2 eV (A หลุด, KE = 1 eV) แต่ 3 eV < 4 eV (B ไม่หลุด)'},
+   {q:'พลังงานของโฟตอนหนึ่งตัวขึ้นอยู่กับอะไร',o:['ความเข้มแสง','ความถี่ของแสง','จำนวนโฟตอน','ระยะทางจากแหล่งกำเนิด'],a:1,e:'E = hf = hc/λ ขึ้นกับความถี่ (หรือความยาวคลื่น) เท่านั้น'},
+   {q:'เมื่อแสงที่มีความถี่สูงกว่าขีดเริ่มตกกระทบโลหะ อิเล็กตรอนจะหลุดออกมาเมื่อใด',o:['หลังสะสมพลังงานสักครู่','แทบจะทันที','เมื่อโลหะร้อน','หลังปิดแสง'],a:1,e:'โฟตอนถ่ายพลังงานให้อิเล็กตรอนเป็นก้อนในครั้งเดียว จึงหลุดแทบทันที ไม่มีการหน่วงเวลา'},
+   {q:'แสงสีใดมีพลังงานต่อโฟตอนมากที่สุด',o:['แดง','เหลือง','เขียว','ม่วง'],a:3,e:'แสงม่วงมีความถี่สูงสุดในแสงที่มองเห็น จึงมี E = hf มากที่สุด'},
+   {q:'ที่ความถี่ขีดเริ่มพอดี (hf = W) โฟโตอิเล็กตรอนที่หลุดมีพลังงานจลน์สูงสุดเท่าใด',o:['เท่ากับ W','เท่ากับ hf','ศูนย์','ไม่สามารถบอกได้'],a:2,e:'KEmax = hf − W = 0 อิเล็กตรอนหลุดพอดีแต่ไม่มีพลังงานจลน์เหลือ'}],
+  chip(v){return this.P[v&15].chip;},
+  pieceHTML(v){const t=v&15,s=B.sideOf(v);let cls=`pc b s${s} u${t} `,inner;
+    if(t===1){cls+='kol';inner=AMM;}
+    else if(B.isLamp(t)){cls+='lamp';inner=`<b>${B.HF[t]}</b><small>eV</small><span class="pips">${'<i></i>'.repeat(B.INT[t])}</span>`;}
+    else{cls+='plate';inner=`<b>${this.P[t].chip}</b><small>W ${B.WF[t]}</small>`;}
+    return `<div class="${cls}"><div class="body">${inner}</div></div>`;},
+  help(){return `<h2>📖 วิธีเล่น — ปรากฏการณ์โฟโตอิเล็กทริก</h2>
+  <p><b>เป้าหมาย:</b> ทำให้โฟโตอิเล็กตรอนวิ่งไปถึง <b>ขั้วรับ (แอโนด)</b> ของอีกฝ่าย — กระแสไหลครบวงจรเมื่อไร ชนะทันที</p>
+  <h4>ในหนึ่งตา เลือกทำ 1 อย่าง</h4><ul>
+    <li><b>เดิน</b> หมากตัวใดก็ได้ 1 ช่อง (8 ทิศ) ไปช่องว่าง</li>
+    <li><b>ฉายแสง</b> จากหลอดเป็นเส้นตรง 8 ทิศ แสงไปไกลจนชนหมากตัวแรก ถ้าตัวนั้นเป็น <b>แผ่นโลหะ</b> (ของใครก็ได้) และ <b>hf &gt; W</b> อิเล็กตรอนจะหลุดแล้วพุ่งต่อไปทิศเดิม</li></ul>
+  <h4>กฎของไอน์สไตน์: KE<sub>max</sub> = hf − W</h4><ul>
+    <li>ทั้งกระดานมีสนามไฟฟ้าหน่วง 1 โวลต์ต่อช่อง อิเล็กตรอนพลังงาน KE eV จึง <b>วิ่งได้ KE ช่อง</b> (เหมือนศักย์หยุดยั้ง eV<sub>s</sub> = KE<sub>max</sub>)</li>
+    <li>อิเล็กตรอนทำลายหมากตัวแรกที่ชนในระยะ <b>ไม่เลือกฝ่าย</b></li>
+    <li><b>hf &lt; W</b> = ไม่หลุดเลย ไม่ว่าแสงจะเข้มแค่ไหน · <b>hf = W</b> = หลุดพอดีแต่ KE = 0</li>
+    <li><b>ความเข้ม</b> (จุดบนหลอด) = จำนวนอิเล็กตรอน: ความเข้ม 2 ทะลุได้ 2 หมาก แต่ระยะเท่าเดิม</li></ul>
+  <h4>หมากทั้งหมด</h4><div class="gal">`+[2,3,4,5,6,7,1].map(t=>`<div class="demo">${this.pieceHTML(B.mk(t,0))}</div><p><b>${this.P[t].n}</b> — ${B.isLamp(t)?`โฟตอน ${B.HF[t]} eV ความเข้ม ${B.INT[t]} · เดิน 1 ช่องหรือฉายแสง`:B.isPlate(t)?`ฟังก์ชันงาน W = ${B.WF[t]} eV · เดิน 1 ช่อง เป็นฐานปล่อยอิเล็กตรอน`:'เดิน 1 ช่อง โดนอิเล็กตรอน = แพ้'}</p>`).join('')+
+  `</div><p class="note">ค่า W ปัดเป็นจำนวนเต็มให้คิดง่าย (ค่าจริง Cs ≈ 2.1, Ca ≈ 2.9, Zn ≈ 4.3 eV) และให้อิเล็กตรอนพุ่งต่อทิศเดียวกับแสงเพื่อให้วางแผนได้</p>`;},
+  refTitle:'ตารางระยะวิ่งของอิเล็กตรอน KE = hf − W (eV = จำนวนช่อง)',
+  ref(){const P=this.P;let h='<table class="mx"><tr><th></th>'+[5,6,7].map(m=>`<th><u style="background:${P[m].col}"></u>${P[m].chip} (W=${B.WF[m]})</th>`).join('')+'</tr>';
+    h+='<tr class="ghost"><th class="l"><u style="background:#e5533d"></u>แสงแดง 2 eV</th><td class="z">0</td><td class="no">✕</td><td class="no">✕</td></tr>';
+    for(const l of [2,3,4]){h+=`<tr><th class="l"><u style="background:${P[l].col}"></u>${P[l].short} ${B.HF[l]} eV</th>`;
+      for(const m of [5,6,7]){const k=B.HF[l]-B.WF[m];h+=`<td data-l="${l}" data-m="${m}" class="${k>0?'ok':k?'no':'z'}">${k>0?k:k?'✕':'0'}</td>`;}h+='</tr>';}
+    return h+'</table><p class="note">✕ = hf &lt; W ไม่หลุด · 0 = ความถี่ขีดเริ่มพอดี · แสงแดงไม่มีในเกมเพราะเข้มแค่ไหนก็ยิงใครไม่ได้</p>';},
+  hl(l,m,cur){document.querySelectorAll('.mx td').forEach(td=>{td.classList.remove('hl','cur');const a=+td.dataset.l===l,b=+td.dataset.m===m;
+    if(cur&&a&&b)td.classList.add('cur');else if(a||b)td.classList.add('hl');});},
+  diagram(lt,pt){const L=this.P[lt],M=this.P[pt],hf=B.HF[lt],W=B.WF[pt],ke=hf-W,I=B.INT[lt],S=38,x0=64;
+    let s=`<svg class="dia" viewBox="0 0 320 176" role="img" aria-label="แผนภาพโฟโตอิเล็กทริก"><defs><linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#8f8b84"/><stop offset=".5" stop-color="#d9d6cd"/><stop offset="1" stop-color="#77736c"/></linearGradient></defs>
+    <circle cx="26" cy="46" r="20" fill="${L.col}" opacity=".22" class="glow"/><circle cx="26" cy="46" r="13" fill="${L.col}"/><circle cx="22" cy="42" r="4" fill="#fff" opacity=".7"/><text x="26" y="80" text-anchor="middle" font-size="9.5" fill="#d8d5cd">${L.short}</text>`;
+    for(let i=0;i<I;i++){const y=I===1?46:40+i*12;s+=`<path class="wv" d="${wavy(44,128,y)}" fill="none" stroke="${L.col}" stroke-width="2.4" stroke-linecap="round"/><path d="M127,${y-4} l7,4 -7,4z" fill="${L.col}"/>`;}
+    s+=`<text x="88" y="22" text-anchor="middle" font-size="10" fill="${L.col}" font-weight="600">โฟตอน hf = ${hf} eV${I>1?' ×'+I:''}</text><rect x="136" y="14" width="30" height="64" rx="4" fill="url(#mg)" stroke="${M.col}" stroke-width="2.5"/><text x="151" y="92" text-anchor="middle" font-size="9.5" fill="#d8d5cd">${M.short} W = ${W}</text>`;
+    [[146,28],[156,40],[146,52],[156,64]].forEach(([x,y],i)=>s+=`<circle cx="${x}" cy="${y}" r="3" fill="#58c7ff" ${ke<0?'class="jig"':''} style="animation-delay:${i*.08}s"/>`);
+    if(ke>0){const dx=Math.min(ke,4)*30;
+      for(let k=1;k<=ke;k++)s+=`<line x1="${166+k*30}" y1="60" x2="${166+k*30}" y2="68" stroke="#77736c"/><text x="${166+k*30-15}" y="74" text-anchor="middle" font-size="8" fill="#8d8a84">${k}</text>`;
+      s+=`<line x1="168" y1="64" x2="${166+ke*30}" y2="64" stroke="#77736c" stroke-dasharray="2 3"/>`;
+      for(let i=0;i<I;i++){const y=I===1?46:40+i*12;s+=`<g class="el" style="--dx:${dx}px;animation-delay:${i*.22}s"><circle cx="170" cy="${y}" r="9" fill="#58c7ff" opacity=".3"/><circle cx="170" cy="${y}" r="5.5" fill="#58c7ff"/><text x="170" y="${y+3}" text-anchor="middle" font-size="8" font-weight="800" fill="#12313f">−</text></g>`;}
+      s+=`<text x="${168+ke*15}" y="22" text-anchor="middle" font-size="10" fill="#58c7ff" font-weight="600">e⁻ วิ่งได้ ${ke} ช่อง</text>`;
+    }else if(ke===0)s+=`<circle cx="173" cy="46" r="5.5" fill="#c9a23a" class="glow"/><text x="236" y="42" text-anchor="middle" font-size="10" fill="#c9a23a" font-weight="600">หลุดพอดี KE = 0</text><text x="236" y="56" text-anchor="middle" font-size="9" fill="#b4b1aa">ไม่มีแรงวิ่งต่อ</text>`;
+    else s+=`<text x="184" y="52" font-size="20" fill="#e5533d" font-weight="800">✕</text><text x="252" y="42" text-anchor="middle" font-size="10" fill="#e5533d" font-weight="600">อิเล็กตรอนไม่หลุด</text><text x="252" y="56" text-anchor="middle" font-size="9" fill="#b4b1aa">ขาดอีก ${-ke} eV</text>`;
+    s+=`<text x="${x0-6}" y="121" text-anchor="end" font-size="9.5" fill="#b4b1aa">โฟตอนให้</text><rect x="${x0}" y="110" width="${hf*S}" height="16" rx="3" fill="${L.col}"/><text x="${x0+hf*S/2}" y="122" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1c1b19">hf = ${hf} eV</text><text x="${x0-6}" y="147" text-anchor="end" font-size="9.5" fill="#b4b1aa">ถูกใช้เป็น</text>`;
+    if(ke>=0){s+=`<rect x="${x0}" y="136" width="${W*S}" height="16" rx="3" fill="${M.col}"/><text x="${x0+W*S/2}" y="148" text-anchor="middle" font-size="9.5" font-weight="800" fill="#1c1b19">W = ${W}</text>`;
+      if(ke>0)s+=`<rect x="${x0+W*S+2}" y="136" width="${ke*S-2}" height="16" rx="3" fill="#58c7ff"/><text x="${x0+W*S+ke*S/2}" y="148" text-anchor="middle" font-size="9.5" font-weight="800" fill="#12313f">KE = ${ke}</text>`;
+      s+=`<text x="${x0}" y="167" font-size="8.5" fill="#8d8a84">หลุดจากผิวโลหะ${ke>0?' + ที่เหลือเป็นพลังงานจลน์':' (ไม่เหลือพลังงานจลน์)'}</text>`;
+    }else s+=`<rect x="${x0}" y="136" width="${hf*S}" height="16" rx="3" fill="${M.col}" opacity=".55"/><rect x="${x0+hf*S}" y="136" width="${-ke*S}" height="16" rx="3" fill="none" stroke="#e5533d" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${x0+W*S/2}" y="148" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fff">ต้องใช้ W = ${W} eV</text><text x="${x0}" y="167" font-size="8.5" fill="#e5533d">พลังงานโฟตอนไม่ถึงฟังก์ชันงาน</text>`;
+    return s+'</svg>';},
+  liveShot(side,lt,pt,res,names,preview){const L=this.P[lt],M=this.P[pt],hf=B.HF[lt],W=B.WF[pt],ke=hf-W,I=B.INT[lt];
+    let h=`<p class="ttl">${preview?'ถ้ายิง: ':label(side)+'ฉาย'}${L.short} ใส่แผ่น${M.short}</p>${this.diagram(lt,pt)}`;
+    if(ke>0)h+=`<div class="eq">KE<sub>max</sub> = hf − W = ${hf} − ${W} = <b>${ke} eV</b></div><ul>
+      <li>โฟตอน 1 ตัวส่งพลังงานทั้งก้อนให้อิเล็กตรอน 1 ตัว ใช้ ${W} eV หลุดจากผิวโลหะ เหลือ ${ke} eV เป็นพลังงานจลน์</li>
+      <li>สนามหน่วง 1 V/ช่อง → วิ่งได้ <b>${ke} ช่อง</b> (เทียบกับศักย์หยุดยั้ง V<sub>s</sub> = ${ke} V)</li>
+      ${I>1?`<li>ความเข้ม ${I} → อิเล็กตรอนหลุด ${I} ตัว ทะลุได้ ${I} หมาก <b>แต่ KE เท่าเดิม</b></li>`:''}
+      <li>${names.length?'<b style="color:var(--red)">ทำลาย: '+names.join(', ')+'</b>':'ไม่มีหมากอยู่ในระยะ — ยิงไปก็ไม่โดนใคร'}</li></ul>`;
+    else if(ke===0)h+=`<div class="eq">KE<sub>max</sub> = ${hf} − ${W} = <b style="color:#c9a23a">0 eV</b></div><ul><li>hf = W พอดี นี่คือ <b>ความถี่ขีดเริ่ม f₀</b> ของ${M.short} (≈ ${M.f0})</li><li>อิเล็กตรอนหลุดได้ แต่ไม่มีพลังงานจลน์เหลือ จึงวิ่งทวนสนามหน่วงไม่ได้เลย</li></ul>`;
+    else h+=`<div class="eq bad">hf &lt; W → <b>ไม่มีอิเล็กตรอนหลุด</b></div><ul><li>โฟตอนแต่ละตัวมีพลังงาน ${hf} eV น้อยกว่าฟังก์ชันงาน ${W} eV ของ${M.short}</li><li>ต่อให้ <b>เพิ่มความเข้มหรือฉายนานแค่ไหนก็ไม่หลุด</b> ต้องเพิ่ม “ความถี่” ของแสงเท่านั้น</li></ul>`;
+    setLive(h);this.hl(lt,pt,true);},
+  liveStart(){setLive(`<p class="ttl">เริ่มเกม</p><p>แตะ <b>หลอดแสง</b> (หมากวงกลม) เพื่อดูแนวยิง หรือแตะหมากใดก็ได้เพื่ออ่านหน้าที่ของมัน</p><ul><li>หมากวงกลมมีตัวเลข = <b>หลอดแสง</b> บอกพลังงานโฟตอน hf</li><li>หมากสี่เหลี่ยม = <b>แผ่นโลหะ</b> บอกฟังก์ชันงาน W</li><li>หมากเข็มวัด = <b>ขั้วรับ</b> ต้องป้องกันไว้</li></ul><div class="eq">KE<sub>max</sub> = hf − W</div>`);},
+  showPiece(v){if(!v){setPiece('<p>แตะหมากตัวใดก็ได้บนกระดาน เพื่อดูว่ามันคืออะไร ทำอะไรได้ และสื่อถึงอะไรในฟิสิกส์</p>');this.hl(0,0);return;}
+    const t=v&15,D=this.P[t],P=this.P,col=k=>k>0?'var(--el)':k?'#77736c':'#c9a23a',txt=k=>k>0?'วิ่ง '+k+' ช่อง':k?'ไม่หลุด':'KE = 0';
+    let h=`<div class="phead"><div class="demo">${this.pieceHTML(v)}</div><div><p class="ttl">${D.n}</p><span class="tag">${D.kind}</span></div></div>`;
+    if(B.isLamp(t))h+=`<div class="stat"><div><b style="color:${D.col}">${B.HF[t]} eV</b>พลังงานโฟตอน hf</div><div><b>${D.lam}</b>ความยาวคลื่น λ</div><div><b>${B.INT[t]}</b>ความเข้ม (จำนวน e⁻)</div></div>
+      <p class="sec">ทำอะไรได้</p><ul><li>เดิน 1 ช่อง หรือ <b>ฉายแสง</b> เป็นเส้นตรง 8 ทิศ ไกลไม่จำกัดจนชนหมากตัวแรก</li><li>ต้องชน <b>แผ่นโลหะ</b> ที่มี W &lt; ${B.HF[t]} eV จึงมีอิเล็กตรอนพุ่งออก${B.INT[t]>1?' — หลอดนี้ได้ 2 ตัว ทะลุ 2 หมาก':''}</li></ul>
+      <p class="sec">ใช้กับโลหะแต่ละชนิด</p><p>${[5,6,7].map(m=>{const k=B.HF[t]-B.WF[m];return `${P[m].chip}: <b style="color:${col(k)}">${txt(k)}</b>`}).join(' · ')}</p>`;
+    else if(B.isPlate(t))h+=`<div class="stat"><div><b style="color:${D.col}">${B.WF[t]} eV</b>ฟังก์ชันงาน W</div><div><b style="font-size:12px">${D.f0}</b>ความถี่ขีดเริ่ม f₀</div><div><b>hf &gt; ${B.WF[t]}</b>เงื่อนไขหลุด</div></div>
+      <p class="sec">ทำอะไรได้</p><ul><li>เดิน 1 ช่อง ยิงเองไม่ได้ — เป็น <b>ฐานยิง</b>: โดนแสงที่ hf &gt; W แล้วปล่อยอิเล็กตรอนพุ่งต่อไปทิศเดียวกับแสง</li><li>แสงของ <b>ฝ่ายไหนก็ใช้แผ่นนี้ได้</b> วางให้ดี!</li></ul>
+      <p class="sec">เมื่อโดนแสงแต่ละชนิด</p><p>${[2,3,4].map(l=>{const k=B.HF[l]-B.WF[t];return `${P[l].short}: <b style="color:${col(k)}">${txt(k)}</b>`}).join(' · ')}</p>`;
+    else h+=`<p class="sec">ทำอะไรได้</p><ul>${D.role.map(r=>`<li>${r}</li>`).join('')}</ul>`;
+    setPiece(h+`<p class="sec">สื่อถึงอะไร</p><p>${D.mean}</p>`);this.hl(B.isLamp(t)?t:0,B.isPlate(t)?t:0);},
+  pvLine(a,b,col,dash){const l=document.createElementNS('http://www.w3.org/2000/svg','line');
+    l.setAttribute('x1',cx(a));l.setAttribute('y1',cy(a));l.setAttribute('x2',cx(b));l.setAttribute('y2',cy(b));
+    l.setAttribute('stroke',col);l.setAttribute('stroke-width',dash?3:5);l.setAttribute('stroke-linecap','round');l.setAttribute('opacity',col==='#55524e'?.4:dash?.75:.85);
+    if(dash)l.setAttribute('stroke-dasharray','2 8');$('pv').appendChild(l);},
+  select(sq,own){const v=G.board[sq],t=v&15;this.showPiece(v);if(!own)return;
+    for(let d=0;d<8;d++){const r=((sq/7)|0)+DR[d],c=sq%7+DC[d];if(r<0||r>6||c<0||c>6)continue;const q=r*7+c;
+      if(!G.board[q]){const m=document.createElement('i');m.className='dot';sqEl(q).appendChild(m);G.acts[q]={move:sq|q<<6};}}
+    if(B.isLamp(t))for(let d=0;d<8;d++){const res=B.shot(G.board,sq,d);if(!res)continue;
+      const col=this.P[t].col,ok=res.hits.length>0,tg=document.createElement('i');tg.className='tg'+(ok?'':' off');tg.style.setProperty('--tc',ok?col:'#3c3a37');
+      tg.innerHTML=`<em>${res.ke>0?'KE '+res.ke:res.ke?'hf&lt;W':'KE 0'}</em>`;sqEl(res.plate).appendChild(tg);
+      this.pvLine(sq,res.plate,ok?col:'#55524e',false);
+      if(res.ke>0&&res.end!==res.plate)this.pvLine(res.plate,res.end,ok?'#58c7ff':'#55524e',true);
+      res.hits.forEach(h=>sqEl(h).classList.add('doom'));
+      if(ok)G.acts[res.plate]={move:sq|res.plate<<6|d<<12|1<<15};
+      else G.acts[res.plate]={info:()=>{Snd.play('dud');this.liveShot(G.turn,t,G.board[res.plate]&15,res,[],true);floatText(res.plate,res.ke>0?'ไม่มีเป้าในระยะ':res.ke?'hf < W ไม่หลุด':'KE = 0','#e5533d');}};}},
+  fxPhoton(a,b,col,dur,delay){const x1=cx(a),y1=cy(a),x2=cx(b),y2=cy(b),L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L;
+    fxAdd(dur,p=>{const head=p*L,len=Math.min(head,cell*1.5);fxx.globalCompositeOperation='lighter';fxx.lineCap='round';
+      const g=fxx.createLinearGradient(x1,y1,x1+ux*head,y1+uy*head);g.addColorStop(0,'transparent');g.addColorStop(1,col);
+      fxx.strokeStyle=g;fxx.globalAlpha=.35;fxx.lineWidth=cell*.1;fxx.beginPath();fxx.moveTo(x1,y1);fxx.lineTo(x1+ux*head,y1+uy*head);fxx.stroke();
+      fxx.globalAlpha=1;fxx.shadowColor=col;fxx.shadowBlur=14;
+      for(const [w,c] of [[5,col],[2,'#fff']]){fxx.strokeStyle=c;fxx.lineWidth=w;fxx.beginPath();
+        for(let s=0;s<=len;s+=2){const d=head-len+s,env=Math.sin(Math.PI*s/len),off=Math.sin(d/cell*18)*cell*.13*env;const x=x1+ux*d-uy*off,y=y1+uy*d+ux*off;s?fxx.lineTo(x,y):fxx.moveTo(x,y);}
+        fxx.stroke();}
+      fxx.fillStyle='#fff';fxx.beginPath();fxx.arc(x1+ux*head,y1+uy*head,3.5,0,6.283);fxx.fill();},delay);},
+  fxElectron(a,b,dur,delay,stop){const x1=cx(a),y1=cy(a),x2=cx(b),y2=cy(b);
+    fxAdd(dur,p=>{const e=stop?1-Math.pow(1-p,2):p,x=x1+(x2-x1)*e,y=y1+(y2-y1)*e;fxx.globalCompositeOperation='lighter';fxx.lineCap='round';
+      const t=Math.max(0,e-.35),g=fxx.createLinearGradient(x1+(x2-x1)*t,y1+(y2-y1)*t,x,y);g.addColorStop(0,'transparent');g.addColorStop(1,'#58c7ff');
+      fxx.strokeStyle=g;fxx.lineWidth=5;fxx.beginPath();fxx.moveTo(x1+(x2-x1)*t,y1+(y2-y1)*t);fxx.lineTo(x,y);fxx.stroke();
+      fxx.shadowColor='#58c7ff';fxx.shadowBlur=18;fxx.fillStyle='#58c7ff';fxx.beginPath();fxx.arc(x,y,cell*.1,0,6.283);fxx.fill();
+      fxx.fillStyle='#fff';fxx.beginPath();fxx.arc(x,y,cell*.05,0,6.283);fxx.fill();
+      for(let i=0;i<3;i++){const a2=p*30+i*2.1;fxx.globalAlpha=.7;fxx.fillStyle='#bfe9ff';fxx.beginPath();fxx.arc(x+Math.cos(a2)*cell*.16,y+Math.sin(a2)*cell*.16,1.6,0,6.283);fxx.fill();}},delay);},
+  async animate(m,side){const f=m&63,t=(m>>6)&63,v=G.board[f],lt=v&15,P=this.P;
+    if(!(m>>15)){const u=B.make(G.board,m),el=G.els[f];setLast(f,t);place(el,t);G.els[t]=el;G.els[f]=null;Snd.play('move');
+      const tip=B.isLamp(lt)?'หลอดแสงต้องอยู่แนวเส้นตรงเดียวกับแผ่นโลหะและเป้า: <b>หลอด → โลหะ → เป้า</b> แสงไปได้ไกลไม่จำกัด แต่อิเล็กตรอนวิ่งได้แค่ KE ช่อง'
+        :B.isPlate(lt)?'แผ่นโลหะคือ “แคโทด” จุดที่อิเล็กตรอนหลุดออกมา ขยับเข้าใกล้เป้าเพื่อให้ระยะ KE ไปถึง — แต่ระวังแสงของอีกฝ่ายส่องผ่านแผ่นนี้'
+        :'ขั้วรับหนีออกจากแนวยิง: ถ้าไม่มีโฟโตอิเล็กตรอนวิ่งมาถึง ก็ไม่มีกระแสไหลในวงจร';
+      setLive(`<p class="ttl">${label(side)}ขยับ${P[lt].n}</p><p>${tip}</p>`);await sleep(300);return u;}
+    const d=(m>>12)&7,res=B.shot(G.board,f,d),pt=G.board[res.plate]&15,col=P[lt].col,I=B.INT[lt];
+    const names=res.hits.map(h=>P[G.board[h]&15].short+' ('+label(B.sideOf(G.board[h]))+')');
+    const victims=res.hits.map(h=>[h,G.els[h],G.board[h]]);
+    const u=B.make(G.board,m);setLast(f,res.plate);this.liveShot(side,lt,pt,res,names,false);
+    const lamp=G.els[f],plate=G.els[res.plate];
+    lamp.classList.add('charge');fxFlash(f,col,0,.8);Snd.play('beam',lt-2);
+    const dur=220+dist(f,res.plate)*75;
+    for(let i=0;i<I;i++)this.fxPhoton(f,res.plate,col,dur,120+i*130);
+    await sleep(120+dur+(I-1)*130);lamp.classList.remove('charge');
+    plate.classList.add('hit');setTimeout(()=>plate.classList.remove('hit'),460);fxFlash(res.plate,col);floatText(res.plate,`hf ${B.HF[lt]} − W ${B.WF[pt]}`,col);
+    await sleep(260);Snd.play('eject');
+    for(let i=0;i<I;i++){const tgt=res.hits[i]!==undefined?res.hits[i]:res.end,ed=170+dist(tgt,res.plate)*130;
+      this.fxElectron(res.plate,tgt,ed,i*150,res.hits[i]===undefined);
+      if(res.hits[i]!==undefined){const [h,el,hv]=victims[i];
+        setTimeout(()=>{fxBurst(h,B.sideOf(hv)?'#4a4745':'#f4f2ea');Snd.play('capture');if(el){el.classList.add('dead');setTimeout(()=>el.remove(),450);}G.els[h]=null;shake();},i*150+ed-20);}}
+    floatText(res.plate,`KE = ${res.ke} eV`,'#58c7ff',-.78);
+    const far=res.hits.length?res.hits[res.hits.length-1]:res.end;
+    await sleep(170+dist(far,res.plate)*130+(I-1)*150+520);return u;},
+  describe(m,v){return (m>>15)?'ฉายแสงแล้ว!':`${this.P[v&15].short}ขยับไป ${sqName((m>>6)&63)}`;},
+  winText:'โฟโตอิเล็กตรอนวิ่งถึงขั้วรับของอีกฝ่าย กระแสไหลครบวงจร',tip:'เครื่องหมาย ! สีแดงบอกว่าหมากนั้นอยู่ในแนวยิง และอย่าวางแผ่น W ต่ำไว้ชี้เข้าหาขั้วรับของเรา'
+};
+const STAGES=[
+  {locked:true,num:'ด่าน 1',title:'สมมติฐานของพลังค์และทฤษฎีอะตอมของโบร์',sub:'เร็ว ๆ นี้',sym:'n',color:'#55524e'},
+  UB,UA];
+
+/* ===================== ELO + LEADERBOARD ===================== */
+/* Your rating lives in this browser. Where the page has its shared database, it is also written to
+   elo/<your id> so everyone's leaderboard shows it. */
+const Elo={val:800,nick:'',w:0,l:0,db:null,uid:null,tried:false,
+  load(){try{const d=JSON.parse(localStorage.getItem('qd-elo')||'{}');if(d.val>0)this.val=d.val;this.nick=String(d.nick||'').slice(0,16);this.w=d.w|0;this.l=d.l|0;}catch(e){}this.show();},
+  save(){try{localStorage.setItem('qd-elo',JSON.stringify({val:this.val,nick:this.nick,w:this.w,l:this.l}));}catch(e){}this.show();},
+  show(){$('myElo').textContent=this.val;},
+  name(){return this.nick||'ผู้เล่น';},
+  apply(opp,score){const d=eloDelta(this.val,opp,score);this.val=Math.max(100,this.val+d);if(score===1)this.w++;else if(score===0)this.l++;this.save();this.push();return d;},
+  async connect(){if(this.tried)return;this.tried=true;const c=window.claude;if(!c||!c.use)return;
+    try{const r=await Promise.race([Promise.all([c.use('db'),c.use('user')]),sleep(8000).then(()=>null)]);
+      if(r&&r[0]&&r[1]){this.uid=await r[1].id();this.db=r[0];}}catch(e){}},
+  async push(){await this.connect();if(!this.db||!this.uid)return;
+    try{await this.db.doc('elo/'+this.uid).set({u:this.uid,nick:this.name(),elo:this.val,w:this.w,l:this.l});}catch(e){}},
+  async top(){await this.connect();if(!this.db)return null;
+    try{const snap=await Promise.race([this.db.collection('elo').orderBy('elo','desc').limit(40).get(),sleep(7000).then(()=>null)]);
+      if(!snap)return null;return snap.docs.map(d=>d.data()).filter(x=>x&&Number.isFinite(x.elo));}catch(e){return null;}}
+};
+async function openBoard(){Snd.init();Snd.play('click');$('nick').value=Elo.nick;$('mBoard').classList.add('on');renderBoard(null);$('lbNote').textContent='กำลังโหลดอันดับของผู้เล่นคนอื่น…';
+  const rows=await Elo.top();renderBoard(rows);
+  $('lbNote').textContent=rows?'ELO ของคุณจะถูกบันทึกขึ้นตารางเมื่อจบเกมกับบอตหรือเพื่อนออนไลน์':'ตอนนี้แสดงเฉพาะคุณกับนักฟิสิกส์ — ตารางรวมของผู้เล่นคนอื่นใช้ได้เมื่อเปิดหน้านี้แบบลงชื่อเข้าใช้และมีสิทธิ์บันทึก';}
+function renderBoard(rows){const list=[];
+  for(const S of [UB,UA])for(const X of S.bosses)list.push({bot:X,name:X.name,elo:X.elo,sub:'บอต · '+S.title});
+  let mine=false;
+  (rows||[]).forEach(r=>{const me=Elo.uid&&r.u===Elo.uid;if(me)mine=true;list.push({name:me?Elo.name():String(r.nick||'ผู้เล่น').slice(0,16),elo:me?Elo.val:Math.round(r.elo),me,sub:`ชนะ ${r.w|0} · แพ้ ${r.l|0}`});});
+  if(!mine)list.push({name:Elo.name(),elo:Elo.val,me:true,sub:`ชนะ ${Elo.w} · แพ้ ${Elo.l}`});
+  list.sort((a,b)=>b.elo-a.elo);
+  $('lbList').innerHTML=list.map((r,i)=>`<div class="lbr${r.me?' me':''}" style="animation-delay:${i*30}ms"><span class="rk">${i+1}</span><span class="av">${r.bot?face(r.bot.face):'👤'}</span><span class="nn">${esc(r.name)}${r.me?' (คุณ)':''}<small>${esc(r.sub)}</small></span><span class="ee">${r.elo}</span></div>`).join('');}
+
+/* ===================== BOARD UI ===================== */
 function buildGrid(){const g=$('grid');g.innerHTML='';
-  for(let sq=0;sq<49;sq++){const r=(sq/7)|0,c=sq%7,d=document.createElement('div');d.className='sq'+((r+c)%2?' d':'');d.dataset.sq=sq;
-    if(c===0)d.innerHTML+=`<span class="co rk">${7-r}</span>`; if(r===6)d.innerHTML+=`<span class="co fl">${'abcdefg'[c]}</span>`;
-    g.appendChild(d);}
-  g.addEventListener('pointerdown',e=>{const s=e.target.closest('.sq');if(s)onSquare(+s.dataset.sq);});}
-const sqEl=sq=>$('grid').children[sq];
-function place(el,sq){el.style.transform=`translate(${(sq%7)*100}%,${((sq/7)|0)*100}%)`;}
-function mkPiece(v,sq,i=0){const el=document.createElement('div'),t=v&7;
-  el.className=`pc s${sideOf(v)} t${t}${v&WAVE?' wave':''} enter`;el.style.animationDelay=(i*25)+'ms';
-  el.innerHTML=`<i class="rip"></i><i class="rip r2"></i><div class="body">${t===T_N?NUC_SVG:SYMS[t]}<span class="tilde">∿</span></div>`;
-  place(el,sq);$('pieces').appendChild(el);setTimeout(()=>el.classList.remove('enter'),700+i*25);return el;}
-function renderAll(){ $('pieces').innerHTML='';G.els=new Array(49).fill(null);let i=0;
-  for(let sq=0;sq<49;sq++)if(G.board[sq])G.els[sq]=mkPiece(G.board[sq],sq,i++);
-  renderTrays();}
-function renderTrays(){ // lost[side] = pieces that side has lost; shown next to the capturer
-  const f=(arr,cls)=>arr.map(v=>`<span class="chip ${cls}">${SYMS[v&7]}</span>`).join('');
-  $('trayMe').innerHTML=f(G.lost[1],'c1');$('trayBoss').innerHTML=f(G.lost[0],'c0');}
-function clearMarks(){document.querySelectorAll('.sq .dot,.sq .ring,.sq .spark').forEach(e=>e.remove());
+  for(let i=0;i<49;i++){const r=(i/7)|0,c=i%7,sq=vs(i),d=document.createElement('div');d.className='sq'+((r+c)%2?' d':'');d.dataset.i=i;
+    if(c===0)d.innerHTML+=`<span class="co rk">${7-((sq/7)|0)}</span>`; if(r===6)d.innerHTML+=`<span class="co fl">${'abcdefg'[sq%7]}</span>`;g.appendChild(d);}}
+$('grid').addEventListener('pointerdown',e=>{const s=e.target.closest('.sq');if(s)onSquare(vs(+s.dataset.i));});
+function mkPiece(v,sq,i=0){const w=document.createElement('div');w.innerHTML=G.S.pieceHTML(v);const el=w.firstChild;
+  el.classList.add('enter');el.style.animationDelay=(i*25)+'ms';place(el,sq);$('pieces').appendChild(el);setTimeout(()=>el.classList.remove('enter'),700+i*25);return el;}
+function renderAll(){$('pieces').innerHTML='';G.els=new Array(49).fill(null);let i=0;
+  for(let sq=0;sq<49;sq++)if(G.board[sq])G.els[sq]=mkPiece(G.board[sq],sq,i++);renderTrays();}
+const botSide=()=>G.mode==='net'?G.me:0;
+function renderTrays(){const f=(arr,cls)=>arr.map(v=>`<span class="chip ${cls}">${esc(G.S.chip(v))}</span>`).join(''),b=botSide();
+  $('trayBot').innerHTML=f(G.lost[b^1],'c'+(b^1));$('trayTop').innerHTML=f(G.lost[b],'c'+b);}
+function clearMarks(){document.querySelectorAll('.sq .dot,.sq .ring,.sq .spark,.sq .tg').forEach(e=>e.remove());
   document.querySelectorAll('.sq.sel,.sq.doom').forEach(e=>e.classList.remove('sel','doom'));
-  document.querySelectorAll('.pc.lift').forEach(e=>e.classList.remove('lift'));}
+  document.querySelectorAll('.pc.lift').forEach(e=>e.classList.remove('lift'));$('pv').innerHTML='';G.acts={};}
+function clearThreats(){document.querySelectorAll('#floats .warn').forEach(e=>e.remove());}
 function setLast(a,b){document.querySelectorAll('.sq.last').forEach(e=>e.classList.remove('last'));sqEl(a).classList.add('last');sqEl(b).classList.add('last');}
-function say(txt,think){const b=$('bubble');b.textContent=txt;b.classList.toggle('think',!!think);}
-function fact(k){const el=$('fact');el.textContent=FACTS[k]||k;el.style.animation='none';void el.offsetWidth;el.style.animation='';}
-function setTurnUI(){const me=G.turn===0&&!G.over;
-  $('turn').className='turn'+(me?' me':'');
-  $('turn').innerHTML=`<b>${G.over?'จบเกม':me?(G.bonus?'⚡ ตาโบนัสของคุณ':'ตาของคุณ'):'ตาของบอส'}</b>ตาที่ ${Math.min(G.moveNo,MAX_TURNS)}/${MAX_TURNS}`;
-  $('sideMe').classList.toggle('active',me);$('sideBoss').classList.toggle('active',G.turn===1&&!G.over);}
-function legalFor(sq){return genMoves(G.board,0).filter(m=>(m>>6)===sq);}
-function previewCaps(m){const u=doMove(G.board,m),c=u.cap.slice();undoMove(G.board,u);return c;}
+function setTurnUI(){const b=botSide(),T=$('turn');
+  const s=G.over?'จบเกม':G.waitQuiz>=0?label(G.waitQuiz)+'กำลังตอบคำถาม…':(G.bonus?'⚡ ตาโบนัสของ':'ตาของ')+label(G.turn);
+  T.innerHTML=`<b>${esc(s)}</b>ตาที่ ${Math.min(G.moveNo,MAX_TURNS)}/${MAX_TURNS}`;
+  $('sideBot').classList.toggle('active',!G.over&&G.turn===b);$('sideTop').classList.toggle('active',!G.over&&G.turn!==b);}
+function select(sq){clearMarks();G.sel=sq;const S=G.S;
+  if(sq<0){S.showPiece(0);if(S===UA){$('bMorph').disabled=true;$('bMorph').textContent='แปลงร่าง';}return;}
+  const v=G.board[sq],own=canAct()&&S.E.sideOf(v)===G.turn;sqEl(sq).classList.add('sel');
+  if(own)G.els[sq].classList.add('lift');S.select(sq,own);}
+function onSquare(sq){if(G.over||!G.board)return;Snd.init();const v=G.board[sq];
+  if(canAct()&&G.sel>=0&&sq!==G.sel){const a=G.acts[sq];if(a){if(a.move!==undefined){commit(a.move,G.turn,false);return;}a.info();return;}}
+  if(v){if(G.sel===sq){select(-1);Snd.play('click');}else{select(sq);Snd.play('select');}}
+  else if(G.sel>=0)select(-1);}
+function markThreats(side){clearThreats();if(!isHuman(side))return;const S=G.S.E,seen={};
+  for(const m of S.gen(G.board,side^1)){const u=S.make(G.board,m);
+    for(let i=0;i<u.cap.length;i+=2)if(S.sideOf(u.cap[i+1])===side)seen[u.cap[i]]=1;S.unmake(G.board,u);}
+  for(const k in seen){const w=document.createElement('i');w.className='warn';w.textContent='!';w.style.left=pctX(+k,.72);w.style.top=pctY(+k,.04);$('floats').appendChild(w);}}
 
-function select(sq){clearMarks();G.sel=sq;const info=$('info'),mb=$('bMorph');
-  if(sq<0){info.innerHTML='แตะหมากของคุณเพื่อดูช่องที่เดินได้';mb.disabled=true;mb.textContent='แปลงร่าง';return;}
-  const v=G.board[sq],t=v&7,w=v&WAVE;sqEl(sq).classList.add('sel');G.els[sq].classList.add('lift');
-  for(const m of legalFor(sq)){const to=m&63;if(to===sq)continue;const s=sqEl(to),mark=document.createElement('i');
-    if(G.board[to])mark.className='ring';
-    else{const caps=previewCaps(m);if(caps.length){mark.className='spark';for(let i=0;i<caps.length;i+=2)sqEl(caps[i]).classList.add('doom');}else mark.className='dot'+(w?' w':'');}
-    s.appendChild(mark);}
-  if(t===T_N){info.innerHTML='<b>นิวเคลียส</b> · อนุภาคเสมอ — เดิน 1 ช่อง ชนได้ทุกอย่าง <b>ห้ามถูกชน!</b>';mb.disabled=true;mb.textContent='แปลงร่างไม่ได้';}
-  else{
-    info.innerHTML=w?`<b>${NAMES[t]} · คลื่น ∿</b> — พุ่งได้ ${RANGE[t]} ช่อง (λ) ข้ามหมากได้ ถูกกินด้วยการแทรกสอดเท่านั้น`
-      :`<b>${NAMES[t]} · อนุภาค ●</b> — เดิน 1 ช่อง ชนเพื่อกิน${t===T_H?' · มวลมาก: ถูกชนได้โดย n/นิวเคลียสเท่านั้น':''}`;
-    mb.disabled=false;const caps=previewCaps(sq<<6|sq);
-    mb.textContent=(w?'● ยุบเป็นอนุภาค':'∿ แปลงเป็นคลื่น')+(caps.length?' ✦':'');
-    for(let i=0;i<caps.length;i+=2)sqEl(caps[i]).classList.add('doom');
-  }
-}
-function onSquare(sq){ if(G.busy||G.over||G.turn!==0)return; Snd.init();
-  const v=G.board[sq];
-  if(G.sel>=0&&sq!==G.sel){const m=legalFor(G.sel).find(m=>(m&63)===sq);if(m!==undefined){playerMove(m);return;}}
-  if(v&&sideOf(v)===0){ if(G.sel===sq){select(-1);Snd.play('click');}else{select(sq);Snd.play('select');} }
-  else if(G.sel>=0){select(-1);}
-}
+/* ---------- check / checkmate ---------- */
+function clearCheck(){document.querySelectorAll('.sq.chk').forEach(e=>e.classList.remove('chk'));document.querySelectorAll('.pc.incheck').forEach(e=>e.classList.remove('incheck'));}
+function banner(txt,sub,mate){const d=document.createElement('div');d.className='banner'+(mate?' mate':'');d.innerHTML=esc(txt)+`<small>${esc(sub)}</small>`;$('floats').appendChild(d);setTimeout(()=>d.remove(),mate?2400:1500);}
+function fxCheck(k){sqEl(k).classList.add('chk');G.els[k]?.classList.add('incheck');Snd.play('check');glowBoard('#e5533d',1100);
+  const x=cx(k),y=cy(k);
+  fxAdd(1100,p=>{fxx.globalCompositeOperation='lighter';
+    for(let i=0;i<3;i++){const pp=(p*1.6+i*.28)%1;fxx.globalAlpha=(1-pp)*(1-p*.5);fxx.strokeStyle='#ff4a30';fxx.shadowColor='#ff4a30';fxx.shadowBlur=16;fxx.lineWidth=4;fxx.beginPath();fxx.arc(x,y,cell*(1.7-pp*1.3),0,6.283);fxx.stroke();}
+    fxx.globalAlpha=1-p;fxx.lineWidth=3;for(let i=0;i<4;i++){const a=i*1.571+p*1.2;fxx.beginPath();fxx.moveTo(x+Math.cos(a)*cell*.55,y+Math.sin(a)*cell*.55);fxx.lineTo(x+Math.cos(a)*cell*(.9+p*.3),y+Math.sin(a)*cell*(.9+p*.3));fxx.stroke();}});
+  banner('CHECK!','รุก — '+G.S.king+'ของ'+label(G.turn)+'ตกอยู่ในอันตราย');}
+async function fxMate(k,winner){sqEl(k).classList.add('chk');G.els[k]?.classList.add('incheck');Snd.play('mate');shake();glowBoard('#f7c948',2400);
+  const x=cx(k),y=cy(k),W=cell*7,bolts=[];
+  for(let i=0;i<10;i++){const a=i*.628+Math.random()*.3,pts=[[x,y]];let r=0;while(r<W){r+=cell*(.3+Math.random()*.5);const j=(Math.random()-.5)*.5;pts.push([x+Math.cos(a+j)*r,y+Math.sin(a+j)*r]);}bolts.push(pts);}
+  fxAdd(2200,p=>{fxx.globalAlpha=Math.max(0,.5-p)*1.2;fxx.fillStyle='#000';fxx.fillRect(0,0,W,W);
+    fxx.globalCompositeOperation='lighter';const e=ease(Math.min(1,p*2.2));
+    fxx.strokeStyle='#f7c948';fxx.shadowColor='#f7c948';fxx.shadowBlur=18;fxx.lineWidth=3*(1-p)+.5;fxx.globalAlpha=1-p;
+    bolts.forEach(pts=>{fxx.beginPath();const n=Math.max(2,Math.ceil(pts.length*e));pts.slice(0,n).forEach((q,i)=>i?fxx.lineTo(q[0],q[1]):fxx.moveTo(q[0],q[1]));fxx.stroke();});
+    for(let i=0;i<4;i++){const pp=Math.max(0,p-i*.12);fxx.globalAlpha=(1-pp);fxx.strokeStyle=i%2?'#fff':'#f7c948';fxx.lineWidth=6*(1-pp);fxx.beginPath();fxx.arc(x,y,cell*(.3+pp*4.2),0,6.283);fxx.stroke();}
+    const g=fxx.createRadialGradient(x,y,0,x,y,cell*2.2);g.addColorStop(0,'rgba(255,255,255,'+(1-p)+')');g.addColorStop(.3,'rgba(247,201,72,'+(1-p)*.7+')');g.addColorStop(1,'transparent');fxx.globalAlpha=1;fxx.fillStyle=g;fxx.beginPath();fxx.arc(x,y,cell*2.2,0,6.283);fxx.fill();});
+  banner('CHECKMATE','รุกฆาต — '+label(winner)+'ชนะ!',true);await sleep(2300);}
 
-async function animate(m){ // applies move to G.board with visuals; returns undo info
-  const f=m>>6,t=m&63,v=G.board[f],side=sideOf(v),wasWave=v&WAVE,el=G.els[f];
-  const u=doMove(G.board,m);setLast(f,t);
-  const colMine=side?'#262522':'#fff';
-  if(f===t){el.classList.add('morph');
-    if(wasWave){Snd.play('toPart');setTimeout(()=>el.classList.remove('wave'),230);fxRings(f,colMine,1);}
-    else{Snd.play('toWave');setTimeout(()=>el.classList.add('wave'),230);fxRings(f,colMine,3,150);}
-    await sleep(520);el.classList.remove('morph');
-  }else if(wasWave){el.classList.add('fly');Snd.play('whoosh');fxTrail(f,t,colMine);place(el,t);G.els[t]=el;G.els[f]=null;
-    await sleep(470);el.classList.remove('fly');fxRings(t,colMine,2);
-  }else{const victim=u.cap.length?G.els[t]:null;place(el,t);G.els[t]=el;G.els[f]=null;
-    if(victim){await sleep(150);victim.classList.add('dead');setTimeout(()=>victim.remove(),400);Snd.play('capture');
-      fxBurst(t,sideOf(u.cap[1])?'#4a4745':'#f4f2ea');$('board').classList.add('shake');setTimeout(()=>$('board').classList.remove('shake'),320);await sleep(260);}
-    else{Snd.play('move');await sleep(240);}
-  }
-  if(u.cap.length&&(f===t||wasWave)){ // interference captures
-    await sleep(80);Snd.play('interf');
-    for(let i=0;i<u.cap.length;i+=2){const a=u.cap[i],partner=2*a-t;fxBeam(t,partner);}
-    await sleep(430);
-    for(let i=0;i<u.cap.length;i+=2){const a=u.cap[i],ve=G.els[a];G.els[a]=null;if(ve){ve.classList.add('dead');setTimeout(()=>ve.remove(),400);}fxBurst(a,'#ff6b57');}
-    await sleep(380);
-  }
-  for(let i=0;i<u.cap.length;i+=2)G.lost[sideOf(u.cap[i+1])].push(u.cap[i+1]);
-  if(u.cap.length)renderTrays();
-  return u;
-}
-function factFor(m,u,v){const f=m>>6,t=m&63,ty=v&7;
-  if(u.cap.length)return (f===t||(v&WAVE))?'interf':'collide';
-  if(f===t)return (v&WAVE)?'toPart':'toWave';
-  if(v&WAVE)return ty===T_G?'photon':ty===T_H?'neutron':(Math.random()<.5?'waveMove':'eMove');
-  return ty===T_H?'heavy':null;}
-
-async function playerMove(m){G.busy=true;select(-1);const v=G.board[m>>6];
-  const rk=rateMove(m);const u=await animate(m);showRate(rk,m&63);const fk=factFor(m,u,v);if(fk)fact(fk);
-  if(!hasNucleus(G.board,1))return endGame(0);
-  const B=BOSSES[G.boss];
-  if(u.cap.length){say(B.lost[(Math.random()*B.lost.length)|0]);
-    if(!G.bonus){const ok=await askQuiz();if(ok){G.bonus=true;G.busy=false;setTurnUI();fact('ตอบถูก! ⚡ ได้เดินต่ออีก 1 ตา');snap();return;}}}
-  G.bonus=false;G.turn=1;setTurnUI();bossTurn();
-}
-async function bossTurn(){G.busy=true;const B=BOSSES[G.boss];say(B.think,true);Snd.play('think');
-  await sleep(450);const t0=Date.now();
-  const m=chooseMove(G.board,1,B);
-  const dt=Date.now()-t0;if(dt<500)await sleep(500-dt);
-  const v=G.board[m>>6];const u=await animate(m);
-  if(!hasNucleus(G.board,0))return endGame(1);
-  if(u.cap.length){say(B.cap[(Math.random()*B.cap.length)|0]);fact(factFor(m,u,v));}
-  else{say(describe(m,v));}
-  G.moveNo++;
-  if(G.moveNo>MAX_TURNS){const a=material(G.board,0),b=material(G.board,1);return endGame(a>b?0:b>a?1:2,true);}
-  G.turn=0;G.busy=false;setTurnUI();warnCheck();snap();
-}
-function describe(m,v){const f=m>>6,t=m&63,n=NAMES[v&7];
-  if(f===t)return (v&WAVE)?`${n}ของฉันยุบเป็นอนุภาค`:`${n}ของฉันกลายเป็นคลื่น`;
-  return (v&WAVE)?`คลื่น${n}พุ่งไป ${'abcdefg'[t%7]}${7-((t/7)|0)}`:`${n}ขยับไป ${'abcdefg'[t%7]}${7-((t/7)|0)}`;}
-function warnCheck(){ // is the player's nucleus attackable right now?
-  const ms=genMoves(G.board,1);for(const m of ms){const tv=G.board[m&63];if(tv&&(tv&7)===T_N&&(m>>6)!==(m&63)){Snd.play('warn');fact('⚠️ ระวัง! นิวเคลียสของคุณกำลังจะถูกชน — หนีหรือกำจัดอนุภาคที่อยู่ติดกัน');
-    const n=G.board.findIndex(v=>(v&7)===T_N&&sideOf(v)===0);fxRings(n,'#e5533d',3);return;}}}
-
-/* ---------- move rating (accuracy, brilliant ... blunder) ---------- */
+/* ---------- move rating ---------- */
 const CLS={brilliant:{s:'!!',n:'Brilliant · อัจฉริยะ',c:'#26c2a3'},great:{s:'!',n:'Great · เยี่ยมมาก',c:'#749bbf'},best:{s:'★',n:'Best · ดีที่สุด',c:'#81b64c'},
   excellent:{s:'✓',n:'Excellent · ดีเยี่ยม',c:'#96bc4b'},good:{s:'✓',n:'Good · ดี',c:'#95b776'},inacc:{s:'?!',n:'Inaccuracy · ไม่แม่น',c:'#f7c631'},
   mistake:{s:'?',n:'Mistake · พลาด',c:'#ffa459'},blunder:{s:'??',n:'Blunder · พลาดหนัก',c:'#fa412d'}};
-function rateMove(m){ // judged on the position BEFORE the move, by a depth-3 search of every legal move
-  const res=analyze(G.board,0,3,900);if(!res)return null;
+function rateMove(m,side){const S=G.S.E,res=analyze(S,G.board,side,3,900);if(!res)return null;
   const cl=x=>Math.max(-30,Math.min(30,x));res.forEach(r=>r[1]=cl(r[1]));res.sort((a,b)=>b[1]-a[1]);
   const mine=res.find(r=>r[0]===m);if(!mine)return null;
   const best=res[0][1],loss=best-mine[1],second=res.length>1?res[1][1]:best;
-  const u=doMove(G.board,m),quiet=!(u.cap||u.kills).length;undoMove(G.board,u);
-  let k;
-  if(loss<=0.02){k=(best-second>=2.5&&best<29.5&&best>-20)?(quiet?'brilliant':'great'):'best';}
+  const u=S.make(G.board,m),quiet=!u.cap.length;S.unmake(G.board,u);let k;
+  if(loss<=0.02)k=(best-second>=2.5&&best<29.5&&best>-20)?(quiet?'brilliant':'great'):'best';
   else if(loss<=0.45)k='excellent';else if(loss<=1.1)k='good';else if(loss<=2.2)k='inacc';else if(loss<=4.5)k='mistake';else k='blunder';
-  G.stats.push([k,Math.round(1000*Math.exp(-loss/2.4))/10]);return k;
-}
-function accuracy(){return G.stats.length?G.stats.reduce((a,x)=>a+x[1],0)/G.stats.length:100;}
-function showRate(k,sq){document.querySelectorAll('.mbadge').forEach(e=>e.remove());const el=$('rate');
-  if(!k){el.innerHTML=G.stats.length?`<span class="accv">ความแม่นยำ ${accuracy().toFixed(1)}%</span>`:'';return;}
-  const C=CLS[k];el.innerHTML=`<span class="rate" style="background:${C.c}">${C.s} ${C.n}</span><span class="accv">ความแม่นยำ ${accuracy().toFixed(1)}%</span>`;
-  if(sq>=0){const b=document.createElement('div');b.className='mbadge';b.textContent=C.s;b.style.background=C.c;
-    b.style.left=((sq%7+.6)/7*100)+'%';b.style.top=((((sq/7)|0)+.04)/7*100)+'%';$('board').appendChild(b);}
+  G.stats[side].push([k,Math.round(1000*Math.exp(-loss/2.4))/10]);return k;}
+const accuracy=side=>G.stats[side].length?G.stats[side].reduce((a,x)=>a+x[1],0)/G.stats[side].length:100;
+function showRate(k,sq,side){document.querySelectorAll('.mbadge').forEach(e=>e.remove());
+  const el=$(side===botSide()?'rateBot':'rateTop');if(!k)return;const C=CLS[k];
+  el.innerHTML=`<span class="rate" style="background:${C.c}">${C.s} ${C.n}</span><span class="accv">แม่นยำ ${accuracy(side).toFixed(1)}%</span>`;
+  const b=document.createElement('div');b.className='mbadge';b.dataset.sq=sq;b.textContent=C.s;b.style.background=C.c;b.style.left=pctX(sq,.6);b.style.top=pctY(sq,.04);$('floats').appendChild(b);
   rateFx(k,sq);
-}
+  if(G.mode==='ai'&&side===0){if(k==='blunder'||k==='mistake')mood('h',2500);else if(k==='brilliant'||k==='great')mood('s',2500);}}
 function rateFx(k,sq){const C=CLS[k],col=C.c,T=(f,d,o)=>Snd.tone(f,d,o),N=(d,o)=>Snd.noise(d,o);
-  // --- sound: every rating has its own voice ---
   if(k==='brilliant'){[1047,1319,1568,2093,2637,3136].forEach((f,i)=>T(f,.5,{type:'triangle',g:.11,at:i*.06}));T(4186,.9,{g:.05,at:.36});N(.7,{f:7000,q:6,g:.07,at:.1});}
   else if(k==='great'){[784,1175,1568].forEach((f,i)=>T(f,.4,{type:'triangle',g:.13,at:i*.08}));T(2349,.5,{g:.06,at:.24});}
   else if(k==='best'){T(880,.16,{type:'triangle',g:.13});T(1319,.3,{type:'triangle',g:.13,at:.09});}
@@ -692,102 +1089,232 @@ function rateFx(k,sq){const C=CLS[k],col=C.c,T=(f,d,o)=>Snd.tone(f,d,o),N=(d,o)=
   else if(k==='inacc'){T(494,.16,{type:'triangle',g:.11});T(440,.24,{type:'triangle',g:.11,at:.11});}
   else if(k==='mistake'){T(392,.2,{type:'sawtooth',g:.08,to:330});T(277,.35,{type:'sawtooth',g:.09,at:.16,to:220});}
   else{T(233,.3,{type:'sawtooth',g:.1,to:150});T(117,.7,{type:'sawtooth',g:.12,at:.2,to:55});N(.35,{f:300,q:.8,g:.4,at:.2});T(62,.6,{g:.3,at:.22});}
-  if(sq<0)return;
-  // --- visual ---
   const x=cx(sq),y=cy(sq),good=['brilliant','great','best','excellent','good'].includes(k),big=k==='brilliant'||k==='great'||k==='blunder'||k==='mistake';
   if(k==='brilliant'||k==='great'){const n=k==='brilliant'?14:8,st=[];for(let i=0;i<(k==='brilliant'?34:16);i++){const a=Math.random()*6.283,s=.5+Math.random()*1.6;st.push([Math.cos(a)*s,Math.sin(a)*s,1.5+Math.random()*3,Math.random()*6]);}
-    fxAdd(1300,p=>{const e=1-Math.pow(1-p,3);fxx.globalCompositeOperation='lighter';
+    fxAdd(1300,p=>{const e=ease(p);fxx.globalCompositeOperation='lighter';
       fxx.save();fxx.translate(x,y);fxx.rotate(p*1.2);fxx.globalAlpha=(1-p)*.85;fxx.fillStyle=col;
       for(let i=0;i<n;i++){fxx.rotate(6.283/n);fxx.beginPath();fxx.moveTo(0,-cell*.25);fxx.lineTo(cell*.06,-cell*(.3+e*1.25));fxx.lineTo(-cell*.06,-cell*(.3+e*1.25));fxx.fill();}
-      fxx.restore();
-      fxx.shadowColor=col;fxx.shadowBlur=12;
+      fxx.restore();fxx.shadowColor=col;fxx.shadowBlur=12;
       st.forEach(q=>{const tw=.5+.5*Math.sin(p*25+q[3]);fxx.globalAlpha=(1-p)*tw;fxx.fillStyle=p<.4?'#fff':col;const px=x+q[0]*e*cell*1.1,py=y+q[1]*e*cell*1.1-p*cell*.3,r=q[2]*(1-p*.5);
         fxx.beginPath();fxx.moveTo(px,py-r*2);fxx.lineTo(px+r*.5,py-r*.5);fxx.lineTo(px+r*2,py);fxx.lineTo(px+r*.5,py+r*.5);fxx.lineTo(px,py+r*2);fxx.lineTo(px-r*.5,py+r*.5);fxx.lineTo(px-r*2,py);fxx.lineTo(px-r*.5,py-r*.5);fxx.fill();});
-      for(let i=0;i<2;i++){const pp=Math.max(0,p-i*.15);fxx.globalAlpha=(1-pp)*.9;fxx.strokeStyle=i?'#fff':col;fxx.lineWidth=4*(1-pp);fxx.beginPath();fxx.arc(x,y,cell*(.3+pp*1.3),0,6.283);fxx.stroke();}
-    });
-    const b=$('board');b.style.boxShadow=`0 0 0 4px ${col},0 0 50px ${col}`;setTimeout(()=>b.style.boxShadow='',900);
-  }else if(good){fxAdd(700,p=>{const e=1-Math.pow(1-p,3);fxx.globalCompositeOperation='lighter';fxx.globalAlpha=1-p;fxx.strokeStyle=col;fxx.lineWidth=4*(1-p)+1;fxx.beginPath();fxx.arc(x,y,cell*(.3+e*.6),0,6.283);fxx.stroke();
+      for(let i=0;i<2;i++){const pp=Math.max(0,p-i*.15);fxx.globalAlpha=(1-pp)*.9;fxx.strokeStyle=i?'#fff':col;fxx.lineWidth=4*(1-pp);fxx.beginPath();fxx.arc(x,y,cell*(.3+pp*1.3),0,6.283);fxx.stroke();}});
+    glowBoard(col);
+  }else if(good){fxAdd(700,p=>{const e=ease(p);fxx.globalCompositeOperation='lighter';fxx.globalAlpha=1-p;fxx.strokeStyle=col;fxx.lineWidth=4*(1-p)+1;fxx.beginPath();fxx.arc(x,y,cell*(.3+e*.6),0,6.283);fxx.stroke();
       if(k!=='good')for(let i=0;i<6;i++){const a=i*1.047+p;fxx.fillStyle=col;fxx.beginPath();fxx.arc(x+Math.cos(a)*cell*(.35+e*.55),y+Math.sin(a)*cell*(.35+e*.55),2.5*(1-p)+.5,0,6.283);fxx.fill();}});
-  }else{const hard=k==='blunder',m=k==='inacc'?1:hard?3:2;
-    fxAdd(hard?1000:750,p=>{const e=1-Math.pow(1-p,3);
+  }else{const hard=k==='blunder',mm=k==='inacc'?1:hard?3:2;
+    fxAdd(hard?1000:750,p=>{const e=ease(p);
       if(hard){fxx.globalAlpha=(1-p)*.33;fxx.fillStyle=col;fxx.fillRect(0,0,cell*7,cell*7);}
-      fxx.globalAlpha=1-p;fxx.strokeStyle=col;fxx.lineWidth=3+m;fxx.lineCap='round';
-      const j=()=>(Math.random()-.5)*m*3*(1-p);
-      fxx.beginPath();fxx.arc(x+j(),y+j(),cell*(.34+e*.25*m),0,6.283);fxx.stroke();
-      if(k!=='inacc'){const r=cell*.28*(1+e*.5);fxx.lineWidth=5+m;fxx.beginPath();fxx.moveTo(x-r+j(),y-r+j());fxx.lineTo(x+r+j(),y+r+j());fxx.moveTo(x+r+j(),y-r+j());fxx.lineTo(x-r+j(),y+r+j());fxx.stroke();}
-      if(hard)for(let i=0;i<10;i++){const a=i*.628;fxx.lineWidth=2;fxx.beginPath();fxx.moveTo(x+Math.cos(a)*cell*.4,y+Math.sin(a)*cell*.4);fxx.lineTo(x+Math.cos(a+.2)*cell*(.4+e*1.1),y+Math.sin(a+.2)*cell*(.4+e*1.1));fxx.stroke();}
-    });
-    if(k!=='inacc'){const b=$('board');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');setTimeout(()=>b.classList.remove('shake'),340);
-      if(hard){b.style.boxShadow=`0 0 0 4px ${col},0 0 50px ${col}`;setTimeout(()=>b.style.boxShadow='',900);}}
-  }
-  if(big){const d=document.createElement('div');d.className='rpop';d.textContent=C.s+' '+C.n.split(' · ')[0]+(k==='brilliant'?'!!':'');d.style.background=col;
-    d.style.left=Math.min(84,Math.max(16,(sq%7+.5)/7*100))+'%';d.style.top=Math.max(7,(((sq/7)|0)+.5)/7*100-9)+'%';$('board').appendChild(d);setTimeout(()=>d.remove(),1700);}
-}
-function renderStats(){const el=$('eStats');if(!G.stats.length){el.innerHTML='';return;}
-  const cnt={};G.stats.forEach(x=>cnt[x[0]]=(cnt[x[0]]||0)+1);
-  el.innerHTML=`<div class="accBig">${accuracy().toFixed(1)}%<small>ความแม่นยำของคุณ (${G.stats.length} ตา)</small></div><div class="cls">`+
+      fxx.globalAlpha=1-p;fxx.strokeStyle=col;fxx.lineWidth=3+mm;fxx.lineCap='round';const j=()=>(Math.random()-.5)*mm*3*(1-p);
+      fxx.beginPath();fxx.arc(x+j(),y+j(),cell*(.34+e*.25*mm),0,6.283);fxx.stroke();
+      if(k!=='inacc'){const r=cell*.28*(1+e*.5);fxx.lineWidth=5+mm;fxx.beginPath();fxx.moveTo(x-r+j(),y-r+j());fxx.lineTo(x+r+j(),y+r+j());fxx.moveTo(x+r+j(),y-r+j());fxx.lineTo(x-r+j(),y+r+j());fxx.stroke();}
+      if(hard)for(let i=0;i<10;i++){const a=i*.628;fxx.lineWidth=2;fxx.beginPath();fxx.moveTo(x+Math.cos(a)*cell*.4,y+Math.sin(a)*cell*.4);fxx.lineTo(x+Math.cos(a+.2)*cell*(.4+e*1.1),y+Math.sin(a+.2)*cell*(.4+e*1.1));fxx.stroke();}});
+    if(k!=='inacc'){shake();if(hard)glowBoard(col);}}
+  if(big){const d=document.createElement('div');d.className='rpop';d.textContent=C.s+' '+C.n.split(' · ')[0];d.style.background=col;
+    d.style.left=Math.min(84,Math.max(16,(vs(sq)%7+.5)/7*100))+'%';d.style.top=Math.max(7,(((vs(sq)/7)|0)+.5)/7*100-9)+'%';$('floats').appendChild(d);setTimeout(()=>d.remove(),1700);}}
+function statsHTML(side,title){const st=G.stats[side];if(!st.length)return '';const cnt={};st.forEach(x=>cnt[x[0]]=(cnt[x[0]]||0)+1);
+  return `<div class="accBig">${accuracy(side).toFixed(1)}%<small>${title} (${st.length} ตา)</small></div><div class="cls">`+
     Object.keys(CLS).filter(k=>cnt[k]).map(k=>`<span style="background:${CLS[k].c}">${CLS[k].s} ${CLS[k].n.split(' · ')[0]} ×${cnt[k]}</span>`).join('')+'</div>';}
 
 /* ---------- quiz ---------- */
 let quizBag=[];
-function askQuiz(){return new Promise(res=>{
-  if(!quizBag.length)quizBag=QUIZ.map((_,i)=>i).sort(()=>Math.random()-.5);
-  const Q=QUIZ[quizBag.pop()],order=[0,1,2,3].sort(()=>Math.random()-.5);
+function askQuiz(side){return new Promise(res=>{const QS=G.S.quiz;
+  if(!quizBag.length)quizBag=QS.map((_,i)=>i).sort(()=>Math.random()-.5);
+  const Q=QS[quizBag.pop()],order=[0,1,2,3].sort(()=>Math.random()-.5);
+  $('qTag').textContent='⚡ คำถามโบนัส'+(G.mode==='local'?'ของ'+label(side):'')+' — ตอบถูกได้เล่นต่ออีก 1 ตา';
   $('qText').textContent=Q.q;$('qExpl').className='expl';$('qNext').style.display='none';
   const box=$('qOpts');box.innerHTML='';let result=false;
   order.forEach((oi,k)=>{const b=document.createElement('button');b.className='opt';b.textContent='กขคง'[k]+'. '+Q.o[oi];
     b.onclick=()=>{result=oi===Q.a;[...box.children].forEach((c,j)=>{c.classList.add('lock');if(order[j]===Q.a)c.classList.add('ok');});
       if(!result)b.classList.add('no');Snd.play(result?'ok':'no');
-      $('qExpl').innerHTML=(result?'✅ <b>ถูกต้อง!</b> ':'❌ <b>ยังไม่ถูก</b> — ')+Q.e;$('qExpl').classList.add('on');
-      $('qNext').textContent=result?'⚡ เดินต่ออีก 1 ตา':'ไปต่อ';$('qNext').style.display='';};
+      $('qExpl').innerHTML=(result?'✅ <b>ถูกต้อง!</b> ':'❌ <b>ยังไม่ถูก</b> — ')+esc(Q.e);$('qExpl').classList.add('on');
+      $('qNext').textContent=result?'⚡ เล่นต่ออีก 1 ตา':'ไปต่อ';$('qNext').style.display='';};
     box.appendChild(b);});
   $('qNext').onclick=()=>{$('mQuiz').classList.remove('on');Snd.play('click');res(result);};
   $('mQuiz').classList.add('on');Snd.play('quiz');});}
 
-/* ---------- flow ---------- */
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$('bHome').style.display=id==='game'?'':'none';}
-function startGame(i,saved){G.boss=i;const B=BOSSES[i];
-  G.board=saved?saved.board.slice():initBoard();G.turn=0;G.sel=-1;G.busy=false;G.over=false;G.bonus=false;
-  G.moveNo=saved?saved.moveNo:1;G.stats=(saved&&saved.stats)||[];G.lost=saved?saved.lost:[[],[]];
-  $('bossAva').textContent=B.sym;$('bossAva').style.background=B.color;$('bossName').textContent=B.name;
-  show('game');requestAnimationFrame(()=>{fxResize();fxList=[];});
-  document.querySelectorAll('.sq.last').forEach(e=>e.classList.remove('last'));
-  renderAll();select(-1);showRate(null);say(B.hi);fact('start');setTurnUI();if(!saved)Snd.play('start');snap();}
-async function endGame(w,timeout){G.over=true;G.busy=true;setTurnUI();const B=BOSSES[G.boss];snap();
-  await sleep(500);
-  if(w===0){Snd.play('win');confetti();say(B.lose);if(!wins.includes(G.boss)){wins.push(G.boss);try{localStorage.setItem('qd-wins',JSON.stringify(wins));}catch(e){}}
-    $('eIcon').textContent='🏆';$('eTitle').textContent='คุณชนะ '+B.name+'!';
-    $('eText').textContent=timeout?'ครบจำนวนตาแล้ว คุณมีมวลรวมของหมากเหลือมากกว่า':'นิวเคลียสของบอสถูกชนแตกกระจาย คุณใช้ทวิภาวะของคลื่นและอนุภาคได้อย่างเฉียบคม';}
-  else if(w===1){Snd.play('lose');say(B.win);$('eIcon').textContent='💥';$('eTitle').textContent='นิวเคลียสของคุณแตกแล้ว';
-    if(timeout)$('eTitle').textContent='หมดเวลา — บอสชนะ';
-    $('eText').textContent=timeout?'ครบจำนวนตาแล้ว บอสมีมวลรวมของหมากเหลือมากกว่า':'เคล็ดลับ: อนุภาคศัตรูที่อยู่ติดนิวเคลียสคืออันตราย ส่วนคลื่นชนเราไม่ได้จนกว่าจะยุบตัว';}
-  else{Snd.play('quiz');$('eIcon').textContent='🤝';$('eTitle').textContent='เสมอ!';$('eText').textContent='ครบจำนวนตาและมวลรวมเท่ากันพอดี';}
-  $('eNext').style.display=(w===0&&G.boss<BOSSES.length-1)?'':'none';
-  renderStats();$('mEnd').classList.add('on');buildMenu();}
-function buildMenu(){const box=$('bossList');box.innerHTML='';
-  BOSSES.forEach((B,i)=>{const b=document.createElement('button');b.className='bcard';
-    b.innerHTML=`<div class="ava" style="background:${B.color}">${B.sym}</div><div><h3>${B.name}${wins.includes(i)?'<span class="won">ชนะแล้ว ✓</span>':''}</h3><p>${B.desc}</p></div><div class="stars">${'★'.repeat(B.stars)}${'☆'.repeat(3-B.stars)}</div>`;
-    b.onclick=()=>{Snd.init();startGame(i);};box.appendChild(b);});}
-function openHelp(){Snd.init();Snd.play('click');$('mHelp').classList.add('on');}
+/* ===================== TURN FLOW ===================== */
+/* The log is the whole game: a move m by side s is m*2+s; after a capture the capturing human's quiz
+   result follows as -1-s (bonus turn granted) or -3-s (no bonus). Online play just shares this list. */
+async function commit(m,side,remote){
+  G.busy=true;const S=G.S,E=S.E,X=G.mode==='ai'?S.bosses[G.boss]:null,v=G.board[E.from(m)];
+  select(-1);clearThreats();clearCheck();
+  const rk=(isHuman(side)&&!remote)?rateMove(m,side):null;
+  const u=await S.animate(m,side);
+  for(let i=0;i<u.cap.length;i+=2){G.lost[E.sideOf(u.cap[i+1])].push(u.cap[i+1]);document.querySelectorAll(`.mbadge[data-sq="${u.cap[i]}"]`).forEach(e=>e.remove());}
+  if(u.cap.length)renderTrays();
+  if(rk)showRate(rk,E.to(m),side);
+  G.log.push(m*2+side);if(!remote)Net.publish();
+  const dk=E.kd(u);if(dk>=0)return endGame(dk^1,'king');
+  const got=u.cap.some((x,i)=>i%2&&E.sideOf(x)!==side);
+  if(X){if(side===0&&got){mood('s');say(X.lost[(Math.random()*X.lost.length)|0]);}
+    else if(side===1){if(got)mood('h');say(got?X.cap[(Math.random()*X.cap.length)|0]:S.describe(m,v));}}
+  if(got&&!G.bonus&&!(G.mode==='ai'&&side===1)){
+    if(remote){G.waitQuiz=side;G.busy=false;setTurnUI();return Net.pump();}
+    G.waitQuiz=side;setTurnUI();await sleep(350);const ok=await askQuiz(side);G.waitQuiz=-1;
+    G.log.push(ok?-1-side:-3-side);Net.publish();
+    if(ok){G.bonus=true;G.busy=false;setTurnUI();markThreats(side);snap();return;}
+  }
+  return nextTurn(side^1);
+}
+async function nextTurn(side){
+  G.bonus=false;G.turn=side;if(side===0)G.moveNo++;const E=G.S.E;
+  if(G.moveNo>MAX_TURNS){const a=E.material(G.board,0),b=E.material(G.board,1);return endGame(a>b?0:b>a?1:2,'time');}
+  setTurnUI();
+  if(inCheck(E,G.board,side)){const k=findKing(E,G.board,side);
+    if(isMate(E,G.board,side)){await fxMate(k,side^1);return endGame(side^1,'mate');}
+    fxCheck(k);if(G.mode==='ai')mood(side===0?'h':'s',2500);await sleep(650);}
+  markThreats(side);snap();
+  if(G.mode==='ai'&&side===1)return bossTurn();
+  G.busy=false;Net.pump();
+}
+async function bossTurn(){G.busy=true;const X=G.S.bosses[G.boss];say(X.think,true);Snd.play('think');
+  await sleep(700);const t0=Date.now();const m=chooseMove(G.S.E,G.board,1,LV[X.elo]);const dt=Date.now()-t0;if(dt<350)await sleep(350-dt);
+  if(G.over||G.mode!=='ai')return;return commit(m,1,false);}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+  $('bHome').style.display=id==='menu'?'none':'';$('bHelp').style.display=id==='menu'?'none':'';
+  $('crumb').textContent=id==='menu'||!G.S?'':'· '+G.S.num+' '+G.S.title;}
+function nameLine(el,name,elo){el.textContent=name;if(elo){const e=document.createElement('em');e.textContent='ELO '+elo;el.appendChild(e);}}
+function startGame(S,opt){G.S=S;G.mode=opt.mode;G.me=opt.me||0;G.boss=opt.boss||0;G.flip=G.mode==='net'&&G.me===1;
+  const sv=opt.saved;G.board=sv?sv.board.slice():S.E.init();G.turn=0;G.sel=-1;G.busy=false;G.over=false;G.bonus=false;G.waitQuiz=-1;
+  G.moveNo=sv?sv.moveNo:1;G.lost=sv?sv.lost:[[],[]];G.stats=sv&&sv.stats?sv.stats:[[],[]];G.log=[];
+  document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'));
+  const b=botSide(),top=$('avaTop'),bot=$('avaBot'),X=S.bosses[G.boss];
+  const plain=(el,side,txt)=>{el.textContent=txt;el.style.cssText=(side?'background:#4a4745;color:#eee;':'background:#f4f2ea;color:#444;')+'font-style:normal;font-family:inherit;font-size:15px';};
+  if(G.mode==='ai'){top.style.cssText='';top.innerHTML=face(X.face);}else plain(top,b^1,G.mode==='local'?'P2':'👤');
+  plain(bot,b,G.mode==='local'?'P1':'คุณ');
+  if(G.mode==='ai'){nameLine($('nameTop'),X.name,X.elo);nameLine($('nameBot'),Elo.name(),Elo.val);}
+  else if(G.mode==='local'){nameLine($('nameTop'),'ผู้เล่น 2 (ดำ)');nameLine($('nameBot'),'ผู้เล่น 1 (ขาว)');}
+  else{nameLine($('nameTop'),Net.oppNick||'เพื่อน',Net.oppElo);nameLine($('nameBot'),Elo.name(),Elo.val);}
+  $('rateTop').innerHTML='';$('rateBot').innerHTML='';$('floats').innerHTML='';
+  $('actBar').style.display=S===UA?'':'none';$('refTitle').textContent=S.refTitle;$('matrix').innerHTML=S.ref();
+  show('game');fxList=[];buildGrid();requestAnimationFrame(fxResize);clearCheck();
+  renderAll();select(-1);S.liveStart();
+  say(G.mode==='ai'?X.hi:G.mode==='net'?'ห้อง '+Net.code+' · '+(G.me?'เพื่อนเดินก่อน':'คุณเดินก่อน'):'');
+  setTurnUI();markThreats(0);if(!sv)Snd.play('start');snap();
+  if(G.mode==='ai'&&sv&&sv.turn===1){G.turn=1;setTurnUI();bossTurn();}}
+let wins={};try{wins=JSON.parse(localStorage.getItem('qd-wins2')||'{}');}catch(e){}
+async function endGame(w,why){G.over=true;G.busy=true;setTurnUI();clearThreats();snap();const S=G.S;
+  if(why!=='mate')await sleep(650);
+  const b=botSide(),iWon=G.mode==='local'?w<2:w===b,draw=w===2;
+  $('eIcon').textContent=draw?'🤝':iWon?'🏆':'💥';
+  if(draw){Snd.play('quiz');$('eTitle').textContent='เสมอ!';$('eText').textContent='ครบจำนวนตาและเหลือหมากเท่ากันพอดี';}
+  else{Snd.play(iWon?'win':'lose');if(iWon)confetti();
+    $('eTitle').textContent=G.mode==='ai'?(iWon?'คุณชนะ'+S.bosses[G.boss].short+'!':'คุณแพ้'+S.bosses[G.boss].short):label(w)+'ชนะ!';
+    $('eText').textContent=why==='time'?'ครบจำนวนตาแล้ว '+label(w)+'เหลือหมากมากกว่า':why==='mate'?'รุกฆาต! '+S.king+'ไม่มีทางหนีแล้ว':(iWon||G.mode!=='ai'?S.winText:'เคล็ดลับ: '+S.tip);
+    if(G.mode==='ai'){const X=S.bosses[G.boss];mood(iWon?'s':'h',0);say(iWon?X.lose:X.win);
+      if(iWon){(wins[S.id]=wins[S.id]||[]).includes(G.boss)||wins[S.id].push(G.boss);try{localStorage.setItem('qd-wins2',JSON.stringify(wins));}catch(e){}}}}
+  // rating
+  let eh='';
+  if(G.mode!=='local'){const opp=G.mode==='ai'?S.bosses[G.boss].elo:(Net.oppElo||800),before=Elo.val,d=Elo.apply(opp,draw?.5:iWon?1:0);
+    eh=`<div class="eloLine">ELO ${before} → ${Elo.val}<span style="background:${d>0?'#81b64c':d<0?'#fa412d':'#b4b1aa'}">${d>0?'+':''}${d}</span></div><p class="note">คู่แข่ง ELO ${opp} · ${opp>before?'สูงกว่าคุณ จึงได้เสียแต้มมากกว่าปกติเมื่อชนะ':opp<before?'ต่ำกว่าคุณ ชนะจึงได้แต้มน้อย':'เท่ากับคุณ'}</p>`;
+    if(d>0)Snd.play('eloUp');Net.publish();}
+  $('eElo').innerHTML=eh;
+  $('eStats').innerHTML=G.mode==='local'?statsHTML(0,'ความแม่นยำ ผู้เล่น 1')+statsHTML(1,'ความแม่นยำ ผู้เล่น 2'):statsHTML(b,'ความแม่นยำของคุณ');
+  $('eNext').style.display=(G.mode==='ai'&&iWon&&G.boss<S.bosses.length-1)?'':'none';
+  $('eAgain').style.display=(G.mode==='net'&&!Net.host)?'none':'';
+  $('eMenu').textContent=G.mode==='net'?'ออกจากห้อง':'เมนู';
+  if(G.mode==='net'&&!Net.host)$('eText').textContent+=' · รอเจ้าของห้องกดเล่นอีกครั้ง';
+  $('mEnd').classList.add('on');}
 
-/* ---------- wiring ---------- */
-$('bHelp').onclick=openHelp;$('bHow2').onclick=openHelp;
+/* ===================== ONLINE ROOM ===================== */
+/* Uses the page's `room` capability: a named room per 4-digit code. Each player keeps the whole game log
+   in their presence; whoever is behind replays the other's extra entries after checking they are legal. */
+const Net={room:null,nr:null,code:'',host:false,opp:null,gid:0,pumping:false,unsub:null,oppElo:800,oppNick:'',
+  async open(){if(this.room)return this.room;const c=window.claude;if(!c||!c.use)return null;
+    try{this.room=await Promise.race([c.use('room'),sleep(9000).then(()=>null)]);}catch(e){this.room=null;}return this.room;},
+  lobby(title,code,text,spin=true){$('rTitle').textContent=title;$('rCode').textContent=code;$('rText').textContent=text;$('rSpin').style.display=spin?'':'none';$('mRoom').classList.add('on');},
+  fail(msg){this.leave();this.lobby('เล่นออนไลน์ไม่ได้','',msg,false);},
+  async enter(code,host){this.lobby(host?'กำลังสร้างห้อง…':'กำลังเข้าห้อง…',code,'',true);
+    const room=await this.open();
+    if(!room)return this.fail('มุมมองนี้เชื่อมต่อห้องไม่ได้ ต้องเปิดหน้านี้ขณะลงชื่อเข้าใช้ และเพื่อนต้องได้รับเชิญให้เปิดหน้านี้ด้วย — ระหว่างนี้ลองโหมด “เครื่องเดียวกัน” ได้');
+    try{this.nr=await room.join('qd-'+code);}catch(e){return this.fail('เข้าห้องไม่สำเร็จ ลองใหม่อีกครั้ง');}
+    this.code=code;this.host=host;this.opp=null;this.gid=host?1:0;this.stage=G.S.id;
+    this.unsub=this.nr.onPeers(()=>this.sync(),()=>{if(this.nr)this.fail('การเชื่อมต่อห้องขาดหาย');});
+    await this.publish(true);
+    if(host)this.lobby('รหัสห้องของคุณ',code,'บอกรหัสนี้กับเพื่อน ให้เพื่อนเปิดหน้านี้ เลือกด่านใดก็ได้ แล้วใส่รหัสกด “เข้าห้อง” · กำลังรอเพื่อน…');
+    else{this.lobby('กำลังเข้าห้อง…',code,'กำลังหาเจ้าของห้อง');setTimeout(()=>{if(this.nr&&!this.host&&!this.opp)this.lobby('ยังไม่พบห้องนี้',code,'ตรวจรหัสอีกครั้ง หรือรอให้เพื่อนสร้างห้องก่อน · กำลังรอ…');},7000);}
+    this.sync();},
+  publish(force){if(!this.nr||(G.mode!=='net'&&!force))return;
+    return this.nr.presence({qd:{host:this.host,stage:this.stage,gid:this.gid,opp:this.opp,elo:Elo.val,nick:Elo.name(),log:G.mode==='net'?G.log.slice():[]}}).catch(()=>{});},
+  me(){return this.nr.peers().find(p=>p.sameTab);},
+  note(q){if(!G.over||G.mode!=='net'){this.oppElo=Number.isFinite(q.elo)?Math.max(100,Math.min(4000,Math.round(q.elo))):800;}this.oppNick=typeof q.nick==='string'?q.nick.slice(0,16):'';},
+  sync(){if(!this.nr)return;const peers=this.nr.peers(),me=this.me();if(!me)return;
+    const data=p=>{const q=p&&p.presence&&p.presence.qd;return q&&typeof q==='object'?q:null;};
+    if(this.host){
+      let o=this.opp&&peers.find(p=>p.peer===this.opp);
+      if(this.opp&&!o){this.opp=null;if(G.mode==='net'&&!G.over){G.over=true;G.busy=true;this.lobby('เพื่อนออกจากห้อง',this.code,'รอเพื่อนเข้ามาใหม่ด้วยรหัสเดิม…');}this.publish(true);}
+      if(!this.opp){o=peers.find(p=>!p.isMe&&data(p)&&data(p).host===false);
+        if(o){this.opp=o.peer;this.note(data(o));this.gid++;Snd.play('join');startGame(G.S,{mode:'net',me:0});this.publish();}}
+      else if(o&&data(o)&&G.mode==='net'&&!G.over&&G.log.length===0)this.note(data(o));
+    }else{
+      const h=peers.find(p=>!p.isMe&&data(p)&&data(p).host===true),q=data(h);
+      if(!h){if(this.opp){this.opp=null;G.over=true;G.busy=true;this.lobby('เจ้าของห้องออกไปแล้ว',this.code,'รอเจ้าของห้องกลับมา หรือกดยกเลิก');}return;}
+      if(q.opp&&q.opp!==me.peer)return this.lobby('ห้องเต็ม',this.code,'ห้องนี้มีผู้เล่นครบ 2 คนแล้ว',false);
+      this.opp=h.peer;
+      if(q.opp===me.peer&&q.gid!==this.gid){const S=STAGES.find(s=>s.id===q.stage);if(!S)return;
+        this.gid=q.gid;this.stage=q.stage;this.note(q);Snd.play('join');startGame(S,{mode:'net',me:1});this.publish();}
+    }
+    this.pump();},
+  async pump(){if(this.pumping||!this.nr||G.mode!=='net'||G.over||G.busy||!this.opp)return;
+    const o=this.nr.peers().find(p=>p.peer===this.opp),q=o&&o.presence&&o.presence.qd;
+    if(!q||q.gid!==this.gid||!Array.isArray(q.log)||q.log.length<=G.log.length)return;
+    for(let i=0;i<G.log.length;i++)if(q.log[i]!==G.log[i])return;             // histories disagree: ignore
+    const e=q.log[G.log.length],them=G.me^1;if(!Number.isInteger(e))return;
+    this.pumping=true;
+    try{
+      if(e<0){if(G.waitQuiz!==them||(e!==-1-them&&e!==-3-them))return;
+        G.log.push(e);G.waitQuiz=-1;
+        if(e===-1-them){G.bonus=true;setTurnUI();}else{G.busy=true;await nextTurn(G.me);}
+      }else{const side=e&1,m=e>>1;
+        if(side!==them||G.turn!==them||G.waitQuiz>=0||!G.S.E.gen(G.board,them).includes(m))return;
+        await commit(m,them,true);}
+    }finally{this.pumping=false;}
+    this.pump();},
+  rematch(){if(!this.host||!this.opp)return;this.gid++;startGame(G.S,{mode:'net',me:0});this.publish();},
+  leave(){try{this.unsub&&this.unsub();}catch(e){}const nr=this.nr;this.nr=null;this.opp=null;this.code='';this.unsub=null;if(nr)nr.leave().catch(()=>{});}
+};
+
+/* ===================== MENUS + WIRING ===================== */
+function buildStages(){const box=$('stageList');box.innerHTML='';
+  STAGES.forEach(S=>{const b=document.createElement('button');b.className='bcard'+(S.locked?' lock':'');const n=S.id?(wins[S.id]||[]).length:0;
+    b.innerHTML=`<div class="ava" style="background:${S.color}">${S.sym}</div><div><div class="tagn">${S.num}</div><h3>${S.title}</h3><p>${S.sub}</p></div><div class="stars">${S.locked?'🔒':'★'.repeat(n)+'☆'.repeat(4-n)}</div>`;
+    if(!S.locked)b.onclick=()=>{Snd.init();Snd.play('click');openStage(S);};box.appendChild(b);});}
+function openStage(S){G.S=S;$('stTitle').innerHTML=`<span>${S.num}</span> ${S.title}`;$('stSub').textContent=S.sub;
+  const box=$('bossList');box.innerHTML='';const w=wins[S.id]||[];
+  S.bosses.forEach((X,i)=>{const b=document.createElement('button');b.className='bcard';const d=eloDelta(Elo.val,X.elo,1);
+    b.innerHTML=`<div class="ava">${face(X.face)}</div><div><h3>${X.name}${w.includes(i)?'<span class="won">ชนะแล้ว ✓</span>':''}</h3><p>${X.desc}</p></div><div class="elob">${X.elo}<small>ELO · ชนะ +${d}</small></div>`;
+    b.onclick=()=>{Snd.init();startGame(S,{mode:'ai',boss:i});};box.appendChild(b);});
+  show('modes');}
+function toMenu(){Net.leave();G.over=true;G.busy=true;snap();clearInterval(sayT);document.querySelectorAll('.modal').forEach(m=>m.classList.remove('on'));buildStages();
+  if($('game').classList.contains('on')&&G.S){G.mode='ai';openStage(G.S);}else show('menu');}
+function openHelp(){Snd.init();Snd.play('click');$('helpBody').innerHTML=G.S.help()+`<h4>โบนัสคำถาม ⚡</h4><p>กินหมากของอีกฝ่ายได้เมื่อไร จะมีคำถามฟิสิกส์ ตอบถูก = ได้เล่นต่ออีก 1 ตา</p>
+  <h4>รุก · รุกฆาต · ประเมินตาเดิน</h4><ul><li><b>CHECK (รุก)</b> ขึ้นเมื่อ${G.S.king}ของฝ่ายที่กำลังจะเดินถูกเล็งอยู่ ถ้าหนีไม่ได้เลยคือ <b>CHECKMATE</b> จบเกมทันที</li><li>ทุกตาของผู้เล่นจะได้ป้าย Brilliant / Great / Best / Excellent / Good / Inaccuracy / Mistake / Blunder และ % ความแม่นยำ</li><li>จุด <b style="color:var(--red)">!</b> สีแดงบนหมาก = ตัวนั้นกำลังจะถูกกินในตาถัดไป</li></ul>
+  <h4>ELO</h4><p>เริ่มที่ 800 ชนะบอตหรือเพื่อนออนไลน์ที่ ELO สูงกว่าได้แต้มมาก (สูงสุด +32) ชนะคนที่ต่ำกว่าได้น้อย แพ้ก็เสียตามสัดส่วนเดียวกัน โหมดเครื่องเดียวกันไม่คิด ELO</p>
+  <h4>เล่นกับคน</h4><ul><li><b>เครื่องเดียวกัน:</b> ผลัดกันเดินบนจอเดียว</li><li><b>ออนไลน์:</b> คนหนึ่งกด “สร้างห้อง” แล้วบอกรหัส 4 หลัก อีกคนเปิดหน้านี้แล้วใส่รหัส ทั้งคู่ต้องลงชื่อเข้าใช้และเปิดหน้านี้ได้</li></ul>`;$('mHelp').classList.add('on');}
+$('bHelp').onclick=openHelp;$('bHow2').onclick=openHelp;$('bBack').onclick=()=>{Snd.play('click');show('menu');};
+$('bBoard').onclick=openBoard;$('bBoard2').onclick=openBoard;
+$('nickSave').onclick=()=>{Elo.nick=$('nick').value.trim().slice(0,16);Elo.save();Elo.push();Snd.play('ok');renderBoard(null);Elo.top().then(renderBoard);};
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>{b.closest('.modal').classList.remove('on');Snd.play('click');});
-$('mHelp').addEventListener('pointerdown',e=>{if(e.target===$('mHelp'))$('mHelp').classList.remove('on');});
+for(const id of ['mHelp','mBoard'])$(id).addEventListener('pointerdown',e=>{if(e.target===$(id))$(id).classList.remove('on');});
 $('bSfx').onclick=()=>{Snd.init();Snd.sfx=!Snd.sfx;$('bSfx').classList.toggle('off',!Snd.sfx);$('bSfx').textContent=Snd.sfx?'🔊':'🔇';Snd.play('click');};
 $('bMus').onclick=()=>{Snd.mus=!Snd.mus;$('bMus').classList.toggle('off',!Snd.mus);Snd.init();if(Snd.mus)Snd.startMusic();else Snd.stopMusic();};
-$('bHome').onclick=()=>{Snd.play('click');G.over=true;snap();buildMenu();show('menu');};
-$('bMorph').onclick=()=>{if(G.busy||G.over||G.turn!==0||G.sel<0)return;playerMove(G.sel<<6|G.sel);};
-$('eMenu').onclick=()=>{$('mEnd').classList.remove('on');Snd.play('click');show('menu');};
-$('eAgain').onclick=()=>{$('mEnd').classList.remove('on');startGame(G.boss);};
-$('eNext').onclick=()=>{$('mEnd').classList.remove('on');startGame(G.boss+1);};
-addEventListener('resize',fxResize);
+$('bHome').onclick=()=>{Snd.play('click');toMenu();};
+$('bMorph').onclick=()=>{if(canAct()&&G.sel>=0&&G.S===UA)commit(G.sel<<6|G.sel,G.turn,false);};
+$('bLocal').onclick=()=>{Snd.init();startGame(G.S,{mode:'local'});};
+$('bCreate').onclick=()=>{Snd.init();Snd.play('click');Net.leave();Net.enter(String(1000+Math.floor(Math.random()*9000)),true);};
+$('bJoin').onclick=()=>{Snd.init();const c=$('joinCode').value.replace(/\D/g,'');if(c.length!==4){$('joinCode').focus();Snd.play('dud');return;}Snd.play('click');Net.leave();Net.enter(c,false);};
+$('joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')$('bJoin').click();});
+$('rCancel').onclick=()=>{Snd.play('click');$('mRoom').classList.remove('on');const inGame=$('game').classList.contains('on');Net.leave();if(inGame)toMenu();};
+$('eMenu').onclick=()=>{Snd.play('click');toMenu();};
+$('eAgain').onclick=()=>{if(G.mode==='net')Net.rematch();else startGame(G.S,{mode:G.mode,boss:G.boss});};
+$('eNext').onclick=()=>startGame(G.S,{mode:'ai',boss:G.boss+1});
+addEventListener('resize',()=>{fxResize();if(G.sel>=0&&!G.busy)select(G.sel);});
 
-/* ---------- keep an unfinished game across page updates ---------- */
+/* ---------- keep an unfinished bot game across page updates ---------- */
 let lastSnap={};
-function snap(){lastSnap=(G.over||!G.board)?{}:{board:G.board.slice(),boss:G.boss,moveNo:G.moveNo,lost:G.lost,turn:G.turn,stats:G.stats};}
-function boot(d){buildGrid();buildMenu();
-  if(d&&Array.isArray(d.board)&&d.board.length===49&&BOSSES[d.boss]){startGame(d.boss,d);if(d.turn===1){G.turn=1;setTurnUI();bossTurn();}}}
+function snap(){lastSnap=(G.over||!G.board||G.mode!=='ai')?{}:{stage:G.S.id,board:G.board.slice(),boss:G.boss,moveNo:G.moveNo,lost:G.lost,turn:G.turn,stats:G.stats};}
+function boot(d){Elo.load();buildStages();const S=d&&STAGES.find(s=>s.id&&s.id===d.stage);
+  if(S&&Array.isArray(d.board)&&d.board.length===49&&S.bosses[d.boss])startGame(S,{mode:'ai',boss:d.boss,saved:d});}
 try{window.claude?.hot?.snapshot(()=>lastSnap);}catch(e){}
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
 </script>
