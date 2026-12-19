@@ -304,6 +304,8 @@ svg text{font-family:'Prompt',sans-serif}
 .code{font-size:46px;font-weight:800;letter-spacing:12px;color:var(--green);margin:6px 0 2px;padding-left:12px}
 .spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--panel2);border-top-color:var(--green);animation:spin .9s linear infinite;margin:10px auto}
 .lb{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.acct{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;background:#1c1b19;border-radius:10px;padding:9px 11px;margin-top:8px;font-size:13px;color:#d8d5cd}
+.acct span{flex:1;min-width:180px}.acct .ic{color:var(--green)}
 .lbr{display:flex;align-items:center;gap:10px;background:#1c1b19;border-radius:9px;padding:6px 10px;font-size:14px;animation:fadeUp .3s ease both}
 .lbr.me{background:#3a4a2b;box-shadow:0 0 0 2px var(--green)}
 .lbr .rk{width:22px;text-align:center;font-weight:800;color:var(--mut)}
@@ -405,6 +407,7 @@ svg text{font-family:'Prompt',sans-serif}
   <h2><i data-ic="trophy"></i> ตารางอันดับ ELO</h2>
   <p>ชนะคู่แข่งที่ ELO สูงกว่าได้แต้มมาก ชนะคนที่ต่ำกว่าได้น้อย — แพ้ก็เสียแต้มตามสัดส่วนเดียวกัน</p>
   <div class="joinrow" style="margin-top:8px"><input class="inp" id="nick" maxlength="16" placeholder="ชื่อเล่นของคุณ" aria-label="ชื่อเล่นของคุณ"><button class="btn gray sm" id="nickSave">บันทึกชื่อ</button></div>
+  <div class="acct" id="acct" style="display:none"></div>
   <div class="lb" id="lbList"></div>
   <p class="note" id="lbNote"></p>
   <div class="row"><button class="btn" data-close>ปิด</button></div>
@@ -1232,6 +1235,47 @@ const STAGES=[UC,UB,UA];
 /* ===================== ELO + LEADERBOARD ===================== */
 /* Your rating lives in this browser. Where the page has its shared database, it is also written to
    elo/<your id> so everyone's leaderboard shows it. */
+/* Outside Claude the shared table lives in the hosting site's own Supabase project (its ../config.js), reached only
+   through two database functions: qd_submit (save my row) and qd_top (read the top 50). See SUPABASE.md. */
+const Cloud={p:null,
+  load(){return this.p||(this.p=new Promise(res=>{if(window.claude||!/^https?:$/.test(location.protocol))return res(null);
+    const done=()=>{const c=window.MA_CONFIG;res(c&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c.SUPABASE_URL||'')&&c.SUPABASE_ANON_KEY?c:null);};
+    if(window.MA_CONFIG)return done();const el=document.createElement('script');el.src='../config.js';el.onload=done;el.onerror=()=>res(null);document.head.appendChild(el);}));},
+  async rpc(fn,body){const c=await this.load();if(!c)return null;
+    const t=await Auth.token();
+    const r=await fetch(c.SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:c.SUPABASE_ANON_KEY,Authorization:'Bearer '+(t||c.SUPABASE_ANON_KEY),'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+    if(!r.ok)throw new Error('http '+r.status);return r.status===204?true:r.json().catch(()=>true);},
+  id(){let i=null;try{i=localStorage.getItem('qd-id');if(!i){i=crypto.randomUUID();localStorage.setItem('qd-id',i);}}catch(e){}return i;},
+  async submit(){const id=this.id();if(!id)return;try{await this.rpc('qd_submit',{p_id:id,p_nick:Elo.name(),p_elo:Elo.val,p_w:Elo.w,p_l:Elo.l});}catch(e){}},
+  async top(){try{const rows=await Promise.race([this.rpc('qd_top'),sleep(8000).then(()=>null)]);
+    return Array.isArray(rows)?rows.slice(0,50).filter(x=>x&&Number.isFinite(x.elo)):null;}catch(e){return null;}}};
+/* Optional Google account, through the same Supabase project's sign-in. The browser goes to Supabase, then Google, and
+   comes back with a session in the URL fragment. Signed in, the leaderboard row belongs to the account (not this browser),
+   so the same ELO follows the player to another device. */
+const Auth={s:null,fresh:false,err:'',
+  init(){try{this.s=JSON.parse(localStorage.getItem('qd-auth')||'null');}catch(e){}
+    if(this.s&&(typeof this.s.at!=='string'||!this.s.uid))this.s=null;
+    const h=new URLSearchParams(location.hash.slice(1));if(!h.get('access_token')&&!h.get('error_description'))return;
+    const at=h.get('access_token'),pl=at&&this.claims(at);
+    if(pl&&pl.sub){const md=pl.user_metadata||{};this.s={at,rt:h.get('refresh_token')||'',exp:+pl.exp||0,uid:pl.sub,name:String(md.full_name||md.name||'').slice(0,40)};this.save();this.fresh=true;}
+    else this.err=h.get('error_description')||'เข้าสู่ระบบไม่สำเร็จ';
+    try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}},
+  claims(t){try{return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))));}catch(e){return null;}},
+  save(){try{if(this.s)localStorage.setItem('qd-auth',JSON.stringify(this.s));else localStorage.removeItem('qd-auth');}catch(e){}},
+  async token(){const s=this.s;if(!s)return null;if(s.exp*1000-Date.now()>60000)return s.at;
+    const c=await Cloud.load();if(!c)return null;let r;
+    try{r=await fetch(c.SUPABASE_URL+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:c.SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.rt})});}catch(e){return null;}
+    const d=r.ok?await r.json().catch(()=>null):null,pl=d&&d.access_token&&this.claims(d.access_token);
+    if(!pl){this.s=null;this.save();return null;}                      // the session has ended: back to a guest
+    s.at=d.access_token;s.rt=d.refresh_token||s.rt;s.exp=+pl.exp||0;this.save();return s.at;},
+  async login(){const c=await Cloud.load();if(c)location.href=c.SUPABASE_URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname);},
+  logout(){this.s=null;this.save();},
+  // the account's saved rating wins over this browser's; a new account starts from what this browser has
+  async sync(){if(!this.s)return;let rows=null;try{rows=await Cloud.rpc('qd_me');}catch(e){return;}
+    if(!this.s||!Array.isArray(rows))return;const r=rows[0];
+    if(r&&Number.isFinite(r.elo)){Elo.val=Math.max(100,Math.round(r.elo));Elo.w=r.w|0;Elo.l=r.l|0;if(typeof r.nick==='string'&&r.nick)Elo.nick=r.nick.slice(0,16);Elo.save();}
+    else{if(!Elo.nick&&this.s.name){Elo.nick=this.s.name.slice(0,16);Elo.save();}Cloud.submit();}}
+};
 const Elo={val:800,nick:'',w:0,l:0,db:null,uid:null,tried:false,
   load(){try{const d=JSON.parse(localStorage.getItem('qd-elo')||'{}');if(d.val>0)this.val=d.val;this.nick=String(d.nick||'').slice(0,16);this.w=d.w|0;this.l=d.l|0;}catch(e){}this.show();},
   save(){try{localStorage.setItem('qd-elo',JSON.stringify({val:this.val,nick:this.nick,w:this.w,l:this.l}));}catch(e){}this.show();},
@@ -1241,19 +1285,26 @@ const Elo={val:800,nick:'',w:0,l:0,db:null,uid:null,tried:false,
   async connect(){if(this.tried)return;this.tried=true;const c=window.claude;if(!c||!c.use)return;
     try{const r=await Promise.race([Promise.all([c.use('db'),c.use('user')]),sleep(8000).then(()=>null)]);
       if(r&&r[0]&&r[1]){this.uid=await r[1].id();this.db=r[0];}}catch(e){}},
-  async push(){await this.connect();if(!this.db||!this.uid)return;
+  async push(){await this.connect();if(!this.db||!this.uid)return Cloud.submit();
     try{await this.db.doc('elo/'+this.uid).set({u:this.uid,nick:this.name(),elo:this.val,w:this.w,l:this.l});}catch(e){}},
-  async top(){await this.connect();if(!this.db)return null;
+  async top(){await this.connect();if(!this.db)return Cloud.top();
     try{const snap=await Promise.race([this.db.collection('elo').orderBy('elo','desc').limit(40).get(),sleep(7000).then(()=>null)]);
       if(!snap)return null;return snap.docs.map(d=>d.data()).filter(x=>x&&Number.isFinite(x.elo));}catch(e){return null;}}
 };
-async function openBoard(){Snd.init();Snd.play('click');$('nick').value=Elo.nick;$('mBoard').classList.add('on');renderBoard(null);$('lbNote').textContent='กำลังโหลดอันดับของผู้เล่นคนอื่น…';
+async function renderAcct(){const box=$('acct'),c=await Cloud.load();if(!c){box.style.display='none';return;}
+  box.style.display='';box.innerHTML='';const t=document.createElement('span'),b=document.createElement('button');b.className='btn sm gray';
+  if(Auth.s){t.innerHTML=ic('ok')+' ';t.append('บัญชี Google'+(Auth.s.name?': '+Auth.s.name:'')+' — ELO ผูกกับบัญชีนี้');b.textContent='ออกจากระบบ';
+    b.onclick=()=>{Snd.play('click');Auth.logout();renderAcct();};}
+  else{t.textContent=Auth.err?'เข้าสู่ระบบไม่สำเร็จ: '+Auth.err:'เข้าสู่ระบบเพื่อเก็บ ELO ไว้กับบัญชี เล่นต่อได้ทุกเครื่อง';b.innerHTML=ic('user')+' เข้าสู่ระบบด้วย Google';b.className='btn sm';
+    b.onclick=()=>{Snd.play('click');Auth.login();};}
+  box.append(t,b);}
+async function openBoard(){Snd.init();Snd.play('click');$('nick').value=Elo.nick;$('mBoard').classList.add('on');renderAcct();renderBoard(null);$('lbNote').textContent='กำลังโหลดอันดับของผู้เล่นคนอื่น…';
   const rows=await Elo.top();renderBoard(rows);
-  $('lbNote').textContent=rows?'ELO ของคุณจะถูกบันทึกขึ้นตารางเมื่อจบเกมกับบอตหรือเพื่อนออนไลน์':'ตอนนี้แสดงเฉพาะคุณกับนักฟิสิกส์ — ELO ของคุณเก็บไว้ในเครื่องนี้ ยังไม่มีตารางรวมของผู้เล่นคนอื่นในหน้านี้';}
+  $('lbNote').textContent=rows?'ELO ของคุณจะถูกบันทึกขึ้นตารางเมื่อจบเกมกับบอตหรือเพื่อนออนไลน์':'ตอนนี้แสดงเฉพาะคุณกับนักฟิสิกส์ — ELO ของคุณเก็บไว้ในเครื่องนี้ (ต่อกับตารางรวมไม่ได้ในตอนนี้)';}
 function renderBoard(rows){const list=[];
   for(const S of [UC,UB,UA])for(const X of S.bosses)list.push({bot:X,name:X.name,elo:X.elo,sub:'บอต · '+S.title});
   let mine=false;
-  (rows||[]).forEach(r=>{const me=Elo.uid&&r.u===Elo.uid;if(me)mine=true;list.push({name:me?Elo.name():String(r.nick||'ผู้เล่น').slice(0,16),elo:me?Elo.val:Math.round(r.elo),me,sub:`ชนะ ${r.w|0} · แพ้ ${r.l|0}`});});
+  (rows||[]).forEach(r=>{const acc=r.account===true,me=Elo.uid?r.u===Elo.uid:(!mine&&r.nick===Elo.name()&&Math.round(r.elo)===Elo.val);if(me)mine=true;list.push({name:me?Elo.name():String(r.nick||'ผู้เล่น').slice(0,16),elo:me?Elo.val:Math.round(r.elo),me,sub:`ชนะ ${r.w|0} · แพ้ ${r.l|0}`+(acc?' · บัญชี Google':'')});});
   if(!mine)list.push({name:Elo.name(),elo:Elo.val,me:true,sub:`ชนะ ${Elo.w} · แพ้ ${Elo.l}`});
   list.sort((a,b)=>b.elo-a.elo);
   $('lbList').innerHTML=list.map((r,i)=>`<div class="lbr${r.me?' me':''}" style="animation-delay:${i*30}ms"><span class="rk">${i+1}</span><span class="av">${r.bot?face(r.bot.face):ic('user')}</span><span class="nn">${esc(r.name)}${r.me?' (คุณ)':''}<small>${esc(r.sub)}</small></span><span class="ee">${r.elo}</span></div>`).join('');}
@@ -1603,7 +1654,7 @@ addEventListener('resize',()=>{fxResize();if(G.sel>=0&&!G.busy)select(G.sel);});
 /* ---------- keep an unfinished bot game across page updates ---------- */
 let lastSnap={};
 function snap(){lastSnap=(G.over||!G.board||G.mode!=='ai')?{}:{stage:G.S.id,board:G.board.slice(),boss:G.boss,moveNo:G.moveNo,lost:G.lost,turn:G.turn,stats:G.stats};}
-function boot(d){Elo.load();buildStages();const S=d&&STAGES.find(s=>s.id&&s.id===d.stage);
+function boot(d){Auth.init();Elo.load();if(Auth.s)Auth.sync().then(()=>{if(Auth.fresh)openBoard();});else if(Auth.err)setTimeout(openBoard,300);buildStages();const S=d&&STAGES.find(s=>s.id&&s.id===d.stage);
   if(S&&Array.isArray(d.board)&&d.board.length===49&&S.bosses[d.boss])startGame(S,{mode:'ai',boss:d.boss,saved:d});}
 try{window.claude?.hot?.snapshot(()=>lastSnap);}catch(e){}
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data??{});
