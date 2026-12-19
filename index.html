@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Quantum Duel — เกมกระดานฟิสิกส์อะตอม</title>
-<meta name="claude:search" content="Quantum Duel เกมกระดานวางแผน 1 ต่อ 1 สำหรับเรียนฟิสิกส์อะตอม แบ่งเป็นด่านตามเนื้อหา ได้แก่ ปรากฏการณ์โฟโตอิเล็กทริก และทวิภาวะของคลื่นและอนุภาค เลือกสู้กับบอตนักฟิสิกส์ระดับโลกที่มีค่า ELO ต่างกัน เล่นสองคนในเครื่องเดียว หรือสร้างห้องด้วยรหัสเพื่อเล่นกับเพื่อนออนไลน์ มีตารางอันดับ ELO แผงอินโฟกราฟิกอธิบายทุกตา การประเมินตาเดินแบบ brilliant ถึง blunder เอฟเฟกต์รุกและรุกฆาต และคำถามฟิสิกส์ภาษาไทย โทนเขียว-ครีมมินิมอลคล้ายเว็บหมากรุก A Thai physics strategy board game.">
+<meta name="claude:search" content="Quantum Duel เกมกระดานวางแผน 1 ต่อ 1 สำหรับเรียนฟิสิกส์อะตอม แบ่งเป็นด่านตามเนื้อหา ได้แก่ ปรากฏการณ์โฟโตอิเล็กทริก และทวิภาวะของคลื่นและอนุภาค มีสามด่านคือ พลังค์และอะตอมของโบร์ โฟโตอิเล็กทริก และทวิภาวะ เลือกสู้กับบอตนักฟิสิกส์ระดับโลกที่มีค่า ELO ต่างกัน เล่นสองคนในเครื่องเดียว หรือสร้างห้องด้วยรหัสเพื่อเล่นกับเพื่อนออนไลน์ มีตารางอันดับ ELO แผงอินโฟกราฟิกอธิบายทุกตา การประเมินตาเดินแบบ brilliant ถึง blunder เอฟเฟกต์รุกและรุกฆาต และคำถามฟิสิกส์ภาษาไทย โทนเขียว-ครีมมินิมอลคล้ายเว็บหมากรุก A Thai physics strategy board game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
@@ -208,6 +208,19 @@ header{display:flex;align-items:center;gap:8px;padding:4px 2px 8px}
 @keyframes hit{30%{scale:1.2;filter:brightness(1.9)}}
 .pc.b.kol .body{border-radius:50%;width:86%;height:86%;border:3.5px solid var(--green)}
 .pc.b.kol svg{width:70%;height:70%}
+/* --- stage C pieces: Bohr --- */
+.pc.c .body{width:76%;height:76%;border-radius:50%;border:3px solid var(--lc);transition:scale .25s,translate .25s,filter .35s,box-shadow .3s}
+.pc.c.s0 .body{box-shadow:0 3px 0 #b3b0a5,0 6px 9px rgba(0,0,0,.28),0 0 var(--gl) var(--lc),inset 0 0 10px color-mix(in srgb,var(--lc) 45%,transparent)}
+.pc.c.s1 .body{box-shadow:0 3px 0 #1e1d1b,0 6px 9px rgba(0,0,0,.3),0 0 var(--gl) var(--lc),inset 0 0 12px color-mix(in srgb,var(--lc) 55%,transparent)}
+.pc.c b{font-size:25cqw}.pc.c small{font-size:13cqw;font-weight:600;opacity:.75;margin-bottom:9cqw}
+.pc.c.l1{--lc:#9fb2c6;--gl:0px}.pc.c.l2{--lc:#5aa9e6;--gl:6px}.pc.c.l3{--lc:#f7c948;--gl:10px}.pc.c.l4{--lc:#ff7a59;--gl:14px}
+.pc.c.l3::before,.pc.c.l4::before{content:'';position:absolute;width:92%;height:92%;border-radius:50%;border:2px dashed var(--lc);opacity:.6;animation:spin 9s linear infinite;z-index:1}
+.pc.c.l4::before{animation-duration:4.5s}
+.pc.c.hit .body{animation:hit .45s ease}
+.pc.c.nuc{--lc:var(--green);--gl:0px}.pc.c.nuc .body{width:86%;height:86%;border-width:3.5px}.pc.c.nuc svg{width:74%;height:74%}
+.bar{flex-wrap:wrap}#actBarC{min-height:44px}
+.btn.emit{box-shadow:0 4px 0 #2b2927,inset 0 -3px 0 var(--pc)}.btn.emit .ic{color:var(--pc)}
+.btn.emit.on{background:var(--pc);color:#1c1b19;box-shadow:0 4px 0 #2b2927}.btn.emit.on .ic{color:#1c1b19}
 .pc.b.kol::before{content:'';position:absolute;width:86%;height:86%;border-radius:50%;border:2px solid var(--green);animation:rip 2.4s ease-out infinite;opacity:0}
 
 .bar{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:6px}
@@ -359,6 +372,7 @@ svg text{font-family:'Prompt',sans-serif}
           <div class="turn" id="turn"></div>
         </div>
         <div class="bar" id="actBar"><button class="btn sm" id="bMorph" disabled>แปลงร่าง</button></div>
+        <div class="bar" id="actBarC" style="display:none"></div>
       </div>
       <aside id="sidePanel">
         <div class="pcard"><h5><i></i>ตอนนี้เกิดอะไรขึ้น</h5><div id="live"></div></div>
@@ -500,6 +514,50 @@ const B=(()=>{
   function material(b,side){let s=0;for(let i=0;i<NSQ;i++){const v=b[i];if(v&&sideOf(v)===side&&(v&15)!==T_K)s+=VAL[v&15];}return s;}
   return {T_K,HF,INT,WF,VAL,mk,sideOf,typeOf,isLamp,isPlate,init,shot,gen,make,unmake,kd,ev,material,kingType:T_K,
     to:m=>(m>>6)&63,from:m=>m&63,capLike:(b,m)=>!!(m>>15)};
+})();
+
+/* ---------- stage C: Planck's quanta and the Bohr atom ---------- */
+const C=(()=>{
+  const NUC=8,EN=[0,-13.6,-3.4,-1.51,-.85],BIND=[0,13.6,3.4,1.51,.85],VAL=[0,3,3.5,4,4.5];
+  const BACK=[[0,1],[1,2],[2,3],[3,NUC],[4,3],[5,2],[6,1]],FRONT=[1,2,4,5];
+  const ph=(n,m)=>EN[n]-EN[m];                               // photon energy of the jump n -> m, in eV
+  const ionizes=(n,m,k)=>ph(n,m)>=BIND[k]-1e-9;              // can that photon free an electron sitting on level k?
+  const mk=(lvl,side)=>lvl|(side<<4),sideOf=v=>v>>4,typeOf=v=>v&15;
+  function init(){const b=new Array(NSQ).fill(0);
+    for(const [c,l] of BACK){b[42+c]=mk(l,0);b[6-c]=mk(l,1);}
+    for(const c of FRONT){b[35+c]=mk(1,0);b[13-c]=mk(1,1);}return b;}
+  function ray(b,sq,d){let r=((sq/7)|0)+DR[d],c=sq%7+DC[d];
+    while(r>=0&&r<7&&c>=0&&c<7){if(b[r*7+c])return r*7+c;r+=DR[d];c+=DC[d];}return -1;}
+  // what the photon n -> m does to the piece on sq: 2 ionizes it, 1 lifts it from m to n (resonance), 0 nothing
+  function effect(b,sq,n,m){const k=b[sq]&15;if(k===NUC)return 0;if(ionizes(n,m,k))return 2;return k===m?1:0;}
+  // move = from | to<<6 | kind<<12 | dir<<14 | newLevel<<17   kind: 0 step, 1 absorb (n+1), 2 emit a photon at "to"
+  function gen(b,side){const caps=[],quiet=[];
+    for(let sq=0;sq<NSQ;sq++){const v=b[sq];if(!v||(v>>4)!==side)continue;const t=v&15,R=t===NUC?1:t,r=(sq/7)|0,c=sq%7;
+      for(let d=0;d<8;d++){let rr=r,cc=c;
+        for(let k=0;k<R;k++){rr+=DR[d];cc+=DC[d];if(rr<0||rr>6||cc<0||cc>6)break;const q=rr*7+cc,x=b[q];
+          if(!x){quiet.push(sq|q<<6);continue;}
+          if((x>>4)!==side){if((x&15)===NUC)caps.unshift(sq|q<<6);else caps.push(sq|q<<6);}break;}}
+      if(t===NUC)continue;
+      if(t<4)quiet.push(sq|sq<<6|1<<12);
+      for(let m=1;m<t;m++)for(let d=0;d<8;d++){const q=ray(b,sq,d);if(q<0)continue;const e=effect(b,q,t,m),mv=sq|q<<6|2<<12|d<<14|m<<17;
+        if(e===2){if((b[q]>>4)!==side)caps.push(mv);}else if(e===1)quiet.push(mv);}
+    }return caps.concat(quiet);}
+  function make(b,m){const f=m&63,t=(m>>6)&63,kind=(m>>12)&3,p=b[f],u={f,t,kind,p,cap:[],res:-1,old:0};
+    if(kind===0){if(b[t])u.cap.push(t,b[t]);b[t]=p;b[f]=0;}
+    else if(kind===1)b[f]=p+1;
+    else{const n=p&15,ml=(m>>17)&7,e=effect(b,t,n,ml);b[f]=p-(n-ml);
+      if(e===2){u.cap.push(t,b[t]);b[t]=0;}else if(e===1){u.res=t;u.old=b[t];b[t]+=n-ml;}}
+    return u;}
+  function unmake(b,u){b[u.f]=u.p;if(u.kind===0)b[u.t]=0;if(u.res>=0)b[u.res]=u.old;
+    for(let i=0;i<u.cap.length;i+=2)b[u.cap[i]]=u.cap[i+1];}
+  function kd(u){for(let i=1;i<u.cap.length;i+=2)if((u.cap[i]&15)===NUC)return u.cap[i]>>4;return -1;}
+  function ev(b,side){let n0=-1,n1=-1;for(let i=0;i<NSQ;i++)if((b[i]&15)===NUC){if(b[i]>>4)n1=i;else n0=i;}
+    let s=0;for(let i=0;i<NSQ;i++){const v=b[i];if(!v||(v&15)===NUC)continue;const sd=v>>4,en=sd?n0:n1;
+      const d=Math.max(Math.abs(((i/7)|0)-((en/7)|0)),Math.abs(i%7-en%7));const x=VAL[v&15]+(7-d)*.12;s+=sd?x:-x;}
+    return side?s:-s;}
+  function material(b,side){let s=0;for(let i=0;i<NSQ;i++){const v=b[i];if(v&&(v>>4)===side&&(v&15)!==NUC)s+=VAL[v&15];}return s;}
+  return {NUC,EN,BIND,VAL,ph,ionizes,mk,sideOf,typeOf,init,ray,effect,gen,make,unmake,kd,ev,material,kingType:NUC,
+    to:m=>((m>>12)&3)===0?(m>>6)&63:m&63,from:m=>m&63,capLike:(b,m)=>{const k=(m>>12)&3;return k===0?!!b[(m>>6)&63]:k===2&&effect(b,(m>>6)&63,b[m&63]&15,(m>>17)&7)===2;}};
 })();
 
 /* ---------- search, shared by every stage ---------- */
@@ -681,6 +739,7 @@ const ICP={
   globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
   device:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
   back:'<path d="M15 5l-7 7 7 7"/>',
+  up:'<path d="M12 19V5M6 11l6-6 6 6"/>',
   ok:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
   no:'<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICP[n]||''}</svg>`;
@@ -741,7 +800,7 @@ function confetti(){const W=fxc.clientWidth,ps=[];const cols=['#81b64c','#f7c948
   fxAdd(2800,p=>{ps.forEach(q=>{const y=q[1]+p*q[3]*W*.5,x=q[0]+Math.sin(p*8+q[5])*20+q[2]*p*60;fxx.fillStyle=q[4];fxx.globalAlpha=1-p*p;fxx.fillRect(x,y,6,9);});});}
 
 /* bot strength by rating */
-const LV={800:{depth:1,time:500,noise:2.6},1000:{depth:2,time:600,noise:2.4},1200:{depth:2,time:700,noise:1.2},1400:{depth:3,time:1000,noise:1},1700:{depth:4,time:1500,noise:.3},2000:{depth:5,time:2200,noise:0}};
+const LV={800:{depth:2,time:500,noise:3.4},1000:{depth:2,time:600,noise:2.2},1200:{depth:2,time:700,noise:1.2},1400:{depth:3,time:1000,noise:1},1700:{depth:4,time:1500,noise:.3},2000:{depth:5,time:2200,noise:0}};
 
 /* ===================== STAGE A UI: DUALITY ===================== */
 const NUC_SVG='<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(30 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(-30 20 20)"/><ellipse cx="20" cy="20" rx="16" ry="6.5" transform="rotate(90 20 20)"/><circle cx="20" cy="20" r="3.6" fill="currentColor" stroke="none"/></svg>';
@@ -889,8 +948,8 @@ const UB={
      hi:'สิ่งที่หลุดออกมาจากโลหะคืออนุภาคเดียวกับที่ผมค้นพบ — อิเล็กตรอน',think:'กำลังวัดอัตราส่วน e/m',cap:['อิเล็กตรอนของผมไม่เคยพลาด','e/m ตรงเป๊ะ'],lost:['อืม อนุภาคตัวนั้นเร็วกว่าที่คิด','น่าสนใจมาก'],win:'ตามรอยอิเล็กตรอนให้ดี มันวิ่งได้แค่ KE ช่อง',lose:'คุณรู้จักอิเล็กตรอนดีกว่าคนที่ค้นพบมันเสียอีก'},
     {name:'โรเบิร์ต มิลลิแกน',short:'มิลลิแกน',elo:1400,desc:'ค.ศ. 1916 · วัดค่า h จากโฟโตอิเล็กทริกอย่างแม่นยำ',face:{bg:'#e58f4a',hair:'reced',hc:'#c9c5bd',bow:1,tie:'#2f4858'},
      hi:'ผมวัดศักย์หยุดยั้งมานับไม่ถ้วน ขอวัดฝีมือคุณหน่อย',think:'กำลังอ่านค่าจากโวลต์มิเตอร์',cap:['ตรงตามที่วัดได้เป๊ะ','eVs = KEmax'],lost:['ค่านี้คลาดเคลื่อนไปนิด','ขอปรับเครื่องมือก่อน'],win:'ข้อมูลไม่เคยโกหก',lose:'ผลการทดลองชี้ว่าคุณเก่งกว่าผม'},
-    {name:'มักซ์ พลังค์',short:'พลังค์',elo:1700,desc:'ค.ศ. 1900 · เสนอว่าพลังงานมาเป็นก้อน E = hf',face:{bg:'#7c8a99',hair:'bald',hc:'#d8d5cd',must:1,glasses:1,mc:'#b9b5ad'},
-     hi:'พลังงานมาเป็นก้อน ๆ ทีละ hf… ผมจะส่งให้คุณทีละก้อน',think:'E = hf',cap:['หนึ่งควอนตัม ส่งถึงแล้ว','ค่าคงตัวของผมทำงานดี'],lost:['อืม… แนวนั้นผมมองข้ามไป','น่าสนใจ'],win:'ความเข้มไม่ช่วยอะไรถ้าความถี่ไม่ถึง',lose:'คุณใช้ควอนตัมได้ดีกว่าคนที่คิดมันขึ้นมาเสียอีก'},
+    {name:'โอเวน ริชาร์ดสัน',short:'ริชาร์ดสัน',elo:1700,desc:'ค.ศ. 1912 · ทดลองยืนยันสมการโฟโตอิเล็กทริกของไอน์สไตน์',face:{bg:'#7c8a99',hair:'reced',hc:'#6b5a48',must:1,glasses:1},
+     hi:'ผมวัดอิเล็กตรอนที่หลุดจากโลหะมาทั้งชีวิต ทั้งด้วยแสงและความร้อน',think:'กำลังวัดพลังงานของอิเล็กตรอน',cap:['พลังงานตรงตามสมการเป๊ะ','อิเล็กตรอนหลุดตามนัด'],lost:['อืม… ค่านั้นผมไม่ได้วัดไว้','ฟังก์ชันงานของผมสูงไปหน่อย'],win:'ความเข้มไม่ช่วยอะไรถ้าความถี่ไม่ถึง',lose:'ผลการทดลองชัดเจน — คุณเหนือกว่า'},
     {name:'อัลเบิร์ต ไอน์สไตน์',short:'ไอน์สไตน์',elo:2000,desc:'ค.ศ. 1905 · อธิบายโฟโตอิเล็กทริกด้วยโฟตอน (โนเบล 1921)',face:{bg:'#c9453a',hair:'wild',hc:'#eceae4',must:1,mc:'#a9a6a0',suit:'#4a4038'},
      hi:'แสงคืออนุภาค โฟตอนหนึ่งตัวต่ออิเล็กตรอนหนึ่งตัว… มาดูกันว่าคุณเล็งแม่นแค่ไหน',think:'KE = hf − W',cap:['โฟตอนหนึ่งตัว อิเล็กตรอนหนึ่งตัว','ง่ายเหมือนสมการของผม'],lost:['ฮ่า ๆ เฉียบมาก','จินตนาการของคุณไม่เลว'],win:'กลับไปทบทวนสมการโฟโตอิเล็กทริกมาใหม่นะ',lose:'ยอดเยี่ยม! จินตนาการสำคัญกว่าความรู้จริง ๆ'}],
   quiz:[
@@ -1035,9 +1094,140 @@ const UB={
   describe(m,v){return (m>>15)?'ฉายแสงแล้ว!':`${this.P[v&15].short}ขยับไป ${sqName((m>>6)&63)}`;},
   winText:'โฟโตอิเล็กตรอนวิ่งถึงขั้วรับของอีกฝ่าย กระแสไหลครบวงจร',tip:'เครื่องหมาย ! สีแดงบอกว่าหมากนั้นอยู่ในแนวยิง และอย่าวางแผ่น W ต่ำไว้ชี้เข้าหาขั้วรับของเรา'
 };
-const STAGES=[
-  {locked:true,num:'ด่าน 1',title:'สมมติฐานของพลังค์และทฤษฎีอะตอมของโบร์',sub:'เร็ว ๆ นี้',sym:'n',color:'#55524e'},
-  UB,UA];
+/* ===================== STAGE C UI: PLANCK + BOHR ===================== */
+const LC=['','#9fb2c6','#5aa9e6','#f7c948','#ff7a59'];                                   // colour of each energy level
+const PCOL={21:'#b57bff',31:'#a66bff',41:'#8f5cff',32:'#ff5a4d',42:'#4fd6e8',43:'#c0564a'};   // colour of each spectral line
+const LAM={21:'121.6 nm',31:'102.6 nm',41:'97.3 nm',32:'656.3 nm',42:'486.1 nm',43:'1875 nm'};
+const SER=['','ไลแมน · อัลตราไวโอเลต','บัลเมอร์ · แสงที่มองเห็น','พาสเชน · อินฟราเรด'];
+const eV=x=>(Math.round(x*100)/100)+' eV';
+const UC={
+  id:'bohr',E:C,num:'ด่าน 1',title:'สมมติฐานของพลังค์และทฤษฎีอะตอมของโบร์',sub:'ไต่ระดับพลังงาน ปล่อยโฟตอนเป็นก้อน ๆ แล้วพิชิตนิวเคลียสของอีกฝ่าย',sym:'n',color:'#e58f4a',king:'นิวเคลียส',aimM:0,
+  bosses:[
+    {name:'โยฮันน์ บัลเมอร์',short:'บัลเมอร์',elo:800,desc:'ค.ศ. 1885 · พบสูตรของเส้นสเปกตรัมไฮโดรเจนในช่วงแสงที่มองเห็น',face:{bg:'#5c9dff',hair:'bald',hc:'#e6e3dc',beard:1,must:1,glasses:1},
+     hi:'ผมเป็นครูคณิตศาสตร์ที่ชอบหาสูตรจากเส้นสี 4 เส้น มาดูกันว่าคุณหาแบบแผนของผมเจอไหม',think:'กำลังนับเส้นสเปกตรัม',cap:['เส้นสีแดง 656 นาโนเมตร ตรงเป้า!','ลงตัวตามสูตรพอดี'],lost:['โอ๊ะ เส้นนั้นหายไปจากสเปกตรัม','สูตรผมไม่ได้บอกเรื่องนี้ไว้'],win:'ลองดูตารางเส้นสเปกตรัมข้าง ๆ อีกทีนะ',lose:'คุณอ่านสเปกตรัมเก่งกว่าผมแล้ว!'},
+    {name:'โยฮันเนส ริดเบิร์ก',short:'ริดเบิร์ก',elo:1000,desc:'ค.ศ. 1888 · สูตรทั่วไปของเส้นสเปกตรัมไฮโดรเจนทุกอนุกรม',face:{bg:'#3fb0a3',hair:'slick',hc:'#4a3b30',must:1,glasses:1},
+     hi:'1/λ = R(1/m² − 1/n²) ใช้ได้กับทุกเส้น… และทุกตาเดินของผม',think:'กำลังแทนค่า n กับ m',cap:['ค่าคงตัวของผมไม่เคยพลาด','ตรงตามสูตรทุกหลัก'],lost:['หืม ผมแทนค่าผิดหรือเปล่า','n ตัวนั้นผมไม่ได้คิดไว้'],win:'จำไว้ ยิ่งกระโดดไกล โฟตอนยิ่งพลังงานสูง',lose:'สูตรของผมอธิบายคุณไม่ได้เลย เก่งมาก'},
+    {name:'เออร์เนสต์ รัทเทอร์ฟอร์ด',short:'รัทเทอร์ฟอร์ด',elo:1200,desc:'ค.ศ. 1911 · ค้นพบนิวเคลียสจากการยิงอนุภาคแอลฟา',face:{bg:'#d9a441',hair:'short',hc:'#7a756c',must:1,mc:'#7a756c'},
+     hi:'ผมยิงแอลฟาใส่แผ่นทองคำแล้วเจอนิวเคลียส วันนี้ผมจะเล็งนิวเคลียสของคุณ',think:'กำลังเล็งไปที่นิวเคลียส',cap:['กระเด็นกลับมาเหมือนแอลฟาเลย','เจอแล้ว ตรงกลางพอดี'],lost:['เหมือนยิงกระสุนใส่กระดาษแล้วเด้งกลับ!','อะตอมของผมเริ่มไม่เสถียร'],win:'ปกป้องนิวเคลียสให้ดี มันคือทุกอย่างของอะตอม',lose:'ลูกศิษย์ผมชื่อโบร์ก็เก่งแบบคุณนี่แหละ'},
+    {name:'เจมส์ ฟรังค์',short:'ฟรังค์',elo:1400,desc:'ค.ศ. 1914 · การทดลองฟรังค์–เฮิรตซ์ ยืนยันว่าอะตอมมีระดับพลังงานเป็นขั้น',face:{bg:'#f0a04b',hair:'reced',hc:'#4a3b30'},
+     hi:'อะตอมปรอทของผมรับพลังงานได้ทีละ 4.9 eV เท่านั้น ไม่ขาดไม่เกิน คุณล่ะรับได้แค่ไหน',think:'กำลังเพิ่มความต่างศักย์',cap:['พลังงานพอดีเป๊ะ จึงถูกดูดกลืน','กระแสตกวูบเลย'],lost:['พลังงานไม่ตรงระดับ ผมรับไม่ได้','ต้องปรับศักย์ใหม่'],win:'พลังงานต้องตรงระดับพอดี ไม่อย่างนั้นอะตอมไม่รับ',lose:'การทดลองของคุณชัดเจนกว่าของผมอีก'},
+    {name:'มักซ์ พลังค์',short:'พลังค์',elo:1700,desc:'ค.ศ. 1900 · เสนอว่าพลังงานมาเป็นก้อน E = hf',face:{bg:'#7c8a99',hair:'bald',hc:'#d8d5cd',must:1,glasses:1,mc:'#b9b5ad'},
+     hi:'พลังงานมาเป็นก้อน ๆ ทีละ hf… ผมจะส่งให้คุณทีละก้อน',think:'E = nhf',cap:['หนึ่งควอนตัม ส่งถึงแล้ว','ค่าคงตัวของผมทำงานดี'],lost:['อืม… แนวนั้นผมมองข้ามไป','น่าสนใจ'],win:'ธรรมชาติไม่แบ่งพลังงานเล็กกว่าหนึ่งควอนตัม จำไว้',lose:'คุณใช้ควอนตัมได้ดีกว่าคนที่คิดมันขึ้นมาเสียอีก'},
+    {name:'นีลส์ โบร์',short:'โบร์',elo:2000,desc:'ค.ศ. 1913 · แบบจำลองอะตอมที่มีวงโคจรและระดับพลังงานเป็นขั้น',face:{bg:'#c9453a',hair:'slick',hc:'#2e2622',suit:'#33302c',bow:1,tie:'#2f4858'},
+     hi:'อิเล็กตรอนของผมอยู่ได้เฉพาะวงโคจรที่อนุญาต และทุกวงผมคำนวณไว้หมดแล้ว',think:'กำลังคำนวณระดับพลังงาน',cap:['กระโดดลงมาพอดี ปล่อยโฟตอนหนึ่งตัว','สถานะนิ่งของผมมั่นคงมาก'],lost:['อิเล็กตรอนตัวนั้นหลุดวงโคจรไปแล้ว','อืม เป็นการกระโดดที่ผมคาดไม่ถึง'],win:'กลับไปทบทวน Eₙ = −13.6/n² มาใหม่นะ',lose:'ใครที่ไม่ตกใจกับฝีมือคุณ แปลว่ายังไม่เข้าใจมัน ยอดเยี่ยม!'}],
+  quiz:[
+   {q:'ตามสมมติฐานของพลังค์ พลังงานของแสงความถี่ f หนึ่งควอนตัมมีค่าเท่าใด',o:['E = hf','E = h/f','E = mc²','E = hf²'],a:0,e:'พลังค์เสนอว่าพลังงานถูกปล่อยและดูดกลืนเป็นก้อน ๆ ก้อนละ hf โดย h ≈ 6.63×10⁻³⁴ J·s'},
+   {q:'ข้อใดคือใจความของสมมติฐานของพลังค์',o:['พลังงานมีค่าต่อเนื่องได้ทุกค่า','พลังงานมีได้เฉพาะค่าที่เป็นจำนวนเต็มเท่าของ hf','แสงเป็นคลื่นเท่านั้น','อะตอมแบ่งแยกไม่ได้'],a:1,e:'E = nhf เมื่อ n = 1, 2, 3, … พลังงานจึงไม่ต่อเนื่อง (ควอนไทซ์)'},
+   {q:'พลังค์เสนอสมมติฐานควอนตัมเพื่ออธิบายปรากฏการณ์ใด',o:['การแผ่รังสีของวัตถุดำ','การเลี้ยวเบนของอิเล็กตรอน','การกระเจิงของแอลฟา','กัมมันตภาพรังสี'],a:0,e:'ทฤษฎีเดิมทำนายสเปกตรัมของวัตถุดำผิดในช่วงความถี่สูง พลังค์แก้ได้ด้วยการให้พลังงานเป็นก้อน'},
+   {q:'ในแบบจำลองของโบร์ พลังงานของอิเล็กตรอนในอะตอมไฮโดรเจนที่ระดับ n คือข้อใด',o:['Eₙ = −13.6 n² eV','Eₙ = −13.6/n eV','Eₙ = −13.6/n² eV','Eₙ = 13.6 n eV'],a:2,e:'Eₙ = −13.6/n² eV เครื่องหมายลบแปลว่าอิเล็กตรอนถูกยึดไว้กับนิวเคลียส'},
+   {q:'รัศมีวงโคจรของอิเล็กตรอนในอะตอมไฮโดรเจนตามทฤษฎีของโบร์แปรผันตามข้อใด',o:['n','n²','1/n','1/n²'],a:1,e:'rₙ = n²a₀ โดย a₀ ≈ 0.053 nm คือรัศมีโบร์'},
+   {q:'อิเล็กตรอนในไฮโดรเจนกระโดดจาก n = 3 ลงมา n = 2 จะปล่อยโฟตอนพลังงานเท่าใด',o:['1.89 eV','3.40 eV','10.2 eV','12.09 eV'],a:0,e:'ΔE = E₃ − E₂ = (−1.51) − (−3.40) = 1.89 eV เป็นเส้นสีแดงของอนุกรมบัลเมอร์'},
+   {q:'พลังงานไอออไนเซชันของอะตอมไฮโดรเจนในสถานะพื้นมีค่าเท่าใด',o:['3.4 eV','10.2 eV','13.6 eV','1.51 eV'],a:2,e:'ต้องให้พลังงานอย่างน้อย 13.6 eV จึงจะดึงอิเล็กตรอนจาก n = 1 ออกไปถึง n = ∞ ได้'},
+   {q:'อนุกรมบัลเมอร์เกิดจากอิเล็กตรอนกระโดดจากระดับสูงลงมาที่ระดับใด',o:['n = 1','n = 2','n = 3','n = 4'],a:1,e:'ลงมา n = 1 คืออนุกรมไลแมน (UV) · n = 2 คือบัลเมอร์ (แสงที่มองเห็น) · n = 3 คือพาสเชน (อินฟราเรด)'},
+   {q:'ตามสมมติฐานของโบร์ โมเมนตัมเชิงมุมของอิเล็กตรอนในวงโคจรที่ n มีค่าเท่าใด',o:['L = nh','L = nh/2π','L = h/n','L = 2πnh'],a:1,e:'mvr = nh/2π = nℏ โมเมนตัมเชิงมุมมีได้เฉพาะบางค่า วงโคจรจึงมีได้เฉพาะบางวง'},
+   {q:'ทำไมอะตอมไฮโดรเจนจึงให้สเปกตรัมเป็นเส้น ๆ ไม่ต่อเนื่อง',o:['เพราะอิเล็กตรอนเคลื่อนที่เร็วมาก','เพราะระดับพลังงานของอะตอมมีค่าเป็นขั้น ๆ','เพราะนิวเคลียสมีประจุบวก','เพราะแสงเดินทางเป็นเส้นตรง'],a:1,e:'โฟตอนที่ปล่อยออกมามีพลังงานเท่ากับผลต่างของระดับพลังงาน hf = Eᵢ − E_f จึงมีได้เฉพาะบางความถี่'},
+   {q:'อะตอมไฮโดรเจนในสถานะพื้นจะดูดกลืนโฟตอนพลังงานใดได้',o:['5.0 eV','8.0 eV','10.2 eV','11.0 eV'],a:2,e:'ต้องตรงกับผลต่างระดับพลังงานพอดี: 10.2 eV พาไป n = 2 ส่วนค่าอื่นไม่ตรงระดับใดจึงไม่ถูกดูดกลืน'},
+   {q:'เมื่ออิเล็กตรอนกระโดดจากระดับพลังงานสูงลงสู่ระดับต่ำ จะเกิดอะไรขึ้น',o:['ดูดกลืนโฟตอน','ปล่อยโฟตอน','นิวเคลียสแตกตัว','ไม่มีอะไรเกิดขึ้น'],a:1,e:'พลังงานที่ลดลงถูกปล่อยออกมาเป็นโฟตอนหนึ่งตัว hf = E_สูง − E_ต่ำ'},
+   {q:'แบบจำลองอะตอมของรัทเทอร์ฟอร์ดมีปัญหาตามทฤษฎีแม่เหล็กไฟฟ้าเดิมอย่างไร',o:['อิเล็กตรอนจะแผ่รังสีจนตกลงสู่นิวเคลียส','นิวเคลียสจะระเบิด','อะตอมจะไม่มีมวล','อิเล็กตรอนจะหยุดนิ่ง'],a:0,e:'ประจุที่เคลื่อนที่เป็นวงกลมมีความเร่งจึงควรแผ่รังสีและเสียพลังงาน โบร์แก้ด้วย “สถานะนิ่ง” ที่ไม่แผ่รังสี'},
+   {q:'ในไฮโดรเจน การกระโดดคู่ใดปล่อยโฟตอนที่มีความยาวคลื่นสั้นที่สุด',o:['4 → 3','3 → 2','2 → 1','4 → 1'],a:3,e:'พลังงานมากสุด = ความยาวคลื่นสั้นสุด: 4 → 1 ให้ 12.75 eV (97.3 nm)'},
+   {q:'อิเล็กตรอนของไฮโดรเจนอยู่ที่ n = 2 ต้องใช้พลังงานอย่างน้อยเท่าใดจึงจะหลุดเป็นอิสระ',o:['13.6 eV','10.2 eV','3.4 eV','1.89 eV'],a:2,e:'พลังงานยึดเหนี่ยวที่ n = 2 คือ 13.6/2² = 3.4 eV ยิ่งระดับสูง ยิ่งหลุดง่าย'},
+   {q:'การทดลองของฟรังค์และเฮิรตซ์ยืนยันเรื่องใด',o:['แสงเป็นคลื่น','อะตอมมีระดับพลังงานเป็นขั้น ๆ','อิเล็กตรอนมีมวล','นิวเคลียสมีนิวตรอน'],a:1,e:'อิเล็กตรอนที่ชนอะตอมปรอทเสียพลังงานได้ครั้งละ 4.9 eV เท่านั้น แสดงว่าอะตอมรับพลังงานได้เฉพาะบางค่า'}],
+  chip(v){return (v&15)===C.NUC?'+':'n'+(v&15);},
+  pieceHTML(v){const t=v&15,s=v>>4;
+    if(t===C.NUC)return `<div class="pc c s${s} nuc"><div class="body">${NUC_SVG}</div></div>`;
+    return `<div class="pc c s${s} l${t}"><div class="body"><b>n=${t}</b><small>e⁻</small><span class="pips">${'<i></i>'.repeat(t)}</span></div></div>`;},
+  help(){return `<h2>${ic('book')} วิธีเล่น — พลังค์และอะตอมของโบร์</h2>
+  <p><b>เป้าหมาย:</b> ให้อิเล็กตรอนของเราพุ่งชน <b>นิวเคลียส</b> ของอีกฝ่าย</p>
+  <h4>หมากคืออิเล็กตรอนที่อยู่บนระดับพลังงาน n = 1 ถึง 4</h4><ul>
+    <li><b>ยิ่ง n สูง วงโคจรยิ่งใหญ่:</b> อิเล็กตรอนระดับ n เดินเป็นเส้นตรงได้ไกล n ช่อง (ข้ามหมากไม่ได้) และกินด้วยการเดินทับ</li>
+    <li><b>ยิ่ง n สูง ยิ่งหลุดง่าย:</b> พลังงานยึดเหนี่ยว = 13.6/n² eV — n = 1 ต้องใช้ถึง 13.6 eV ส่วน n = 4 ใช้แค่ 0.85 eV</li></ul>
+  <h4>ในหนึ่งตา เลือกทำ 1 อย่าง</h4><ul>
+    <li><b>เดิน</b> ตามระยะของระดับพลังงาน</li>
+    <li><b>กระตุ้น</b> ดูดกลืนพลังงานขึ้นไป 1 ระดับ (อยู่กับที่)</li>
+    <li><b>ปล่อยโฟตอน</b> กระโดดลงระดับที่ต่ำกว่า แล้วยิงโฟตอนพลังงาน ΔE = E<sub>สูง</sub> − E<sub>ต่ำ</sub> เป็นเส้นตรงไปยังหมากตัวแรกในแนว</li></ul>
+  <h4>โฟตอนทำอะไรกับเป้า</h4><ul>
+    <li><b>ไอออไนซ์:</b> ถ้าพลังงานโฟตอน ≥ พลังงานยึดเหนี่ยวของเป้า อิเล็กตรอนตัวนั้นหลุดออกจากกระดาน</li>
+    <li><b>ดูดกลืนพอดีระดับ:</b> โฟตอนจากการกระโดด a → b จะถูกดูดกลืนโดยอิเล็กตรอนที่อยู่ระดับ b พอดี แล้วยกมันขึ้นไประดับ a (ใช้กับพวกเดียวกันเพื่อเร่งระดับ หรือใช้กับศัตรูให้มันหลุดง่ายขึ้น)</li>
+    <li><b>ไม่ตรงระดับ = ไม่เกิดอะไร:</b> อะตอมรับพลังงานได้เฉพาะค่าที่ตรงระดับเท่านั้น นี่คือหัวใจของควอนตัม</li>
+    <li>อิเล็กตรอน n = 1 ไม่มีโฟตอนใดในเกมไอออไนซ์ได้ ต้องเดินชนเท่านั้น · นิวเคลียสไม่ได้รับผลจากโฟตอน</li></ul>
+  <p class="note">ย่อให้เล่นง่าย: ใช้ระดับพลังงานของไฮโดรเจนกับทุกหมาก ให้โฟตอนพุ่งทิศที่เราเลือก และโฟตอนที่ไม่ถูกดูดกลืนถือว่ากระเจิงหายไป</p>`;},
+  refTitle:'เส้นสเปกตรัมของไฮโดรเจน: hf = Eₙ − Eₘ',
+  ref(){let h='<table class="mx"><tr><th>กระโดด</th><th>โฟตอน</th><th>λ</th><th>ไอออไนซ์ได้</th><th>ยกระดับ</th></tr>';
+    for(const [n,m] of [[2,1],[3,1],[4,1],[3,2],[4,2],[4,3]]){const ks=[1,2,3,4].filter(k=>C.ionizes(n,m,k));
+      h+=`<tr><th class="l"><u style="background:${PCOL[n*10+m]}"></u>${n} → ${m}</th><td data-j="${n*10+m}" class="ok">${eV(C.ph(n,m))}</td><td data-j="${n*10+m}" style="font-weight:500;font-size:11px">${LAM[n*10+m]}</td><td data-j="${n*10+m}" class="${ks.length?'':'no'}" style="font-size:11.5px">${ks.length?'n ≥ '+ks[0]:'✕'}</td><td data-j="${n*10+m}" style="font-size:11.5px;font-weight:600">${m} → ${n}</td></tr>`;}
+    return h+`</table><table class="mx" style="margin-top:6px"><tr><th>ระดับ</th>${[1,2,3,4].map(k=>`<th><u style="background:${LC[k]}"></u>n = ${k}</th>`).join('')}</tr>
+      <tr><th class="l">Eₙ (eV)</th>${[1,2,3,4].map(k=>`<td data-k="${k}">${C.EN[k]}</td>`).join('')}</tr>
+      <tr><th class="l">เดินได้ (ช่อง)</th>${[1,2,3,4].map(k=>`<td data-k="${k}" class="ok">${k}</td>`).join('')}</tr></table>
+      <p class="note">ไลแมน (ลง n=1) อยู่ในช่วง UV · บัลเมอร์ (ลง n=2) มองเห็นได้ · พาสเชน (ลง n=3) เป็นอินฟราเรด</p>`;},
+  hl(j,k){document.querySelectorAll('.mx td').forEach(td=>{td.classList.toggle('cur',!!j&&+td.dataset.j===j);td.classList.toggle('hl',!!k&&+td.dataset.k===k);});},
+  // energy-level diagram: a jump between hi and lo. kind: 'emit' | 'absorb' | 'levels'
+  dia(hi,lo,kind){const Y=[0,130,84,57,40],col=PCOL[hi*10+lo]||'#f7c948';let s='<svg class="dia" viewBox="0 0 320 156" role="img" aria-label="แผนภาพระดับพลังงาน">';
+    s+=`<line x1="52" y1="16" x2="200" y2="16" stroke="#77736c" stroke-dasharray="4 4"/><text x="46" y="19" text-anchor="end" font-size="9" fill="#8d8a84">n = ∞</text><text x="206" y="19" font-size="9" fill="#8d8a84">0 eV · หลุดเป็นอิสระ</text>`;
+    for(let k=1;k<=4;k++){const on=k===hi||k===lo;s+=`<line x1="52" y1="${Y[k]}" x2="200" y2="${Y[k]}" stroke="${LC[k]}" stroke-width="${on?3:1.6}" opacity="${on||kind==='levels'?1:.45}"/><text x="46" y="${Y[k]+3}" text-anchor="end" font-size="10" font-weight="${on?800:500}" fill="${LC[k]}">n = ${k}</text><text x="206" y="${Y[k]+3}" font-size="9.5" fill="#b4b1aa">${C.EN[k]} eV</text>`;}
+    if(kind==='levels')return s+`<text x="160" y="152" text-anchor="middle" font-size="9.5" fill="#8d8a84">ระดับพลังงานของอะตอมไฮโดรเจน Eₙ = −13.6/n² eV</text></svg>`;
+    const up=kind==='absorb',y1=up?Y[lo]:Y[hi],y2=up?Y[hi]:Y[lo],x=104,dir=up?-1:1,mid=(Y[hi]+Y[lo])/2;
+    s+=`<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2-dir*7}" stroke="${col}" stroke-width="3"/><path d="M${x-6},${y2-dir*8} L${x+6},${y2-dir*8} L${x},${y2} z" fill="${col}"/>`;
+    s+=`<circle cx="${x}" cy="${y2}" r="9" fill="#58c7ff" opacity=".3" class="glow"/><circle cx="${x}" cy="${y2}" r="5" fill="#58c7ff"/>`;
+    s+=up?`<path class="wv" d="${wavy(120,186,mid,5,13)}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round" transform="rotate(180 153 ${mid})"/><path d="M121,${mid-4} l-7,4 7,4z" fill="${col}"/>`
+        :`<path class="wv" d="${wavy(116,182,mid,5,13)}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linecap="round"/><path d="M181,${mid-4} l7,4 -7,4z" fill="${col}"/>`;
+    return s+`<text x="160" y="152" text-anchor="middle" font-size="10" font-weight="600" fill="${col}">${up?'ดูดกลืน':'ปล่อย'}โฟตอน hf = ${eV(C.ph(hi,lo))}</text></svg>`;},
+  liveStart(){setLive(`<p class="ttl">เริ่มเกม</p><p>แตะอิเล็กตรอนของคุณ แล้วเลือก <b>เดิน</b> · <b>กระตุ้น</b> · หรือ <b>ปล่อยโฟตอน</b> จากปุ่มใต้กระดาน</p>${this.dia(0,0,'levels')}<div class="eq">E = hf &nbsp;·&nbsp; E<sub>n</sub> = −13.6 / n² eV</div><p>พลังค์: พลังงานมาเป็นก้อน ๆ · โบร์: อิเล็กตรอนอยู่ได้เฉพาะบางระดับ และกระโดดข้ามระดับด้วยการรับหรือปล่อยโฟตอนหนึ่งตัว</p>`);},
+  showPiece(v){this.aimM=0;$('actBarC').innerHTML='';
+    if(!v){setPiece('<p>แตะหมากตัวใดก็ได้บนกระดาน เพื่อดูว่ามันคืออะไร ทำอะไรได้ และสื่อถึงอะไรในฟิสิกส์</p>');this.hl(0,0);return;}
+    const t=v&15;let h=`<div class="phead"><div class="demo">${this.pieceHTML(v)}</div><div><p class="ttl">${t===C.NUC?'นิวเคลียส':'อิเล็กตรอน ระดับ n = '+t}</p><span class="tag">${t===C.NUC?'เป้าหมายหลัก':t===1?'สถานะพื้น':'สถานะกระตุ้น'}</span></div></div>`;
+    if(t===C.NUC)h+=`<p class="sec">ทำอะไรได้</p><ul><li>เดิน 1 ช่อง และชนอิเล็กตรอนที่อยู่ติดกันได้</li><li>โฟตอนทำอะไรไม่ได้ แต่ถ้าถูกอิเล็กตรอนชน = แพ้</li></ul><p class="sec">สื่อถึงอะไร</p><p>รัทเทอร์ฟอร์ดพบว่ามวลและประจุบวกของอะตอมรวมอยู่ที่นิวเคลียสเล็ก ๆ ตรงกลาง โบร์ต่อยอดว่าอิเล็กตรอนโคจรรอบนิวเคลียสได้เฉพาะบางวง</p>`;
+    else h+=`<div class="stat"><div><b style="color:${LC[t]}">${C.EN[t]} eV</b>พลังงาน Eₙ</div><div><b>${t*t} a₀</b>รัศมีวงโคจร n²a₀</div><div><b>${C.BIND[t]} eV</b>พลังงานยึดเหนี่ยว</div></div>
+      <p class="sec">ทำอะไรได้</p><ul><li>เดินเป็นเส้นตรงได้ไกล <b>${t} ช่อง</b> และกินด้วยการเดินทับ</li>${t<4?`<li><b>กระตุ้น</b> ขึ้นไป n = ${t+1} (เดินไกลขึ้น แต่หลุดง่ายขึ้น)</li>`:'<li>อยู่ระดับสูงสุดในเกมแล้ว</li>'}${t>1?`<li><b>ปล่อยโฟตอน</b> ได้ ${t-1} แบบ: ${[...Array(t-1)].map((_,i)=>`${t}→${t-1-i} (${eV(C.ph(t,t-1-i))})`).join(', ')}</li>`:'<li>อยู่สถานะพื้น ปล่อยโฟตอนไม่ได้ ต้องกระตุ้นก่อน</li>'}</ul>
+      <p class="sec">จุดอ่อน</p><p>${t===1?'ไม่มีโฟตอนใดในเกมไอออไนซ์ได้ (ต้องใช้ ≥ 13.6 eV) ถูกกินได้ด้วยการชนเท่านั้น':`โฟตอนพลังงาน ≥ ${C.BIND[t]} eV ทำให้หลุดจากอะตอมทันที`} · โฟตอนที่ตรงระดับพอดีจะยกมันขึ้นไประดับสูงกว่า</p>
+      <p class="sec">สื่อถึงอะไร</p><p>${t===1?'สถานะพื้น (ground state) คือระดับพลังงานต่ำสุด อิเล็กตรอนอยู่ใกล้นิวเคลียสที่สุดและถูกยึดไว้แน่นที่สุด อะตอมจึงเสถียร':'สถานะกระตุ้น (excited state): อิเล็กตรอนรับพลังงานแล้วขึ้นไปอยู่วงนอก ไม่เสถียร พร้อมจะกระโดดกลับลงมาและคายพลังงานออกเป็นโฟตอน'}</p>`;
+    setPiece(h);this.hl(0,t===C.NUC?0:t);},
+  moves(sq){const v=G.board[sq],t=v&15,R=t===C.NUC?1:t,r=(sq/7)|0,c=sq%7;
+    for(let d=0;d<8;d++){let rr=r,cc=c;for(let k=0;k<R;k++){rr+=DR[d];cc+=DC[d];if(rr<0||rr>6||cc<0||cc>6)break;const q=rr*7+cc,x=G.board[q],mark=document.createElement('i');
+      if(!x){mark.className='dot';sqEl(q).appendChild(mark);G.acts[q]={move:sq|q<<6};continue;}
+      if((x>>4)!==(v>>4)){mark.className='ring';sqEl(q).appendChild(mark);G.acts[q]={move:sq|q<<6};}break;}}},
+  select(sq,own){const v=G.board[sq],t=v&15;this.showPiece(v);if(!own)return;
+    this.moves(sq);if(t===C.NUC)return;let h='';
+    if(t<4)h+=`<button class="btn sm" data-x="up">${ic('up')} กระตุ้น ${t} → ${t+1}</button>`;
+    for(let ml=t-1;ml>=1;ml--)h+=`<button class="btn sm gray emit" data-x="${ml}" style="--pc:${PCOL[t*10+ml]}">${ic('bolt')} ปล่อยโฟตอน ${t} → ${ml}</button>`;
+    $('actBarC').innerHTML=h;},
+  aim(sq,ml){const v=G.board[sq],n=v&15,side=v>>4;clearMarks();sqEl(sq).classList.add('sel');G.els[sq].classList.add('lift');this.aimM=ml;
+    document.querySelectorAll('#actBarC .emit').forEach(b=>b.classList.toggle('on',+b.dataset.x===ml));
+    if(!ml){this.hl(0,n);return this.moves(sq);}
+    const col=PCOL[n*10+ml],E=C.ph(n,ml);this.hl(n*10+ml,0);let any=false;
+    for(let d=0;d<8;d++){const q=C.ray(G.board,sq,d);if(q<0)continue;const x=G.board[q],k=x&15,e=C.effect(G.board,q,n,ml),mine=(x>>4)===side,ok=e===1||(e===2&&!mine);
+      const tg=document.createElement('i');tg.className='tg'+(ok?'':' off');tg.style.setProperty('--tc',ok?col:'#3c3a37');
+      tg.innerHTML=`<em>${e===2?(mine?'พวกเรา':'ไอออไนซ์'):e===1?'→ n='+n:'ไม่ดูดกลืน'}</em>`;sqEl(q).appendChild(tg);UB.pvLine(sq,q,ok?col:'#55524e',false);
+      if(e===2&&!mine)sqEl(q).classList.add('doom');
+      if(ok){any=true;G.acts[q]={move:sq|q<<6|2<<12|d<<14|ml<<17};}
+      else G.acts[q]={info:()=>{Snd.play('dud');floatText(q,e===2?'จะโดนพวกเดียวกัน':k===C.NUC?'นิวเคลียสไม่ดูดกลืน':'พลังงานไม่ตรงระดับ','#e5533d');
+        if(e!==2)setLive(`<p class="ttl">โฟตอน ${eV(E)} ไม่ถูกดูดกลืน</p>${this.dia(n,ml,'emit')}<div class="eq bad">hf ≠ ผลต่างระดับพลังงานใด ๆ → <b>ไม่เกิดอะไรขึ้น</b></div><ul>${k===C.NUC?'<li>ในเกมนี้นิวเคลียสไม่ได้รับผลจากโฟตอน</li>':`<li>เป้าอยู่ที่ n = ${k} พลังงานยึดเหนี่ยว ${C.BIND[k]} eV — โฟตอน ${eV(E)} ไม่พอจะไอออไนซ์</li><li>และไม่ตรงกับการกระโดดจาก n = ${k} ขึ้นไประดับใดเลย (ต้องเป็นโฟตอนจากการกระโดด … → ${k})</li>`}<li>อะตอมรับพลังงานได้เฉพาะค่าที่ตรงระดับเท่านั้น ไม่ใช่ “ยิ่งมากยิ่งดี”</li></ul>`);}};}
+    setLive(`<p class="ttl">เล็งโฟตอน ${n} → ${ml}</p>${this.dia(n,ml,'emit')}<div class="eq">hf = E<sub>${n}</sub> − E<sub>${ml}</sub> = ${C.EN[n]} − (${C.EN[ml]}) = <b>${eV(E)}</b></div><ul><li>อนุกรม${SER[ml]} · λ = ${LAM[n*10+ml]}</li><li>ไอออไนซ์ได้: ${[1,2,3,4].filter(k=>C.ionizes(n,ml,k)).map(k=>'n='+k).join(', ')||'ไม่มีระดับใด'} · ยกระดับอิเล็กตรอน n = ${ml} ขึ้นเป็น n = ${n}</li><li>${any?'แตะเป้าที่มีกรอบสีเพื่อยิง':'ตอนนี้ไม่มีเป้าที่โฟตอนนี้มีผลในแนวเส้นตรง'}</li></ul>`);},
+  refresh(sq){const old=G.els[sq];if(!old||!G.board[sq])return;const w=document.createElement('div');w.innerHTML=this.pieceHTML(G.board[sq]);const el=w.firstChild;
+    place(el,sq);el.classList.add('hit');old.replaceWith(el);G.els[sq]=el;setTimeout(()=>el.classList.remove('hit'),480);},
+  async animate(m,side){const f=m&63,t=(m>>6)&63,kind=(m>>12)&3,v=G.board[f],n=v&15,who=label(side),gen=G.gen,nm=n===C.NUC?'นิวเคลียส':'อิเล็กตรอน n='+n;
+    if(kind===0){const vv=G.board[t],victim=vv?G.els[t]:null,u=C.make(G.board,m),el=G.els[f];setLast(f,t);place(el,t);G.els[t]=el;G.els[f]=null;
+      if(victim){await sleep(150);victim.classList.add('dead');setTimeout(()=>victim.remove(),400);Snd.play('capture');fxBurst(t,(vv>>4)?'#4a4745':'#f4f2ea');shake();
+        setLive(`<p class="ttl">${who}ใช้${nm}ชน${(vv&15)===C.NUC?'นิวเคลียส':'อิเล็กตรอน n='+(vv&15)}</p><p>อิเล็กตรอนระดับ n = ${n} มีวงโคจรใหญ่ (r = n²a₀ = ${n*n}a₀) จึงเอื้อมถึงได้ไกล ${n} ช่อง</p>`);await sleep(280);}
+      else{Snd.play('move');setLive(`<p class="ttl">${who}ขยับ${nm}ไป ${sqName(t)}</p><p>${n===C.NUC?'นิวเคลียสหนักและเคลื่อนที่ได้ทีละช่อง':`ระดับ n = ${n} เดินได้ไกล ${n} ช่อง — ตามทฤษฎีของโบร์ รัศมีวงโคจรโตตาม n² ยิ่งพลังงานสูง อิเล็กตรอนยิ่งอยู่ไกลนิวเคลียส`}</p>`);await sleep(260);}
+      return u;}
+    if(kind===1){const u=C.make(G.board,m);setLast(f,f);Snd.play('toWave');fxRings(f,LC[n+1],3);this.refresh(f);floatText(f,`n=${n} → n=${n+1}`,LC[n+1]);
+      setLive(`<p class="ttl">${who}กระตุ้นอิเล็กตรอน n = ${n} → ${n+1}</p>${this.dia(n+1,n,'absorb')}<div class="eq">ΔE = E<sub>${n+1}</sub> − E<sub>${n}</sub> = <b>${eV(C.ph(n+1,n))}</b></div><ul><li>อิเล็กตรอนต้องรับพลังงาน <b>พอดี</b>เท่ากับผลต่างของระดับ จึงจะขึ้นไปได้ — รับครึ่ง ๆ กลาง ๆ ไม่ได้ (พลังงานเป็นควอนตัม)</li><li>ตอนนี้เดินได้ไกล ${n+1} ช่อง แต่พลังงานยึดเหนี่ยวเหลือแค่ ${C.BIND[n+1]} eV</li></ul>`);
+      await sleep(540);return u;}
+    const ml=(m>>17)&7,tv=G.board[t],k=tv&15,col=PCOL[n*10+ml],e=C.effect(G.board,t,n,ml),tel=G.els[t],E=C.ph(n,ml);
+    const u=C.make(G.board,m);setLast(f,t);this.refresh(f);Snd.play('beam',ml===1?2:ml===2?1:0);fxFlash(f,col,0,.8);floatText(f,`n=${n} → n=${ml}`,col);
+    setLive(`<p class="ttl">${who}ปล่อยโฟตอน ${n} → ${ml}</p>${this.dia(n,ml,'emit')}<div class="eq">hf = E<sub>${n}</sub> − E<sub>${ml}</sub> = <b>${eV(E)}</b></div><ul><li>อิเล็กตรอนกระโดดลงระดับต่ำกว่า และคายพลังงานส่วนต่างออกมาเป็นโฟตอน <b>หนึ่งตัว</b> — อนุกรม${SER[ml]} λ = ${LAM[n*10+ml]}</li>
+      ${e===2?`<li><b style="color:var(--red)">ไอออไนซ์:</b> ${eV(E)} ≥ พลังงานยึดเหนี่ยว ${C.BIND[k]} eV ของ n = ${k} อิเล็กตรอนจึงหลุดออกจากอะตอม</li>`:`<li><b style="color:${LC[n]}">ดูดกลืนพอดีระดับ:</b> เป้าอยู่ที่ n = ${ml} และ ${eV(E)} เท่ากับ E<sub>${n}</sub> − E<sub>${ml}</sub> พอดี จึงถูกยกขึ้นไป n = ${n} (เส้นดูดกลืน = เส้นเปล่งแสง)</li>`}</ul>`);
+    this.hl(n*10+ml,0);const dur=220+dist(f,t)*75;UB.fxPhoton(f,t,col,dur,80);await sleep(100+dur);
+    if(e===2){fxBurst(t,(tv>>4)?'#4a4745':'#f4f2ea');Snd.play('capture');if(tel){tel.classList.add('dead');setTimeout(()=>tel.remove(),450);}if(gen===G.gen)G.els[t]=null;shake();floatText(t,'ไอออไนซ์!','#e5533d');}
+    else if(gen===G.gen){Snd.play('toWave');this.refresh(t);fxRings(t,LC[n],3);floatText(t,`ดูดกลืน → n=${n}`,LC[n]);}
+    await sleep(560);return u;},
+  describe(m,v){const k=(m>>12)&3;return k===0?`อิเล็กตรอน n=${v&15} ขยับไป ${sqName((m>>6)&63)}`:k===1?`รับพลังงาน ขึ้นสู่ n=${(v&15)+1}`:'ปล่อยโฟตอนแล้ว!';},
+  winText:'อิเล็กตรอนพุ่งชนนิวเคลียสของอีกฝ่าย',tip:'อิเล็กตรอนระดับสูงเดินไกลแต่ถูกไอออไนซ์ง่าย เก็บ n=1 ไว้กันนิวเคลียส และดูจุด ! สีแดง'
+};
+$('actBarC').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!canAct()||G.sel<0||G.S!==UC)return;const x=b.dataset.x,sq=G.sel;Snd.play('click');
+  if(x==='up')return commit(sq|sq<<6|1<<12,G.turn,false);
+  UC.aim(sq,+x===UC.aimM?0:+x);});
+const STAGES=[UC,UB,UA];
 
 /* ===================== ELO + LEADERBOARD ===================== */
 /* Your rating lives in this browser. Where the page has its shared database, it is also written to
@@ -1061,7 +1251,7 @@ async function openBoard(){Snd.init();Snd.play('click');$('nick').value=Elo.nick
   const rows=await Elo.top();renderBoard(rows);
   $('lbNote').textContent=rows?'ELO ของคุณจะถูกบันทึกขึ้นตารางเมื่อจบเกมกับบอตหรือเพื่อนออนไลน์':'ตอนนี้แสดงเฉพาะคุณกับนักฟิสิกส์ — ELO ของคุณเก็บไว้ในเครื่องนี้ ยังไม่มีตารางรวมของผู้เล่นคนอื่นในหน้านี้';}
 function renderBoard(rows){const list=[];
-  for(const S of [UB,UA])for(const X of S.bosses)list.push({bot:X,name:X.name,elo:X.elo,sub:'บอต · '+S.title});
+  for(const S of [UC,UB,UA])for(const X of S.bosses)list.push({bot:X,name:X.name,elo:X.elo,sub:'บอต · '+S.title});
   let mine=false;
   (rows||[]).forEach(r=>{const me=Elo.uid&&r.u===Elo.uid;if(me)mine=true;list.push({name:me?Elo.name():String(r.nick||'ผู้เล่น').slice(0,16),elo:me?Elo.val:Math.round(r.elo),me,sub:`ชนะ ${r.w|0} · แพ้ ${r.l|0}`});});
   if(!mine)list.push({name:Elo.name(),elo:Elo.val,me:true,sub:`ชนะ ${Elo.w} · แพ้ ${Elo.l}`});
@@ -1247,7 +1437,7 @@ function startGame(S,opt){G.gen++;G.S=S;G.mode=opt.mode;G.me=opt.me||0;G.boss=op
   else if(G.mode==='local'){nameLine($('nameTop'),'ผู้เล่น 2 (ดำ)');nameLine($('nameBot'),'ผู้เล่น 1 (ขาว)');}
   else{nameLine($('nameTop'),Net.oppNick||'เพื่อน',Net.oppElo);nameLine($('nameBot'),Elo.name(),Elo.val);}
   $('rateTop').innerHTML='';$('rateBot').innerHTML='';$('floats').innerHTML='';
-  $('actBar').style.display=S===UA?'':'none';$('refTitle').textContent=S.refTitle;$('matrix').innerHTML=S.ref();
+  $('actBar').style.display=S===UA?'':'none';$('actBarC').style.display=S===UC?'':'none';$('refTitle').textContent=S.refTitle;$('matrix').innerHTML=S.ref();
   show('game');fxList=[];buildGrid();requestAnimationFrame(fxResize);clearCheck();
   renderAll();select(-1);S.liveStart();
   say(G.mode==='ai'?X.hi:G.mode==='net'?'ห้อง '+Net.code+' · '+(G.me?'เพื่อนเดินก่อน':'คุณเดินก่อน'):'');
