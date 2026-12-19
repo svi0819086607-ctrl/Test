@@ -1232,6 +1232,19 @@ const STAGES=[UC,UB,UA];
 /* ===================== ELO + LEADERBOARD ===================== */
 /* Your rating lives in this browser. Where the page has its shared database, it is also written to
    elo/<your id> so everyone's leaderboard shows it. */
+/* Outside Claude the shared table lives in the hosting site's own Supabase project (its ../config.js), reached only
+   through two database functions: qd_submit (save my row) and qd_top (read the top 50). See SUPABASE.md. */
+const Cloud={p:null,
+  load(){return this.p||(this.p=new Promise(res=>{if(window.claude||!/^https?:$/.test(location.protocol))return res(null);
+    const done=()=>{const c=window.MA_CONFIG;res(c&&/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(c.SUPABASE_URL||'')&&c.SUPABASE_ANON_KEY?c:null);};
+    if(window.MA_CONFIG)return done();const el=document.createElement('script');el.src='../config.js';el.onload=done;el.onerror=()=>res(null);document.head.appendChild(el);}));},
+  async rpc(fn,body){const c=await this.load();if(!c)return null;
+    const r=await fetch(c.SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:c.SUPABASE_ANON_KEY,Authorization:'Bearer '+c.SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify(body||{})});
+    if(!r.ok)throw new Error('http '+r.status);return r.status===204?true:r.json().catch(()=>true);},
+  id(){let i=null;try{i=localStorage.getItem('qd-id');if(!i){i=crypto.randomUUID();localStorage.setItem('qd-id',i);}}catch(e){}return i;},
+  async submit(){const id=this.id();if(!id)return;try{await this.rpc('qd_submit',{p_id:id,p_nick:Elo.name(),p_elo:Elo.val,p_w:Elo.w,p_l:Elo.l});}catch(e){}},
+  async top(){try{const rows=await Promise.race([this.rpc('qd_top'),sleep(8000).then(()=>null)]);
+    return Array.isArray(rows)?rows.slice(0,50).filter(x=>x&&Number.isFinite(x.elo)):null;}catch(e){return null;}}};
 const Elo={val:800,nick:'',w:0,l:0,db:null,uid:null,tried:false,
   load(){try{const d=JSON.parse(localStorage.getItem('qd-elo')||'{}');if(d.val>0)this.val=d.val;this.nick=String(d.nick||'').slice(0,16);this.w=d.w|0;this.l=d.l|0;}catch(e){}this.show();},
   save(){try{localStorage.setItem('qd-elo',JSON.stringify({val:this.val,nick:this.nick,w:this.w,l:this.l}));}catch(e){}this.show();},
@@ -1241,19 +1254,19 @@ const Elo={val:800,nick:'',w:0,l:0,db:null,uid:null,tried:false,
   async connect(){if(this.tried)return;this.tried=true;const c=window.claude;if(!c||!c.use)return;
     try{const r=await Promise.race([Promise.all([c.use('db'),c.use('user')]),sleep(8000).then(()=>null)]);
       if(r&&r[0]&&r[1]){this.uid=await r[1].id();this.db=r[0];}}catch(e){}},
-  async push(){await this.connect();if(!this.db||!this.uid)return;
+  async push(){await this.connect();if(!this.db||!this.uid)return Cloud.submit();
     try{await this.db.doc('elo/'+this.uid).set({u:this.uid,nick:this.name(),elo:this.val,w:this.w,l:this.l});}catch(e){}},
-  async top(){await this.connect();if(!this.db)return null;
+  async top(){await this.connect();if(!this.db)return Cloud.top();
     try{const snap=await Promise.race([this.db.collection('elo').orderBy('elo','desc').limit(40).get(),sleep(7000).then(()=>null)]);
       if(!snap)return null;return snap.docs.map(d=>d.data()).filter(x=>x&&Number.isFinite(x.elo));}catch(e){return null;}}
 };
 async function openBoard(){Snd.init();Snd.play('click');$('nick').value=Elo.nick;$('mBoard').classList.add('on');renderBoard(null);$('lbNote').textContent='กำลังโหลดอันดับของผู้เล่นคนอื่น…';
   const rows=await Elo.top();renderBoard(rows);
-  $('lbNote').textContent=rows?'ELO ของคุณจะถูกบันทึกขึ้นตารางเมื่อจบเกมกับบอตหรือเพื่อนออนไลน์':'ตอนนี้แสดงเฉพาะคุณกับนักฟิสิกส์ — ELO ของคุณเก็บไว้ในเครื่องนี้ ยังไม่มีตารางรวมของผู้เล่นคนอื่นในหน้านี้';}
+  $('lbNote').textContent=rows?'ELO ของคุณจะถูกบันทึกขึ้นตารางเมื่อจบเกมกับบอตหรือเพื่อนออนไลน์':'ตอนนี้แสดงเฉพาะคุณกับนักฟิสิกส์ — ELO ของคุณเก็บไว้ในเครื่องนี้ (ต่อกับตารางรวมไม่ได้ในตอนนี้)';}
 function renderBoard(rows){const list=[];
   for(const S of [UC,UB,UA])for(const X of S.bosses)list.push({bot:X,name:X.name,elo:X.elo,sub:'บอต · '+S.title});
   let mine=false;
-  (rows||[]).forEach(r=>{const me=Elo.uid&&r.u===Elo.uid;if(me)mine=true;list.push({name:me?Elo.name():String(r.nick||'ผู้เล่น').slice(0,16),elo:me?Elo.val:Math.round(r.elo),me,sub:`ชนะ ${r.w|0} · แพ้ ${r.l|0}`});});
+  (rows||[]).forEach(r=>{const me=Elo.uid?r.u===Elo.uid:(!mine&&r.nick===Elo.name()&&Math.round(r.elo)===Elo.val);if(me)mine=true;list.push({name:me?Elo.name():String(r.nick||'ผู้เล่น').slice(0,16),elo:me?Elo.val:Math.round(r.elo),me,sub:`ชนะ ${r.w|0} · แพ้ ${r.l|0}`});});
   if(!mine)list.push({name:Elo.name(),elo:Elo.val,me:true,sub:`ชนะ ${Elo.w} · แพ้ ${Elo.l}`});
   list.sort((a,b)=>b.elo-a.elo);
   $('lbList').innerHTML=list.map((r,i)=>`<div class="lbr${r.me?' me':''}" style="animation-delay:${i*30}ms"><span class="rk">${i+1}</span><span class="av">${r.bot?face(r.bot.face):ic('user')}</span><span class="nn">${esc(r.name)}${r.me?' (คุณ)':''}<small>${esc(r.sub)}</small></span><span class="ee">${r.elo}</span></div>`).join('');}
