@@ -1252,7 +1252,8 @@ const Cloud={p:null,
 /* Optional Google account, through the same Supabase project's sign-in. The browser goes to Supabase, then Google, and
    comes back with a session in the URL fragment. Signed in, the leaderboard row belongs to the account (not this browser),
    so the same ELO follows the player to another device. */
-const Auth={s:null,fresh:false,err:'',
+const Auth={on:false,   // set to true once the Google provider is configured in Supabase (see SUPABASE.md); false hides the sign-in button
+  s:null,fresh:false,err:'',
   init(){try{this.s=JSON.parse(localStorage.getItem('qd-auth')||'null');}catch(e){}
     if(this.s&&(typeof this.s.at!=='string'||!this.s.uid))this.s=null;
     const h=new URLSearchParams(location.hash.slice(1));if(!h.get('access_token')&&!h.get('error_description'))return;
@@ -1291,7 +1292,7 @@ const Elo={val:800,nick:'',w:0,l:0,db:null,uid:null,tried:false,
     try{const snap=await Promise.race([this.db.collection('elo').orderBy('elo','desc').limit(40).get(),sleep(7000).then(()=>null)]);
       if(!snap)return null;return snap.docs.map(d=>d.data()).filter(x=>x&&Number.isFinite(x.elo));}catch(e){return null;}}
 };
-async function renderAcct(){const box=$('acct'),c=await Cloud.load();if(!c){box.style.display='none';return;}
+async function renderAcct(){const box=$('acct'),c=(Auth.on||Auth.s)?await Cloud.load():null;if(!c){box.style.display='none';return;}
   box.style.display='';box.innerHTML='';const t=document.createElement('span'),b=document.createElement('button');b.className='btn sm gray';
   if(Auth.s){t.innerHTML=ic('ok')+' ';t.append('บัญชี Google'+(Auth.s.name?': '+Auth.s.name:'')+' — ELO ผูกกับบัญชีนี้');b.textContent='ออกจากระบบ';
     b.onclick=()=>{Snd.play('click');Auth.logout();renderAcct();};}

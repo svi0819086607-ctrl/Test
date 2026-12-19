@@ -59,6 +59,8 @@ grant execute on function public.qd_me() to authenticated;
 
 ## ล็อกอินด้วย Google (ไม่บังคับ)
 
+ปุ่มล็อกอินถูกซ่อนไว้ก่อน เมื่อทำ 3 ขั้นด้านล่างครบแล้ว ให้แก้ `on:false` เป็น `on:true` ใน `const Auth` ของ `index.html` ปุ่มจึงจะแสดง
+
 1. Google Cloud Console > APIs & Services > Credentials > Create credentials > OAuth client ID (Web application)
    - Authorized redirect URI: `https://<project-ref>.supabase.co/auth/v1/callback` (คัดลอกได้จากหน้า Google provider ใน Supabase)
 2. Supabase > Authentication > Providers > Google: เปิดใช้ แล้ววาง Client ID และ Client Secret
